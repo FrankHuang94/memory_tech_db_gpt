@@ -1,11 +1,10 @@
-# 04 HBF（高带宽闪存）新兴技术
+# 04 HBF 与 AI 存储层
 
-HBF 试图在昂贵、低延迟的 HBM 与容量大但较慢的 SSD 之间，建立靠近加速器的 NAND 层。它的潜在价值是把推理模型的较冷权重或数据以更低成本、更高带宽供给，但成立条件包括介质/控制器、软件调度、主机接口和跨厂商标准的一致性。它应被看作分层协同，而非 HBM 或 CXL 的直接替代。
+推理需要保存大量键值缓存，HBM 太贵，普通 SSD 又太慢。本章讨论两种补位方案：把 NAND 做成类似 HBM 的高带宽闪存（HBF），以及让企业级 SSD 直接充当上下文存储。首个 HBF 规范已于 2026 年 8 月公布，但截至年底仍未见样品出货的确认消息。
 
-| 原文 | 快速阅读要点 |
+| 小节 | 内容 |
 |---|---|
-| [HBF 概览](../04-hbf-emerging-tech/01-hbf-overview.md) | 架构概念、推理 TCO、生态立场、软件要求和采用风险。 |
-| [HBF 标准化](../04-hbf-emerging-tech/02-hbf-standardization.md) | OCP、SanDisk、SK hynix、BiCS/CBA、咨询委员会、样品与量产路径。 |
-| [HBF vs. HBM vs. CXL](../04-hbf-emerging-tech/03-hbf-vs-hbm-vs-cxl.md) | 带宽、延迟、容量、成本、工作负载匹配和采购决策矩阵。 |
-
-需追踪的不是概念演示，而是可互操作规范、真实平台支持、NAND 供给与控制器软件能否让延迟被有效隐藏。
+| [HBF 概览](04-hbf-emerging-tech/01-hbf-overview.md) | 架构、推理成本与采用风险 |
+| [HBF 标准化](04-hbf-emerging-tech/02-hbf-standardization.md) | OCP 规范、联盟成员与样品时间表 |
+| [HBF、HBM 与 CXL 对比](04-hbf-emerging-tech/03-hbf-vs-hbm-vs-cxl.md) | 带宽、容量、延迟、成本与适用负载 |
+| [AI 存储与键值缓存](04-hbf-emerging-tech/04-ai-storage-kv-cache-essd.md) | 上下文存储平台、企业级 SSD 分类与供应商 |

@@ -1,104 +1,192 @@
-# 高带宽闪存（HBF）概览：位于 HBM 与 SSD 之间的 NAND
+# 高带宽闪存概览：介于 HBM 与 SSD 之间的 NAND
 
-> [查看英文原文](../../04-hbf-emerging-tech/01-hbf-overview.md)
+> **最后更新：** 2026-12-29 · **资料截止：** 2026-12-29
+> [英文原文](../../04-hbf-emerging-tech/01-hbf-overview.md)
 
-高带宽闪存（High Bandwidth Flash，HBF）是一种尝试：把 NAND 更紧密地放进加速器的存储层级。它不是 HBM——介质仍为 NAND，延迟远高于 DRAM；它也不是传统 SSD——目标是提供远高于 PCIe/NVMe 存储盘的带宽、更少协议开销及更紧的加速器集成。其核心投资逻辑是形成一个新层级：容量达到 TB、非易失、比 SSD 更靠近 GPU/TPU 内存、而成本和扩展性更接近 NAND 而不是 HBM。
+## 核心要点
+
+- 高带宽闪存（HBF）已有公开发布的开放规范。闪迪与 SK 海力士于 2026 年 8 月 3 日至 4 日发布开放计算项目（OCP）v0.7：每个堆叠最高 512GB，8 层或 16 层 NAND 堆叠，三个带宽等级约为 0.4 至 3.0 TB/s，并以 UCIe 连接处理器。[^S284][^S400][^S401]
+- 目前没有任何 HBF 产品出货。闪迪在 10 月表示，首款 HBF 存储裸片已流片并进入制造，产品样品预计在 2027 日历年推出。该公司 2025 年 8 月设定的目标是 2026 年下半年送样。[^S402][^S099]
+- 闪迪没有把 HBF 计入 2028 至 2030 财年财务模型，因此这一时期的任何 HBF 收入都属于管理层未作承诺的上行空间。[^S402]
+- 键值缓存（KV cache）方面的证据存在分歧。SK 海力士的仿真显示，HBF 与高带宽内存（HBM）并置时，每瓦性能最高提升至 2.69 倍；而一项基于实际负载轨迹的独立研究发现，用 HBF 替换 SSD 式 KV cache 池，会使推理服务耗时增至 2 至 5.5 倍，闪存磨损也更快。[^S411][^S407]
+- 以读为主的模型权重是更稳妥的首个用途。在一套依据该规范构建的模拟器中，仅占流量 0.3% 的写入流就使第 99 百分位读取延迟升至 15 倍。[^S406]
+- 英伟达（NVIDIA）不在公开的参与者名单中。SK 海力士称，客户不愿为 HBF 重新设计 GPU，该公司正在研究独立高速链路和加速卡这两种替代方案。[^S403][^S405]
+
+HBF 把 NAND 裸片堆叠在逻辑基底裸片上，再通过芯粒链路连接处理器，使闪存不再像一块固态硬盘，而更像紧邻 HBM、容量大但速度较慢的存储层。它不是 HBM：NAND 的感测需要微秒级时间，DRAM 则为纳秒级。它也不是 SSD：首个规范去掉了 SSD 赖以成立的 NVMe、PCIe 和闪存转换层。[^S406]其商业设想是建立一个新层级，每个堆叠容量达数百 GB，每位元成本远低于 HBM，用来存放频繁读取、很少改写的数据。
 
 ```mermaid
 flowchart TB
-    HBM["HBM / HBM4：DRAM，单堆栈 TB/s，低延迟、高 $/GB"] --> Hot["热数据：活动权重、KV 缓存、激活值"]
-    HBF["HBF：3D NAND，高容量、高读带宽、中等延迟"] --> Warm["温数据：向量库、冷权重、重排序向量、模型分片"]
-    SSD["PCIe SSD：大容量、块存储、较高延迟"] --> Cold["冷数据：数据集、检查点、对象/缓存暂存"]
-    Host["CPU DRAM / CXL：系统内存扩展"] --> Warm
-    Hot --> Accelerator["GPU / TPU / ASIC 计算"]
-    Warm --> Accelerator
-    Cold --> Accelerator
+    HBM["HBM4 / HBM4E<br/>每堆叠通常 32-48GB<br/>2-4 TB/s，纳秒级访问"] --> Hot["热数据，频繁改写<br/>活跃 KV cache、激活值"]
+    HBF["HBF（OCP v0.7）<br/>每堆叠最高 512GB<br/>0.4-3.0 TB/s，微秒级访问"] --> Warm["温数据，以读为主<br/>模型权重、MoE 专家<br/>向量、共享前缀"]
+    CMX["Pod 级闪存（英伟达 CMX）<br/>PCIe TLC SSD，经以太网访问"] --> Ctx["可复用的上下文<br/>被换出的 KV cache"]
+    SSD["QLC SSD / HDD<br/>每盘 122-245TB"] --> Cold["冷数据<br/>数据集、检查点、对象"]
+    Hot --> Acc["GPU / TPU / ASIC"]
+    Warm --> Acc
+    Ctx --> Hot
+    Cold --> Ctx
 ```
 
-## 定义与动机
+## 定义与动因
 
-AI 推理面临的容量问题，单靠 HBM 无法经济地解决。HBM 对热数据非常好，却昂贵、供应紧、功率密度高且受封装面积限制。普通 SSD 则便宜且高密度，但经 PCIe/NVMe、主机 DRAM、CPU 以及块粒度访问的软硬件路径，对于延迟敏感推理或重检索工作负载可能太慢。HBF 瞄准的正是这一缺口。
+HBF 之所以出现，是因为 AI 推理面临内存容量问题，而单靠 HBM 无法经济地解决。HBM 价格高、供应受限、功率密度大，还受封装面积限制。SSD 便宜且密度高，但数据要经过 PCIe、NVMe 和主机内存，对加速器处理每个词元（token）都要用到的数据来说，这条路径可能太慢。HBF 瞄准的正是这一空档。
 
-2026 年公开报道将 HBF 描述为面向推理 AI 服务器、位于 HBM DRAM 与传统 NAND SSD 之间的 NAND 标准[^S098]。SanDisk/SK hynix 在 2025 年的报道则称，它有望以高带宽特性组合 NAND，容量可达 DRAM HBM 的 8–16 倍[^S099]。这些数字应视为方向性判断而非最终产品保证；接口、控制器拓扑、主机集成、软件栈、耐久管理和量产节奏仍是决定因素。
+容量差距很容易说明。SK 海力士最新的 HBM4E 产品，8 层堆叠容量为 32GB，12 层堆叠为 48GB。[^S282]因此，一个 512GB 的 HBF 堆叠约为 12 层 HBM4E 堆叠的 11 倍。这处于闪迪与 SK 海力士 2025 年 8 月宣传的区间之内，即成本相近而容量达到 8 至 16 倍。[^S099]
 
-前沿推理系统可能拥有足够的计算和 HBM 带宽来处理活动计算，但模型状态、检索向量、嵌入、缓存溢出和长上下文数据会吃掉巨大容量。若它们全部放入 HBM，成本和供给会成为限制；若全部放在普通 SSD，检索和搬运会主导延迟。HBF 的目的是让更多数据保留在设备上或设备附近。
+价格差距解释了市场的兴趣。TrendForce 给出的 HBM4 价格为 2026 年每 Gb 2.05 美元，2027 年每 Gb 3.00 至 5.50 美元，折合每 GB 16 美元和 24 至 44 美元。[^S297]2026 年 12 月 21 日，512Gb TLC 晶圆现货价为 9.236 美元，折合裸片原始容量约每 GB 0.14 美元。[^S292]HBF 不会照搬这一原始价格。其裸片是带高速接口的专用器件，不是标准 3D NAND；每个堆叠还要增加硅通孔（TSV）、基底裸片、堆叠良率损失和测试成本。[^S410]不过，介质成本相差百倍，足以容纳较高的封装溢价。
+
+HBM 供应紧缺是第二个动因。TrendForce 预计，2027 年 HBM 将占 DRAM 晶圆投片量的约 30%，高于 2026 年的 23%。[^S297]如果 HBF 能够承载不必放在 DRAM 中的数据，它动用的就是另一套晶圆产能。
 
 ## 架构概念
 
-HBF 的架构有三部分：以高密度、非易失、单位比特远低于 DRAM 的 3D NAND 承载容量；通过封装、控制器拓扑、接口宽度、信号方式和内部并行度提高带宽；再让软件把它当作“邻近内存的存储”而不是通用 SSD。
+一个 HBF 堆叠由三部分组成：作为容量介质的 NAND 核心裸片、在堆叠中纵向传输数据的 TSV，以及承载主机接口、纠错和调度的基底裸片。带宽来自并行度。单个 NAND 平面速度很慢，但一个堆叠可以让数千个平面同时感测。一项已发表的设计需要 4,916 个平面、每个平面感测时间 4 微秒，才能达到 4.8 TB/s。[^S406]
 
-Kioxia 2025 年原型提供了一个现实路径：5 TB、64 GB/s 的 PCIe 6.0 模块，采用类似 SSD 的外形、串接控制器、PAM4、本地控制器，功耗低于 40 W[^S047]。其延迟仍高于 DRAM HBM，但带宽和容量适合需要大规模流式读取、而非超低延迟随机 DRAM 访问的 AI 工作负载。
+控制器放在哪里是最核心的架构选择。以下三类产品应当区分开来：
 
-研究则描绘了更激进的封装内方向。2026 年 HAVEN 论文把 HBF 建模为堆叠式 3D NAND：TB 级容量、数百 GB/s 读带宽，作为 HBM 的封装内补充，使全精度向量库可驻留设备上并消除重排序时的 PCIe、DDR 瓶颈[^S100]。这比 PCIe 模组更难实现，却明确了终局：越能减少加速器外的数据移动，HBF 越有价值。
+- **封装内 HBF。** OCP 规范描述的是位于处理器旁、与 HBM 共存于同一系统的裸片堆叠。[^S400]这种方式的数据局部性最好，但加速器厂商必须为闪存付出封装面积、功耗和散热。
+- **近封装或板卡级 HBF。** SK 海力士正在考虑独立高速链路和 AI 加速卡，这样可以避免重新设计 GPU，代价是距离有所增加。[^S405]
+- **高速闪存模组与 SSD。** 铠侠 2025 年 8 月的原型是一款 5TB 模组，通过 PCIe 6.0 提供 64 GB/s，功耗低于 40W。它常被称为 HBF，但实际是 PCIe 连接的设备，并未采用 OCP 的裸片堆叠架构。[^S047]高 IOPS SSD 也属于这一类，见 [04-ai-storage-kv-cache-essd.md](04-ai-storage-kv-cache-essd.md)。
 
-控制器位置是关键取舍。PCIe 挂接方案可复用服务器基础设施、看起来像更快的 SSD，但仍需承担协议和拓扑开销；靠近封装的设备可缩短路径，却增加封装、散热、可维护性和验证复杂度；封装内层级能最大限度消除主机内存往返，却把闪存控制器、ECC、热设计、供电和故障管理都变成加速器封装的一部分。
+学术研究更早提出了封装内方案。2026 年 3 月的 HAVEN 论文把 HBF 建模为 HBM 的封装内补充，使全精度向量数据库可以留在设备上，重排序时不必经过 PCIe 和 DDR 路径。[^S100]
 
-NAND 单元本身慢于 DRAM，但可通过大量 plane、die、channel 和封装并行工作。实际 HBF 带宽取决于如何利用并行度并隐藏读延迟，因此控制器、页调度、ECC 流水线和缓冲区尺寸不是枝节，而是产品本身。访问粒度也很重要：HBM 可低延迟服务类似缓存行的访问，NAND 偏好页/块访问，且必须处理 ECC、读重试和磨损管理。软件必须批量化、预取、压缩并对齐数据，才能避免无效过取。
+### 规范已经确定的内容
+
+该规范固定了接口，闪存部分则留给厂商自行决定。2026 年 12 月，一篇直接基于 v0.7.0 构建模拟器的论文作了如下归纳。[^S406]
+
+| 要素 | OCP HBF v0.7.0 | 影响 |
+|---|---|---|
+| 主机链路 | 以 UCIe 承载 AXI 协议；非一致性；最多 16 个通道，每个通道为一个 64 线模块 | 任何带 UCIe 的处理器都可连接，但一致性须由软件管理 |
+| 带宽等级 | 每通道 48 / 96 / 192 GB/s；每堆叠 0.384 至 3.072 TB/s | 最高等级约为入门等级的八倍，仅凭“HBF”一词无法判断速度 |
+| 读取单位 | 64 字节至 4 KiB，每通道 16 个存储库 | 允许细粒度读取，但 NAND 仍须感测整页 |
+| 写入单位 | 4 KiB，块内顺序写入，编程完成后才确认 | 不支持随机小更新 |
+| 地址转换 | 无闪存转换层；主机按通道访问线性空间 | 数据放置和磨损管理由主机软件负责 |
+| 未规定 | NAND 感测时间、编程时间、每存储库平面数、ECC | 两款合规产品的延迟和持续带宽可能相差很大 |
+
+HBF 最高等级的带宽超过 JEDEC HBM4 标准的 2 TB/s，但不及 HBM4E。SK 海力士 HBM4E 的单引脚速率超过 16 Gbps，按 HBM4 的 2,048 位接口计算约为 4.1 TB/s。[^S282][^S048]把一个 512GB 的 HBF 堆叠完整读取一遍，最高等级约需 0.17 秒，入门等级约需 1.3 秒。这一计算说明，对大模型推理服务而言，等级比容量数字更重要。
 
 ## HBF 在层级中的位置
 
-HBF 应位于 HBM 与 SSD 之间，而非取代 HBM。HBM 仍服务于活动计算：当前层权重、激活、梯度、优化器状态和热 KV 缓存。HBF 更适合温数据：大型向量索引、冷模型权重、稀疏专家权重、嵌入后的检索文档、多模态特征以及必须快速读取但不要求 DRAM 延迟的溢出数据。SSD 继续承担冷数据、检查点、数据集、对象存储暂存和低延迟要求不高的检索。
+HBF 位于 HBM 与 SSD 之间。HBM 存放活跃的 KV cache、激活值以及每个词元都要写入的数据。HBF 适合存放模型权重、混合专家（MoE）模型中的稀疏专家权重、向量索引、共享提示词前缀等以读为主的数据。SSD 和机械硬盘存放更冷的数据，以及必须在机架故障后仍能保留的数据。
+
+HBF 不会加速所有 AI 工作负载。如果稠密计算核所需的权重本就在 HBM 中，HBF 不会带来任何好处。如果模型权重放不进 HBM，或者检索流程需要在 SSD、主机内存与 HBM 之间反复搬运向量，收益则可能很大。训练的写入过于频繁，天然不适合 HBF。
+
+2026 年年中以来，HBF 之下的层级也逐渐填满。英伟达的 CMX 平台在 pod 级别设置共享闪存层，由 BlueField-4 处理器后端的普通 NVMe SSD 构成，专门用于 KV cache。[^S413]这一层不需要重新设计 GPU，可以直接向存储厂商采购。它拿走了 HBF 原本要争取的部分负载，也成为 HBF 必须超越的参照。
 
 ```mermaid
 flowchart LR
-    Request["用户查询 / 批处理"] --> Embed["嵌入 / 路由"]
-    Embed --> HBFIndex["驻留 HBF 的向量或特征索引"]
-    HBFIndex --> Rerank["重排序 / 候选获取"]
-    Rerank --> HBM["驻留 HBM 的活动模型状态"]
-    HBM --> Decode["Token 解码 / 响应"]
-    SSD["SSD / 对象存储"] -.冷数据回填.-> HBFIndex
-    HBFIndex -.热点候选.-> HBM
+    Request["用户查询 / 批次"] --> Route["路由与前缀查找"]
+    Route --> Weights["HBF<br/>权重、专家、向量索引"]
+    Weights -- "4 KiB 对齐的批量读取" --> HBM["HBM<br/>活跃层与实时 KV cache"]
+    HBM --> Decode["词元解码"]
+    Decode -- "被换出的 KV cache" --> Pool["Pod 闪存层（CMX）<br/>或本地 SSD"]
+    Pool -. "解码前预先就位" .-> HBM
+    Object["对象存储 / HDD"] -. "模型加载、冷数据回填" .-> Weights
 ```
 
-因此，HBF 不会让所有 AI 工作负载变快。反复从 HBM 流式读取热权重的密集矩阵乘法不会从 NAND 延迟获益；但需要从 SSD→CPU DRAM→GPU HBM 搬运向量的 RAG 流水线可能受益。大型嵌入表的推荐系统也可能受益，前提是访问足够带宽导向且软件可掩盖延迟。以 all-reduce 和 HBM 激活为主的训练任务则影响较小。
+## 推理场景的 TCO 逻辑
 
-## 推理 TCO 的理由
+第一个杠杆是 GPU 数量。大模型常常只是为了凑足内存而切分到多个加速器上。高盛和韩国媒体转述的闪迪投资者日仿真显示，在大模型上，四颗配备 HBF 的 GPU 的词元产出，与八颗仅配 HBM 的 GPU 相当。[^S403]SK 海力士的 H3 研究把八个 HBF 堆叠与八个 HBM3E 堆叠及一颗 B200 GPU 放在一起，报告在 1,000 万词元的 KV cache 下，每瓦性能最高达 2.69 倍，批次规模最高达 18.8 倍。[^S411]两者都是供应商的仿真结果，并非硬件实测。
 
-第一项杠杆是 HBM 稀缺性。HBM 依赖先进 DRAM 晶圆、TSV 堆叠、先进封装与平台验证；2026 年报道指出，客户已提前数年预订 HBM 供应[^S077]。若 HBF 能减少温/冷数据所需的 HBM，即使它比普通 NAND 贵，系统级成本也可能下降。
+第二个杠杆是利用率。推理基础设施靠产出词元赚钱，GPU 因等待数据搬运而停顿时则没有收入。HAVEN 的建模结果显示，在十亿级向量数据集上，与 GPU 加 DRAM 及 GPU 加 SSD 的系统相比，重排序吞吐量最高提升至 20 倍，延迟最多降至四十分之一。[^S100]
 
-第二项是功耗。把数据从 SSD 经 CPU 内存搬入 GPU HBM 会消耗能量并增加延迟。近加速器闪存层可减少主机 I/O 路径往返。Kioxia 以 5 TB、64 GB/s、低于 40 W 为例[^S047]；HAVEN 的模型显示，相比 GPU-DRAM 或 GPU-SSD，HBF 增强 GPU 在十亿级向量重排序上吞吐最多可提高 20 倍、延迟最多改善 40 倍[^S100]。这些是建模结果而非已出货系统基准，却说明了架构师的兴趣所在。
+第三个杠杆是供应。HBM 使用先进 DRAM 晶圆和先进封装。NAND 不占用这些前道产线。TrendForce 预计 NAND 将在 2027 年转为供过于求，而 DRAM 的紧张会持续更久。[^S419][^S294]这种相对价格变化有利于任何以闪存替代 DRAM 的架构，无论是通过 HBF 还是通过 SSD 层。
 
-第三项是每个封装/节点的容量。若 HBF 如报道所称提供 HBM 的 8–16 倍容量，节点可容纳更大的检索索引或模型邻近数据，而无需增添 HBM 堆栈[^S099]；后者会增加封装面积、中介层复杂度、热负荷与供应风险。第四项是利用率：如果检索或冷权重移动使 GPU 停顿，昂贵计算就被浪费。HBF 的价值在于把等待时间转成已服务 token 或结果。
+不过也有相应的代价。中介层上每放一个 HBF 堆叠，就要挤掉一个 HBM 堆叠，或者扩大封装。一项对这种取舍作了量化的负载轨迹研究发现，近端层容量和带宽的损失超过了更快闪存带来的收益。[^S407]能否节省成本，取决于 HBF 是增加内存位置，还是取代已有位置。
 
-它也可缓解供应链压力：HBM 消耗受限的先进 DRAM 和封装产能，而 NAND 属于不同制造基础和每比特成本曲线。它不能减少活动模型路径对 HBM 的需求，却可能避免为了温数据而过度配置 HBM。拓扑可按每加速器、每底板或每机架部署：前者最大化局部性，池化提高利用率但引入网络延迟和调度复杂度。
+## 现有证据
+
+已发表的研究在机理上一致，结论却不同，原因是它们测试的数据不同。
+
+| 研究 | 设置 | 结果 | 含义 |
+|---|---|---|---|
+| SK 海力士 H3（2026 年 2 月） | B200 旁配 8 个 HBM3E 与 8 个 HBF 堆叠，仿真 | 每瓦性能最高 2.69 倍；批次规模最高 18.8 倍 | 在 HBM 配置完整的前提下，用 HBF 增加容量，效果显著[^S411] |
+| HAVEN（2026 年 3 月） | 封装内 HBF 用于向量重排序，建模 | 吞吐量最高 20 倍，延迟最多降至四十分之一 | 大规模、结构化、读多写少的数据适合 HBF[^S100] |
+| 北京大学等（2026 年 8 月，12 月修订） | 以 HBF 取代 KV cache 池中的 SSD 层；四组生产负载轨迹，H100 与 B200 配置 | 端到端延迟升至 2 至 5.5 倍；有效吞吐（goodput）降至 1/2.7 至 1/1.1 | 短暂存在的 KV cache 写入频繁，若无新的放置策略则不适合 HBF[^S407] |
+| 基于规范的模拟器（2026 年 12 月） | OCP v0.7.0 器件模型；17 个语言模型 | 与规范峰值带宽的误差在 0.32% 以内；写入占流量 0.3% 时，p99 读取延迟升至 15 倍 | 峰值数字可以达到，但混合流量会使其失效[^S406] |
+
+从实践角度看，HBF 应当先用来存放权重。权重对所有请求都相同，只在重新部署模型时才改变，并以大块顺序方式读取。KV cache 则按会话产生，随每个词元增长，并不断被换出。SK 海力士自己在 H3 研究中也指出，KV cache 用途对写入性能有要求，需要更好的基底裸片控制器。[^S411]
 
 ## 软件要求
 
-HBF 很可能不是即插即用。运行时需要决定什么留在 HBM、什么放 HBF、什么放 SSD/主机内存，并实现预取、放置、缓存准入与驱逐、错误处理、磨损感知、压缩和模型感知调度。仅使用块存储抽象可能遗留大量性能；太像内存的抽象又需要新的编程模型与一致性规则。
+HBF 不是即插即用的产品。由于规范只提供没有转换层的线性地址空间，运行时必须决定哪些数据放在 HBF 中，将其交织分布到各通道，发出对齐的读取请求，并控制写入量。[^S406]SK 海力士的 Lee Seung-pil 在 2026 年 12 月的一场研讨会上表示，构建软件生态是最重要的任务，优先于器件本身。[^S405]
 
-HAVEN 聚焦 ANN 搜索和重排序：当十亿级向量库放不进 GPU HBM、只能在 CPU DRAM 或 SSD 中时，全精度重排序会成为瓶颈[^S100]。这类大读、多结构化访问、离开 GPU 会产生明显惩罚的任务最适合 HBF；微小随机更新或对单字访问极其敏感的任务则不适合。NVLLM 研究同样提出面向边缘 LLM 的 3D NAND 中心架构：注意力在轻量 CMOS 上执行，前馈网络部分卸载到闪存[^S101]；它提示 NAND 可从被动存储走向计算/内存邻近角色，但 ECC、缓冲、页访问与调度不可少。
+有四项功能最为关键。放置功能决定哪些专家、层或索引值得放入 HBF。预取功能在计算核需要数据之前就发出请求，以掩盖微秒级延迟。写入控制功能对小更新加以合并或拒绝，因为 NAND 会磨损，写入也会阻塞读取。磨损上报功能则形成闭环：规范把平均编程/擦除次数开放给主机，软件可据此轮换数据。[^S407]
 
-候选数据包括向量嵌入、压缩专家权重、词元/嵌入表、用于模型换入换出的冷层、文档片段、图像视频特征和重排序候选。不同类别读写比和延迟容忍度不同，因此 HBF 感知运行时必须基于访问频率在 HBM、HBF、主机内存与 SSD 之间迁移数据，更像内存管理器而非传统文件系统。多租户时还需加密、安全擦除、命名空间隔离、遥测和 QoS，且不可通过共享 HBF 争用泄漏访问模式。
+适合哪些负载，也由这些限制决定。权重流式读取和向量搜索的可预测性足够高，可以预取。HAVEN 的重排序，以及把前馈计算卸载到 3D NAND 中以支持边缘推理的 NVLLM，都依赖结构化、按页对齐的访问。[^S100][^S101]解码过程中细小、随机、同步的读取仍然不适合 HBF。
 
-## 厂商与生态位置
+基准测试也应同样贴近实际。仅凭顺序带宽无法验证 HBF。有用的验收测试应包括：按模型真实层大小进行的权重流式读取、向量重排序、带后台写入负载的混合读取粒度、多租户并发、封装温度下的持续运行，以及裸片或通道失效后的恢复。否则，供应商可以只报某个等级的峰值数字，却达不到证明新层级价值所需的条件。
 
-公开报道中最显眼的标准化组合是 SanDisk 与 SK hynix：2026 年二者宣布面向推理服务器的 HBF，并拟由 OCP 管理[^S098]；2025 年的 MoU 提及 BiCS NAND、CBA 晶圆键合，早期硬件集成目标为 2027 年初[^S099]。这意味着它被定位为生态标准而非单一专有 SSD。
+安全与多租户问题也随之更靠近加速器。与 DRAM 不同，HBF 断电后仍保留内容，因此运营商需要对客户的权重和嵌入向量实施加密、安全擦除和隔离。OCP 工作组的范围包括管理、遥测和可靠性功能。[^S401]
 
-Kioxia 是资料中最明显的原型展示者，其 5 TB/64 GB/s 模块说明 SSD 样外形配合更高带宽和更直接的内存总线路径是一条可行路线[^S047]。这可能更易导入，却保留更多延迟和协议负担。最终市场可能形成多种 HBF 类层级：PCIe 模组、封装邻近设备，以及最终的逻辑整合闪存。三星等 NAND 供应商也拥有 3D NAND、封装能力和 AI 内存动机；关键竞争问题是 HBF 能否足够开放、允许多个 NAND 供应商供货，还是早期实现会绑定特定控制器和封装。
+## 厂商与生态立场
+
+**闪迪**是主要发起方。该公司在截至 2026 年 10 月 2 日的财季完成首款存储裸片流片，称与客户的洽谈“强劲”，但未点名任何客户。[^S402]券商在其 8 月投资者日后发布的报告认为，量产时间在 2028 年。[^S403]
+
+**SK 海力士**共同撰写了该规范，并把 HBF 与 HBM、DRAM、SSD 一起纳入分层存储产品组合。[^S284]其公开目标是容量超过 HBM 的十倍，带宽超过 SSD 的一百倍；它还展示了一个目标配置：一台配备两个 HBF 堆叠、640GB 内存、带宽 3.2 TB/s 的 AI 工作站。[^S405]在 8 月的公告中，该公司未给出 HBF 的量产日期，却给出了下一代企业级 SSD 的时间。[^S284]
+
+**Google 与 Tenstorrent** 加入了联盟，并协助验证规范。[^S400]券商报告还列出了 Meta；SK 海力士则称 Meta 是约 25 家提供意见的公司之一，参与程度较低。[^S403][^S405]
+
+**三星**有自己的方案 zNAND-O，采用 TSV 和 UCIe 接口。三星瞄准端侧 AI，规划 4 层和 8 层版本，2028 年推出，并称其用途与 HBF 不同。[^S408]
+
+**铠侠**在 2026 年 3 月表示，HBF“正在研究中”，互连方面的讨论由英伟达主导，并指出成本和生产效率令人担忧。[^S409]在 2026 年 6 月的投资者日上，铠侠把 AI 投资押在 PCIe SSD 上，没有展示 HBF 产品。[^S422]
+
+**英伟达、AMD、博通、英特尔、美满电子（Marvell）、美光和高通**在规范发布时均未表示有意加入联盟。[^S410]TrendForce 在十天后指出，英伟达尚未公布采用 HBF 的计划。[^S403]本章所用资料中，没有任何一份提到已承诺预留 HBF 位置的加速器。
 
 ## 采用路线图
 
-第一阶段是开发者和超大规模云厂商实验，重点应放在 RAG/向量搜索、推荐、冷权重暂存与大型嵌入表——它们是读带宽密集情形，不是通用存储替代[^S047][^S100]。第二阶段是系统集成：HBF 必须能被服务器与加速器厂商布线、散热、供电和管理。PCIe 6.0 模组最易试点；若软件栈能利用局部性，封装邻近 HBF 的价值更高。OCP 标准化可降低互操作和可管理性障碍[^S098][^S099]。
+第一阶段是规范与芯片，目前正在进行。增加功能的后续规范预计在 2027 年 1 月发布。[^S405]闪迪的首批裸片已在晶圆厂生产。[^S402]
 
-第三阶段是运行时采用：需要放置 API、监控、基准和模型服务框架支持。没有运行时感知，HBF 只是高速但利用不足的存储；有了感知，它才构成 HBM（热张量）、HBF（温的模型邻近数据）与 SSD/对象存储（冷容量）的 AI 层级。验证也不能只测顺序带宽，而需覆盖向量重排序、长上下文服务、嵌入查找、混合读大小、并发租户、热节流和设备错误恢复。
+第二阶段是 2027 年的送样与概念验证。值得关注的信号包括：实测每瓦带宽、持续而非峰值吞吐量、混合流量下的读取延迟，以及紧邻高温处理器时的数据保持能力。
+
+第三阶段是平台导入设计。加速器封装在数年前就已确定，因此计划在 2028 年或 2029 年出货的芯片，必须在样品到位后不久就决定是否预留 HBF 位置。云厂商的自研芯片更可能率先采用，因为芯片、封装和软件都由同一家公司掌控。板卡级或链路连接的 HBF 可能推进得更快。
+
+第四阶段是放量。闪迪与 SK 海力士自己在 2026 年 2 月把需求起量的时间放在 2030 年前后。[^S098]这仍是最适合用于规划的时间点。
 
 ## 风险与未决问题
 
-首要风险是延迟：NAND 不能像 DRAM 一样工作，HBF 可增加带宽、并行性和局部性，但随机读延迟和粒度限制依旧存在。它应被宣传为 HBM 补充而非替代。其次是耐久性：推理读多写少对 NAND 有利，但缓存抖动、频繁更新、索引重建与写放大仍需强大的磨损均衡、ECC、坏块管理和遥测；越接近加速器封装，可维护性越差。
+**延迟与粒度。** NAND 不可能像 DRAM 那样工作。规范没有公布感测时间，模拟器只能假设为 2 微秒。[^S406]实际产品可能更慢。
 
-接口碎片化是第三个风险：PCIe、CXL、专有内存总线或封装内链路会带来不同软件支持。OCP 的标准必须覆盖设备模型、遥测、管理、安全和性能行为，而非只规定物理形态。第四个风险是工作负载匹配：RAG、向量搜索、推荐、稀疏专家存储和冷权重暂存很有前景，密集训练核与热缓存路径则不明显。模型架构、上下文长度和多模态检索的变化都会影响需求。
+**寿命与发热。** 写入会耗尽 NAND 单元寿命，高温则同时加速磨损和数据丢失。KV cache 研究预计，HBF 在达到峰值带宽之前就会因过热降频，寿命也短于它所取代的 SSD 池。[^S407]
 
-最后是运维与时间表。数据中心已管理 GPU、CPU、NIC、SSD、CXL、液冷、固件和调度器；HBF 又增加一个故障域。要规模化部署，需暴露健康/预测故障、错误、温度、带宽、命名空间和机队管理接口。MoU、顾问委员会、原型到多供应商量产之间的距离可能很长[^S098][^S099]。
+**负载匹配。** 注意力机制的变体、KV 压缩以及更好的 SSD 层，都可能缩小 HBF 所要解决的问题。如果模型权重的增长持续快于单封装 HBM 容量的增长，HBF 的理由最为充分。
 
-## 结论
+**竞争层级。** CMX 类闪存、高 IOPS SSD、CXL 内存和更大的 HBM 堆叠，都能缓解同一瓶颈的一部分，所需的重新设计也更少。对比见 [03-hbf-vs-hbm-vs-cxl.md](03-hbf-vs-hbm-vs-cxl.md)。
 
-HBF 试图为 AI 推理创建“邻近内存的 NAND 层”。它并不在延迟上胜过 HBM，也不在成本上胜过 SSD；其价值是比 HBM 容量大得多、又比传统 SSD 具有更贴近加速器的带宽。短期商业成败取决于标准化、软件支持及早期硬件能否把这一中间层变成可部署产品。对本数据库而言，应把 HBF 追踪为 HBM 稀缺的潜在泄压阀和 NAND 的增长方向。
+**可维护性。** SSD 出现故障，几分钟即可更换。中介层上的 HBF 堆叠一旦失效，整个加速器也随之报废。运营商需要备用通道、故障预测数据，以及在闪存性能退化时继续运行封装的明确策略。
+
+**供应商集中。** 规范由两家厂商撰写，其中只有一家披露了流片。坚持要求第二供应来源的买家，会等待 SK 海力士的芯片，或等待三星、铠侠加入。
+
+**时间表。** 首批送样时间已从 2026 年下半年推迟到 2027 日历年，原定 2027 年初推出的首批推理硬件也将随之推迟。[^S099][^S402]
+
+## 总体判断
+
+2026 年，HBF 从概念走到规范，再走到首次流片，但还没有可工作的样品、公开点名的客户或实测性能。投资者应把它视为 2028 至 2030 年的一项期权，目前供应商指引中没有任何贡献。工程师应先按权重和索引用途来规划，并把 KV cache 视为尚未验证的用途。
+
+下一章 [02-hbf-standardization.md](02-hbf-standardization.md) 将详细介绍规范、治理与时间表。
 
 ## 来源
 
-[^S047]: Kioxia 5TB、64 GB/s 闪存模块报道，Tom's Hardware，2025-08-23，https://www.tomshardware.com/pc-components/gpus/kioxias-new-5tb-64-gb-s-flash-module-puts-nand-toward-the-memory-bus-for-ai-gpus-hbf-prototype-adopts-familiar-ssd-form-factor
-[^S077]: AI 驱动的内存短缺报道，Tom's Hardware，2026-04-30，https://www.tomshardware.com/tech-industry/artificial-intelligence/samsung-and-sk-hynix-warn-ai-driven-memory-shortages-could-last-until-2027-and-beyond-as-hbm-demand-explodes-customers-already-reserving-supply-years-ahead-while-the-wider-dram-market-begins-to-tighten
-[^S098]: SK hynix 与 SanDisk 宣布 HBF 标准，Tom's Hardware，2026-02，https://www.tomshardware.com/pc-components/ssds/sk-hynix-and-sandisk-announce-new-high-bandwidth-flash-speedy-hbf-standard-is-targeted-at-inference-ai-servers
-[^S099]: SanDisk 与 SK hynix 标准化 HBF，Tom's Hardware，2025-08，https://www.tomshardware.com/tech-industry/sandisk-and-sk-hynix-join-forces-to-standardize-high-bandwidth-flash-memory-a-nand-based-alternative-to-hbm-for-ai-gpus-move-could-enable-8-16x-higher-capacity-compared-to-dram
-[^S100]: HAVEN，arXiv，2026-03-01，https://arxiv.org/abs/2603.01175
-[^S101]: NVLLM，arXiv，2026-04-28，https://arxiv.org/abs/2604.25699
+[^S047]: Kioxia's new 5TB, 64 GB/s flash module puts NAND toward the memory bus for AI GPUs, Tom's Hardware, published 2025-08-23, https://www.tomshardware.com/pc-components/gpus/kioxias-new-5tb-64-gb-s-flash-module-puts-nand-toward-the-memory-bus-for-ai-gpus-hbf-prototype-adopts-familiar-ssd-form-factor
+[^S048]: High Bandwidth Memory overview, Wikipedia, crawled 2026-05, no stable page publish date listed, https://en.wikipedia.org/wiki/High_Bandwidth_Memory
+[^S098]: SK hynix and SanDisk announce High Bandwidth Flash standard for inference AI servers, Tom's Hardware, published 2026-02, exact day not captured in accessed search result, https://www.tomshardware.com/pc-components/ssds/sk-hynix-and-sandisk-announce-new-high-bandwidth-flash-speedy-hbf-standard-is-targeted-at-inference-ai-servers
+[^S099]: SanDisk and SK hynix to standardize High Bandwidth Flash memory, Tom's Hardware, published 2025-08-07, https://www.tomshardware.com/tech-industry/sandisk-and-sk-hynix-join-forces-to-standardize-high-bandwidth-flash-memory-a-nand-based-alternative-to-hbm-for-ai-gpus-move-could-enable-8-16x-higher-capacity-compared-to-dram
+[^S100]: HAVEN: High-Bandwidth Flash Augmented Vector Engine for Large-Scale Approximate Nearest-Neighbor Search Acceleration, arXiv, published 2026-03-01, https://arxiv.org/abs/2603.01175
+[^S101]: NVLLM: A 3D NAND-Centric Architecture Enabling Edge on-Device LLM Inference, arXiv, published 2026-04-28, https://arxiv.org/abs/2604.25699
+[^S282]: SK hynix Completes Development and Begins Mass Production of HBM4E, SK hynix Newsroom, published 2026-12-27, https://news.skhynix.com/en/mass-production-hbm4e/
+[^S284]: SK hynix Unveils First HBF Standard Specifications with Sandisk at FMS 2026, SK hynix Newsroom, published 2026-08-04, https://news.skhynix.com/en/hbf-at-fms-2026/
+[^S292]: Memory Spot Price Update: DRAM Selling Pressure Mounts as DDR5 2Gx8 Prices Slide 16% Since Early December, TrendForce, published 2026-12-23, https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december
+[^S294]: Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, TrendForce, published 2026-11-27, https://www.trendforce.com/presscenter/news/20261127-13327.html
+[^S297]: HBM4 Memory Price Forecast: TrendForce Sees $3 to $5.50 Per Gigabit Next Year, Tech Times, published 2026-11-18, https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm
+[^S400]: Sandisk and SK hynix Advance Global Standardization of High Bandwidth Flash with Release of First OCP Technical Specification, Sandisk, published 2026-08-03, https://www.sandisk.com/company/newsroom/press-releases/2026/2026-08-03-Sandisk-and-sk-hynix-advance-global-standardization-of-hbf
+[^S401]: High Bandwidth Flash workstream page, Open Compute Project, published 2026-08-31, https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/
+[^S402]: SanDisk (SNDK) Q1 2027 Earnings Call Transcript, The Motley Fool, published 2026-10-30, https://www.fool.com/earnings/call-transcripts/2026/10/30/sandisk-sndk-q1-2027-earnings-call-transcript/
+[^S403]: Sandisk Reportedly Tapes Out First HBF Product, Targets 2027 Samples and 2028 Production, TrendForce News, published 2026-08-14, https://www.trendforce.com/news/2026/08/14/news-sandisk-reportedly-tapes-out-first-hbf-product-targets-2027-samples-and-2028-production/
+[^S405]: SK hynix to publish new HBF specification in January and expand cooperation with Google (in Korean), iNews24, published 2026-12-02, https://www.inews24.com/view/2033187
+[^S406]: A Discrete-Event Simulation Framework for High-Bandwidth Flash, arXiv, published 2026-12-03, https://arxiv.org/abs/2612.04793
+[^S407]: HBF Sucks? A Full-Stack Characterization of High-Bandwidth Flash for KV-Centric LLM Serving, arXiv, published 2026-08-12 (v5 2026-12-06), https://arxiv.org/abs/2608.11668
+[^S408]: Samsung Debuts New 3D HBM, Flash Memory Technologies, Mark LaPedus, published 2026-08-04, https://marklapedus.substack.com/p/samsung-debuts-new-3d-hbm-flash-memory
+[^S409]: Kioxia eyes GPU memory stack with high-bandwidth flash push, Blocks & Files, published 2026-03-20, https://www.blocksandfiles.com/flash/2026/03/20/kioxia-eyes-gpu-memory-stack-with-high-bandwidth-flash-push/5210520
+[^S410]: New HBF spec outlines tech that can give GPUs terabytes of extra memory, Tom's Hardware, published 2026-08-04, https://www.tomshardware.com/pc-components/ssds/sandisk-and-sk-hynix-unveil-hbf-spec-up-to-16-hi-nand-stacks-3-tb-s-bandwidth-ucie
+[^S411]: SK hynix Unveils AI Chip Architecture with HBF, Reportedly Boosts Performance per Watt by Up to 2.69x, TrendForce News, published 2026-02-12, https://www.trendforce.com/news/2026/02/12/news-sk-hynix-unveils-ai-chip-architecture-with-hbf-reportedly-boosts-performance-per-watt-by-up-to-2-69x/
+[^S413]: Introducing NVIDIA BlueField-4-Powered CMX Context Memory Storage Platform for the Next Frontier of AI, NVIDIA Technical Blog, published 2026-03-16, https://developer.nvidia.com/blog/introducing-nvidia-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/
+[^S419]: NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth, TrendForce, published 2026-11-19, https://www.trendforce.com/presscenter/news/20261119-13314.html
+[^S422]: Kioxia Investor Day 2026 presentation with script, Kioxia Holdings, published 2026-06-02, https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/event/asset/Kioxia_Investor_Day_2026_en_script.pdf
