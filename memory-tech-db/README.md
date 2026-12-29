@@ -29,7 +29,7 @@ The numbered folders group the substantive research:
 | `09-research-frontier/` | Academic, industry, bonding, power, thermal, and DRAM scaling research. |
 | `10-macro-drivers/` | AI datacenter demand, supply cycles, geopolitics, export controls, and pricing and contracts. |
 | `11-reference/` | Glossary (English and Chinese), standards tracker, deals, litigation, and catalyst calendar. |
-| `11 Chinese translation/` | Full Simplified Chinese translation and print PDF, for reference only. |
+| `11 Chinese translation/` | Full Simplified Chinese translation and print PDF, for reference only, plus a 55-page executive overview PDF (source in `executive-overview/`). |
 
 ## Writing Rules
 
@@ -66,6 +66,8 @@ Each chapter opens with a `Last refreshed` line and a `Key Takeaways` section. T
 ## Translation
 
 The Chinese folder mirrors the English files one for one, with the same headings, tables, diagrams, and citations. It is a reading aid. Update the English file first, then the matching Chinese file, then rebuild the PDF with `python3 tools/build_zh_pdf.py`.
+
+The executive overview, `存储器产业高管速览.pdf`, condenses the Chinese edition into one topic per page. Its text is `executive-overview/overview.md`, and its figures are drawn by `tools/overview_figures.py`. It carries no footnotes; each page names the sections it draws on. When a chapter changes a price, share, date or policy status, update the matching overview page and run `python3 tools/build_overview_pdf.py`, which fails if any topic no longer fits one page.
 
 ## Current Status
 
