@@ -1,0 +1,9 @@
+{
+  "name": "memory-tech-db-tools",
+  "private": true,
+  "type": "module",
+  "description": "Diagram checks and print-PDF rendering for the memory technology database",
+  "dependencies": { "jsdom": "^31.3.0", "mermaid": "^13.0.0" },
+  "peerDependencies": { "playwright": ">=1.55" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } }
+}
