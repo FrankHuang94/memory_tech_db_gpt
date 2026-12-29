@@ -1,129 +1,166 @@
 # EDA And Design Tools For Memory, HBM, Chiplets, And Advanced Packaging
 
-EDA is the software layer that turns memory hardware into a buildable product. In conventional memory, EDA already mattered for DRAM periphery, sense amps, repair, timing, NAND controllers, ECC, firmware, and module validation. In AI memory systems, the role expands: the package floorplan, HBM interface, interposer or bridge routing, thermal model, power integrity, UCIe/SerDes links, base-die logic, firmware policy, and system-level workload behavior all need co-design before silicon exists. That makes EDA part of the semicap ecosystem rather than a software footnote. The leading commercial stack is dominated by Synopsys, Cadence, and Siemens EDA, with Ansys, Arteris, Silvaco, IP vendors, open-source tools, and internal hyperscaler/foundry flows filling specialized roles.[^S224][^S225][^S226]
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
+
+## Key Takeaways
+
+- The HBM base die has become a leading-edge logic design. NVIDIA's NVHBM puts its memory controller in the base die, and NVIDIA is reported to have asked all three memory makers to build it on TSMC's 3 nm process.[^S298][^S697]
+- HBM4E interface IP is ready ahead of volume. GUC taped out a 16 Gb/s HBM4E PHY on TSMC N2P with CoWoS-L, and Rambus has licensed a 16 Gb/s controller since March 2026.[^S689][^S690]
+- UCIe 4.0 adds UCIe.mem, a standard link between a compute chiplet and a memory-logic die, so on-package memory no longer needs a proprietary interface.[^S607]
+- EDA vendors are selling into memory's spending boom. Synopsys ended fiscal 2026 with about $14 billion of backlog and Design IP growing 29% in the last quarter; Cadence has $8.2 billion of backlog and guides to 21% growth.[^S685][^S686]
+- The 2025 U.S. license requirement on EDA sales to China lasted from late May to early July 2025. China has kept building its own tools: Huawei and Phlexing say a domestic sign-off flow has supported chip tape-outs.[^S693][^S694]
+
+EDA turns memory hardware into a buildable product. It already mattered for DRAM periphery, sense amplifiers, repair, NAND controllers and module validation. In AI memory systems the package floorplan, HBM interface, interposer or bridge routing, thermal model, power integrity, die-to-die links, base-die logic and firmware all need co-design before silicon exists. Synopsys, Cadence and Siemens EDA dominate the commercial stack, and IP vendors, ASIC design houses, open-source tools and internal hyperscaler and foundry flows fill specialized roles.[^S224][^S225][^S226]
 
 ```mermaid
 flowchart TB
-    Workload["AI workload / memory bandwidth target"] --> Arch["Architecture exploration"]
-    Arch --> HBM["HBM stack count, capacity, bandwidth"]
-    Arch --> Chiplets["Logic chiplets / base die / UCIe links"]
-    Chiplets --> Floorplan["2.5D / 3D floorplanning"]
+    Workload["AI workload and bandwidth target"] --> Arch["Architecture exploration"]
+    Arch --> HBM["HBM stack count, height, speed"]
+    Arch --> Base["Base die: standard, custom, or NVHBM"]
+    Arch --> Chiplets["Logic chiplets and UCIe links"]
+    Base --> IP["HBM4E PHY, controller, die-to-die IP"]
+    IP --> Floorplan["2.5D and 3D floorplanning"]
     HBM --> Floorplan
-    Floorplan --> SI["Signal / power integrity"]
-    Floorplan --> Thermal["Thermal / mechanical / warpage"]
-    SI --> Signoff["Timing, EMIR, DRC/LVS, package signoff"]
+    Chiplets --> Floorplan
+    Floorplan --> SI["Signal and power integrity"]
+    Floorplan --> Thermal["Thermal, mechanical, warpage"]
+    SI --> Signoff["Timing, EMIR, DRC, LVS, package signoff"]
     Thermal --> Signoff
-    Signoff --> Tapeout["Tapeout + package release"]
-    Tapeout --> Test["ATE / package / system validation"]
+    Signoff --> Tapeout["Base die, compute die, interposer tape-outs"]
+    Tapeout --> Test["ATE, package and system validation"]
 ```
 
-## Why EDA Matters For Memory
+## Vendor Results And Position
 
-The HBM generation file treats bandwidth as a specification; EDA turns that specification into a platform. A customer deciding between six, eight, or more HBM stacks must model package area, interposer wiring, power delivery, clocking, controller placement, cache hierarchy, tensor parallelism, thermal load, and yield exposure. A memory supplier offering HBM4 or custom HBM4E must provide PHY, controller, base-die behavior, repair/RAS policy, IBIS/AMI or equivalent models, package integration rules, and customer validation collateral. If the EDA collateral is weak, second sourcing becomes harder even if the DRAM die is excellent.
+Synopsys reported fiscal fourth-quarter 2026 revenue of $2.612 billion, up about 16%, and $9.774 billion for the year, including about $3 billion from Ansys, which it now owns.[^S685] Backlog reached about $14 billion, up $3.1 billion in a quarter, driven mainly by application-optimized IP deals and EDA demand. Design IP revenue rose about 29%, with strength in memory interfaces and die-to-die links.[^S685] Management describes its fiscal 2027 guide as pragmatic on export rules and says customer behavior in China has not changed.[^S685]
 
-This is especially important for custom-HBM/base-die strategies. As HBM moves from standardized stack behavior toward accelerator-specific base-die functions, the boundary between memory vendor and accelerator designer blurs. The customer wants early models for latency, bandwidth, power, repair, telemetry, thermal response, and package routing. The memory vendor wants to avoid supporting every bespoke request as a one-off. EDA collateral is the contractual middle layer: it defines what can be simulated, verified, signed off, and tested.
+Cadence reported third-quarter revenue of $1.633 billion, up 22%, record backlog of $8.2 billion and a raised 2026 outlook of $6.387–6.417 billion.[^S686] Its CEO said business at memory companies has improved sharply from a year or two ago, and verification-software use rose at major hyperscaler and memory accounts.[^S687] Siemens reported that Digital Industries software revenue rose 13% on a comparable basis to €7.2 billion in fiscal 2026, with EDA among the main contributors in the final quarter; it does not disclose EDA separately.[^S688]
 
-## Vendor And Tool Map
-
-| EDA / IP participant | Core role | Memory and packaging linkage |
+| EDA or IP participant | Core role | Memory and packaging linkage |
 |---|---|---|
-| Synopsys | Digital implementation, verification, signoff, IP, AI-assisted flows | HBM/DDR PHY and controller IP, multi-die signoff, verification, DSO.ai-type optimization. |
-| Cadence | Digital/analog/custom IC, verification, Sigrity/Palladium/thermal/electromagnetics, IP | Package/PCB signal integrity, power integrity, chiplet/package co-design, memory interface validation. |
-| Siemens EDA | Calibre, Tessent, Questa, Veloce, HyperLynx, Xpedition, Solido | Physical verification, test/yield, hardware emulation, package/PCB analysis. |
-| Ansys | Thermal, electromagnetic, power integrity, mechanical and multiphysics simulation | CoWoS/EMIB thermal, interposer/package power and signal integrity, system cooling. |
-| Arteris / IP vendors | NoC, chiplet interconnect, system IP | Multi-die fabrics, UCIe-adjacent integration, AI accelerator data movement. |
-| Open-source / academic EDA | Architecture exploration, floorplanning, thermal, automation | Early-stage 2.5D/3D research, China localization, AI-assisted backend flow experiments. |
+| Synopsys, including Ansys | Implementation, verification, signoff, IP, multiphysics | HBM, DDR and LPDDR PHY and controllers; die-to-die IP; thermal, power and mechanical analysis |
+| Cadence | Custom and digital IC, verification, emulation, packaging and system analysis, IP | Package co-design, LPDDR6 and HBM IP, emulation for memory-heavy systems |
+| Siemens EDA | Calibre, Tessent, Questa, Veloce, HyperLynx, Xpedition, Solido | Physical verification, test and yield, package and PCB analysis |
+| Rambus | Memory controller IP | HBM4E controller up to 16 Gb/s per pin |
+| GUC and other ASIC houses | PHY, controller, turnkey custom silicon | HBM4E PHY on N2P; base-die and 3D-stack variants |
+| Arteris and other IP vendors | Network-on-chip, system IP | Data movement between chiplets |
+| Empyrean, Phlexing | Chinese domestic tools | 3D physical verification, extraction and sign-off |
+| Open-source and academic EDA | Exploration, floorplanning, thermal, automation | Early-stage 2.5D and 3D research |
 
-Synopsys is a useful anchor for scale. Public summaries describe it as supplying tools and services for semiconductor design and manufacturing, including digital and analog implementation, simulators, debug environments, and reusable semiconductor IP; they also state that Synopsys, Cadence, and Siemens EDA collectively dominated roughly 75% of the global EDA market as of 2024.[^S224] Cadence is similarly broad, with products for chip, chiplet-style product, PCB, hardware verification, IP, electromagnetics, thermal, and computational fluid dynamics workflows.[^S225] Siemens EDA, via Mentor, contributes Calibre physical verification, Tessent silicon test and yield analysis, Veloce hardware-assisted verification, Questa simulation/formal, HyperLynx/Xpedition package and PCB tools, and analog/mixed-signal tools.[^S226]
+Public summaries put the three leaders at about 75% of the global EDA market as of 2024.[^S224]
+
+## Custom HBM Base Dies
+
+The largest change since mid-2026 is who designs the base die. Through HBM3E it was a memory-maker product with limited logic. SK hynix and Samsung moved it onto foundry logic processes at HBM4, Micron follows at HBM4E, and HBM4E also opens it to customer functions.[^S353][^S573] Specifications and commercial terms are in [03-hbm-deep-dive/06-hbm4e-custom-hbm-base-die.md](../03-hbm-deep-dive/06-hbm4e-custom-hbm-base-die.md); this section covers the design-tool consequences.
+
+| Program | Base-die design and process | Status |
+|---|---|---|
+| SK hynix HBM4 and HBM4E | 12 nm TSMC base die | HBM4E 8-high in mass production from December 2026 |
+| Samsung HBM4 and HBM4E | Samsung 4 nm | HBM4 shipping; HBM4E sampled, volume in 2027 |
+| Micron HBM4E | External foundry logic base die | Sampling |
+| NVIDIA NVHBM | NVIDIA controller and custom PHY; TSMC 3 nm reported | Announced August 2026; Annapurna Labs first partner |
+| Samsung custom HBM4E for Meta | Samsung 2 nm reported | In development, unconfirmed |
+
+Sources: company statements and Korean press.[^S282][^S347][^S271][^S298][^S697][^S353][^S696]
+
+NVHBM is the most aggressive case. NVIDIA supplies the controller and offers it through NVLink Fusion. It claims up to 30% more bandwidth, 15% lower HBM power and up to 25% of accelerator area freed against HBM4E.[^S298] The figures are vendor claims without independent verification. Seoul Economic Daily reported that NVIDIA asked Samsung, SK hynix and Micron to use TSMC's 3 nm process so that parts from three suppliers behave alike and need less validation; Samsung is qualifying its own 2 nm process as a fallback.[^S697]
+
+For EDA, this has four consequences:
+
+1. **More advanced-node design starts per HBM generation.** A cube used to need one memory-maker base die. HBM4E may need a standard die plus several customer versions, each with sign-off, masks and verification.
+2. **Split ownership of verification.** The controller owner, foundry and memory maker each hold part of the model. Someone must sign off timing, power and repair across the TSV interface.
+3. **Portable IP matters more.** A controller that works on both TSMC and Samsung processes gives the customer supplier choice. Base-die wafer supply is itself short: Samsung's internal demand is reported to be doubling to 30,000 wafers a month in 2027.[^S365]
+4. **Memory makers become EDA customers at 3 nm and 2 nm.** That adds spending from companies whose tool budgets were built around DRAM design.
 
 ## HBM Interface IP And Verification
 
-HBM is an interface and verification problem as much as a DRAM-stack problem. A stack can offer terabytes per second of bandwidth, but the accelerator must place controllers, arbitrate channels, balance traffic across stacks, handle refresh, repair, ECC/RAS, telemetry, and thermal throttling. Interface IP providers therefore matter because a PHY/controller implementation can determine whether the package reaches usable bandwidth or only data-sheet bandwidth.
+A stack can offer terabytes per second, but the accelerator must place controllers, arbitrate channels, balance traffic, and handle refresh, repair, ECC, telemetry and throttling. PHY and controller quality decides whether the package reaches usable bandwidth or only its data-sheet number.
 
-Verification load rises with customization. HBM4 expands the stack interface to 2,048 bits in public JEDEC-era summaries, while HBM4E/custom HBM can add customer-specific base-die behavior. Each change creates more states for simulation, formal verification, emulation, firmware validation, and test. The design team must verify not only normal reads and writes, but training, low-power states, repair modes, thermal excursions, error injection, reset, firmware telemetry, and corner-case traffic patterns.
+Third-party HBM4E IP now matches announced DRAM speeds. GUC said on 22 September 2026 that its HBM4E PHY and controller are design-ready, adopted in customer AI ASICs and taped out on TSMC N2P with CoWoS-L, at up to 16 Gb/s. A face-up version is built to sit under a compute die in SoIC-X stacks. GUC calls its HBM4 IP on N3P silicon-proven at 12 Gb/s.[^S689] Rambus introduced an HBM4E controller in March that supports 16 Gb/s per pin and 4.1 TB/s per device and pairs with third-party PHYs.[^S690] SK hynix's production HBM4E exceeds 16 Gb/s.[^S282] The tape-out is not yet a silicon result, so timing correlation at 16 Gb/s across an interposer is the open technical question.
 
-The connection to test is direct. Siemens Tessent-style silicon test and yield analysis, Synopsys/Cadence design-for-test flows, and Advantest/Teradyne ATE programs converge when the stack moves from simulation to silicon. A test vector is easier to write when the design flow exposes observability, controllability, repair data, and failure isolation. Poor EDA/test co-design can turn a hardware bug into an expensive package-level mystery.
+Verification load rises with customization. Teams must cover training, low-power states, repair, thermal excursions, error injection, reset, telemetry and corner-case traffic in addition to normal reads and writes. The link to test is direct: vectors are easier to write when the design exposes observability, repair data and failure isolation. GUC embeds interconnect-health monitoring from proteanTecs in its PHY for that purpose.[^S689] Tester implications are in [03-testing-equipment.md](03-testing-equipment.md).
 
-## Memory Compilers, PHYs, And IP Collateral
+## LPDDR6 And SPHBM4 IP
 
-Memory design tools also sit below the HBM headline. Logic designers need SRAM compilers, register-file generators, eFuse/OTP macros, ROMs, embedded NVM options, DDR/HBM/LPDDR/CXL controller IP, PHY IP, calibration firmware, timing libraries, Liberty views, signal-integrity models, and verification IP. A memory macro is not useful to a SoC team unless it arrives with timing, power, area, variation, DFT, BIST, repair, and reliability collateral that the rest of the flow accepts.
+Accelerators and server CPUs are adding LPDDR as a capacity tier, so LPDDR6 IP belongs in the same stack. JEDEC published LPDDR6 as JESD209-6 in July 2025.[^S317] Cadence announced tape-out of a 14.4 Gb/s LPDDR6/5X memory IP system the same week.[^S692] Synopsys reported in January 2026 that its LPDDR6 PHY, brought up on TSMC N2P, achieved clean read and write eyes at 10.67 Gb/s, the limit of the first LPDDR6 samples.[^S691] The gap between 10.67 Gb/s in silicon and 14.4 Gb/s in specification reflects DRAM availability as much as PHY design.
 
-That collateral matters more as process nodes and packages specialize. A foundry SRAM macro on a 3 nm or 2 nm node has different voltage, leakage, yield, and variation behavior than a mature-node SRAM macro used for I/O or power-management logic. A custom HBM base die may need customer-specific telemetry and repair modes that connect to firmware and system management. An AI accelerator with UCIe memory chiplets needs interface models that preserve enough physical detail to predict power and latency but enough abstraction to let architects iterate quickly. The commercial value of EDA/IP vendors is therefore partly in creating reusable trust: the customer believes the model will correlate with silicon.
+SPHBM4 opens another IP slot. The standard published in July 2026 keeps HBM4 DRAM dies and changes the base die to 512 serialized data signals on organic substrates.[^S283] Hosts need a different PHY from HBM4 with higher per-pin speed and longer reach, plus package models for organic routing. Controller logic can largely carry over.
 
-Memory compilers are also yield-management tools. If the compiler exposes redundancy, repair, ECC, built-in self-test, retention modes, and voltage corners correctly, the design team can trade area for yield and power. If the compiler hides too much, the team discovers yield or timing problems late. In high-value AI packages, late discovery is expensive because one repair-policy issue can propagate from die yield into stack yield, package yield, and field reliability.
+## UCIe 4.0 And On-Package Memory
 
-## AI-Assisted EDA
+UCIe 4.0, released on 12 November 2026, adds a standard memory link. It succeeds version 3.0 of August 2025, which raised data rates to 64 GT/s.[^S612] UCIe.mem connects compute chiplets to memory-logic dies over the existing UCIe physical and adapter layers. The consortium cites data efficiency up to 93.75%, about 2.5 TB/s per millimeter of die edge, and up to 80% better power efficiency, and says version 4.0 is backward compatible.[^S607] The release also adds link-health monitoring and security features for chiplet state.[^S607]
 
-AI-assisted EDA is becoming a workflow layer, not only a marketing term. Public Synopsys summaries describe Synopsys.ai tools such as DSO.ai for design-space optimization, VSO.ai for verification, TSO.ai for test optimization, and ASO.ai for analog circuit design, with reinforcement-learning-like optimization around power, performance, and area and broader attempts to automate debugging and repetitive engineering work.[^S224] Even if productivity claims vary by customer, the direction matters: design complexity is outgrowing linear headcount growth.
+This formalizes an idea already in the literature. A 2025 paper proposed on-package memory with UCIe, either by placing LPDDR6 or HBM behind a logic die or by giving a DRAM die native UCIe, and claimed up to 10 times higher bandwidth density and up to three times lower latency and power against HBM4 and LPDDR on-package options.[^S230] Those are modeled results.
 
-For memory and packaging, AI-assisted EDA can help in three places. First, it can search package floorplans, HBM stack placements, and UCIe link configurations under power/thermal constraints. Second, it can optimize implementation and verification scripts that currently depend on senior engineers' tacit knowledge. Third, it can mine logs, DRC/LVS errors, timing violations, and simulation failures to accelerate closure. The risk is overtrust: an AI assistant can suggest a legal-looking script or floorplan that passes an intermediate check but fails signoff correlation. Therefore, AI EDA should be viewed as an accelerator for expert workflows, not a substitute for physical signoff.
-
-```mermaid
-flowchart LR
-    Logs["EDA logs, PDK notes, package constraints"] --> AIAgent["AI-assisted EDA agent"]
-    AIAgent --> Scripts["Scripts and flow tuning"]
-    AIAgent --> Floorplan["Floorplan / package exploration"]
-    AIAgent --> Debug["Violation triage"]
-    Scripts --> Human["Expert review"]
-    Floorplan --> Human
-    Debug --> Human
-    Human --> Signoff["Foundry/package signoff"]
-```
-
-## DFM, Yield, And Signoff Closure
-
-Design-for-manufacturing is where EDA connects back to semicap. KLA can inspect defects and Applied/Lam/TEL can tune process steps, but the design must also respect patterning, density, spacing, thermal, and reliability rules. In memory systems, DFM spans DRAM die, base die, interposer, substrate, and board. A routing choice that is legal on a die can be poor at the package level because it creates power noise, thermal coupling, or escape-routing stress.
-
-Calibre-like physical verification, parasitic extraction, EMIR analysis, power-integrity simulation, thermal simulation, and package DRC are therefore part of the memory capacity story. If signoff rules are too loose, silicon fails. If rules are too conservative, customers overdesign, leaving performance or area unused. Better EDA can release guardband only when it correlates with silicon, package test, and field data. The June 2026 firmware/3.5D co-optimization paper's claim of potential guardband reduction is interesting for that reason, even though the authors explicitly note that silicon validation is pending.[^S229]
-
-## 2.5D/3D Architecture Exploration
-
-The industry still lacks perfect early-stage tools for chiplet and package architecture. A May 2026 arXiv paper, CLIPGen, argued that advanced 2.5D systems-in-package increasingly depend on packaging and interconnect choices, but architects often face a gap between inflexible detailed models and overly abstract models that cannot guide architecture decisions.[^S227] CLIPGen generates chiplet link IP models and standard collateral including Verilog, Liberty, LEF, and datasheets, and its case study explored UCIe interfaces across packaging options.[^S227]
-
-That is precisely the problem facing AI memory architects. A decision to use HBM, on-package LPDDR, UCIe-attached memory, EMIB bridges, CoWoS interposers, or organic-substrate paths cannot be postponed until physical design. The package choice affects bandwidth density, latency, power, area, cost, cooling, yield, test, and board design. Early exploration tools that generate credible power/performance/area and physical collateral can reduce the chance that a promising architecture dies when package realities arrive.
+UCIe.mem competes with NVHBM on principle. Both move the controller or memory logic away from the compute die. NVHBM does so inside one vendor's ecosystem, and UCIe.mem does so through an open standard. Hyperscalers building their own ASICs gain a non-NVIDIA route, but only when a memory maker ships a logic die that supports it. No such product had been announced in the sources reviewed.
 
 ```mermaid
 flowchart LR
-    OptionA["Full silicon interposer + HBM"] --> Compare["PPA + thermal + cost comparison"]
-    OptionB["Bridge / EMIB + HBM"] --> Compare
-    OptionC["UCIe on-package memory"] --> Compare
-    OptionD["Fan-out / organic path"] --> Compare
+    A["Standard HBM4E on interposer"] --> Compare["PPA, thermal, cost and supply comparison"]
+    B["NVHBM or custom base die"] --> Compare
+    C["UCIe.mem memory-logic die"] --> Compare
+    D["SPHBM4 on organic substrate"] --> Compare
+    E["LPDDR6 capacity tier"] --> Compare
     Compare --> Select["Architecture selection"]
     Select --> Collateral["RTL, Liberty, LEF, package constraints"]
     Collateral --> Signoff["EDA signoff and verification"]
 ```
 
-## Thermal, Power, And Mechanical Co-Design
+## Memory Compilers, PHYs, And IP Collateral
 
-Thermal modeling is now part of memory architecture. A 2025 arXiv paper on 3D-ICE 4.0 argued that advanced 2.5D/3D heterogeneous chiplet systems have intricate heat paths and power densities that challenge traditional compact thermal models; it reported speedups of 3.61x-6.46x over state-of-the-art tools while reducing grid complexity by more than 23.3% without compromising accuracy.[^S228] Those claims matter because thermal simulation must run early enough to influence floorplan, not only late enough to diagnose a problem.
+Memory design tools also sit below the HBM headline. Logic designers need SRAM compilers, register files, one-time-programmable macros, embedded non-volatile options, controller and PHY IP, calibration firmware, timing libraries, signal-integrity models and verification IP. A macro is useful only when it arrives with timing, power, variation, DFT, repair and reliability collateral that the rest of the flow accepts.
 
-Process-induced performance degradation is another co-design frontier. A June 2026 arXiv paper on 3.5D heterogeneous packages modeled Intel-style Foveros Direct 3D, PowerVia, EMIB-T, UCIe, and HBM5 in a pre-silicon firmware co-optimization framework; it used thermal-electrical co-simulation over a 90,000-step LLM inference dataset and reported a thermal-load correlation of R2 = 0.9911, plus projected 20-30% released compute and 65-68% EDA guard-band reduction, while noting silicon validation was still pending.[^S229] Even if those projections are research-stage, the point is important: firmware, workload scheduling, voltage rails, thermal maps, HBM leakage, and package design are becoming one optimization surface.
+Compilers are yield tools as well. If redundancy, repair, ECC, built-in self-test and voltage corners are exposed correctly, the team can trade area for yield and power. If they are hidden, timing or yield problems surface late, and in an AI package one repair-policy error can propagate from die yield into stack, package and field reliability. The commercial value of IP vendors is confidence that the model will match silicon.
 
-For HBM platforms, thermal EDA affects stack count, stack placement, power caps, memory-controller policy, cooling design, and reliability guardbands. A package may be electrically routable but thermally unusable. It may pass average thermal limits but create local hot spots that hurt HBM retention or base-die timing. Signoff therefore needs multi-physics coupling: electrical, thermal, mechanical, and workload-aware behavior.
+## AI-Assisted EDA
 
-## UCIe And On-Package Memory
+AI assistance has moved from optimization features to agents. Synopsys says it has more than 100 active engagements for its agent tools and that customers adopting agentic flows renewed with more licenses in the fourth quarter.[^S685] Cadence launched a portfolio of domain-specific models and agent products; it cites a 34-fold productivity gain on some tasks at Renesas and faster power, performance and area exploration at Samsung Foundry.[^S686][^S687] These are vendor-reported cases.
 
-UCIe expands the memory design space beyond classic HBM. A 2025 arXiv paper proposed on-package memory using Universal Chiplet Interconnect Express with memory semantics, either by reusing LPDDR6/HBM through a logic die connected to the SoC over UCIe or by having a DRAM die natively support UCIe.[^S230] The paper reported approaches with up to 10x higher bandwidth density, up to 3x lower latency, up to 3x lower power, and lower cost compared with existing HBM4 and LPDDR on-package memory solutions.[^S230]
+For memory and packaging, the useful targets are floorplan and stack-placement search under thermal limits, triage of DRC, LVS and timing violations, and generation of verification tests for base-die variants. The risk is overtrust. A legal-looking script or floorplan can pass an intermediate check and fail signoff correlation, so foundry-certified physical signoff remains the gate.
 
-The investment significance is not that UCIe memory immediately displaces HBM. It is that EDA and IP must support more memory-interface choices. Accelerator designers will compare HBM, custom HBM, SPHBM-like branches, LPDDR-on-package, UCIe memory chiplets, CXL memory, and HBF-like flash tiers. Each option needs models, controllers, PHYs, timing constraints, package rules, thermal behavior, and software/runtime hooks. The design toolchain becomes the platform where those tradeoffs are made.
+```mermaid
+flowchart LR
+    Logs["EDA logs, PDK notes, package constraints"] --> Agent["AI-assisted EDA agent"]
+    Agent --> Scripts["Scripts and flow tuning"]
+    Agent --> Plan["Floorplan and package exploration"]
+    Agent --> Debug["Violation triage and test generation"]
+    Scripts --> Human["Expert review"]
+    Plan --> Human
+    Debug --> Human
+    Human --> Signoff["Foundry and package signoff"]
+```
 
-## China And Open EDA
+## Architecture Exploration, Thermal And Signoff
 
-EDA is also geopolitical. May 2026 coverage reported that Peking University built a prototype EDA tool for Huawei's LogicFolding architecture, a "true-3D" flow that optimized multilayer chips as one vertical structure and showed early results including a 30% reduction in internal wire length, improved performance, and better thermal management versus conventional workflows.[^S231] The article said Huawei had presented LogicFolding at ISCAS 2026 as a path toward density comparable to 1.4 nm processes by 2031 without EUV, while also noting that Chinese EDA firms still trail Western suppliers in digital-flow tools for advanced nodes.[^S231]
+Early-stage tools for 2.5D systems remain immature. CLIPGen, a May 2026 paper, argued that architects face a gap between inflexible detailed models and overly abstract ones, and generates link models with Verilog, Liberty, LEF and datasheets for UCIe interfaces across packaging options.[^S227] The need is practical: a choice among HBM, LPDDR, UCIe memory, EMIB, CoWoS or organic paths cannot wait until physical design, because it fixes bandwidth, latency, power, cost, cooling and supply risk. In 2026 supply risk joined the list. A design tied to EMIB-T or CoWoS-L inherits that technology's substrate yield and slot allocation.
 
-That is directly relevant to memory. China can localize some device and package ideas, but advanced memory and AI accelerators require trusted EDA flows, foundry PDKs, physical verification, timing signoff, DFM, package co-design, and silicon correlation. A university prototype can prove a concept; commercial-grade EDA requires years of foundry data, tool integration, customer support, and signoff acceptance. For CXMT/YMTC and Chinese AI chip designers, EDA localization is therefore both an aspiration and a bottleneck.
+Thermal modeling has to run early enough to change the floorplan. The 3D-ICE 4.0 paper reported speedups of 3.61–6.46 times over existing tools with 23.3% less grid complexity and no accuracy loss.[^S228] A June 2026 paper on 3.5D packages modeled Foveros Direct, EMIB-T, UCIe and HBM5 with firmware in the loop and projected 20–30% released compute and 65–68% smaller guardbands, while noting that silicon validation was pending.[^S229] The Synopsys–Ansys combination is a commercial bet on the same convergence of electrical, thermal and mechanical analysis.
 
-Open-source EDA and AI-assisted flows add a second vector. IICPilot, a 2024 arXiv framework, used LLM-based agents to automate backend design tasks including script generation, EDA tool invocation, design-space exploration, container-based compute allocation, and exception management across tools such as OpenROAD and iEDA.[^S232] This will not replace signoff-grade commercial tools soon, but it can lower the experimentation barrier and accelerate domestic or academic design flows.
+HBM constraints sharpen the need. SK hynix says thermal burden has risen 2.2 times across recent HBM generations while cube height is capped at 775 microns.[^S336] Signoff rules that are too loose fail in silicon; rules that are too conservative waste bandwidth already paid for in scarce DRAM wafers.
+
+## China And EDA Export Controls
+
+U.S. controls on EDA have been brief so far. In late May 2025 the Commerce Department told Synopsys, Cadence and Siemens that sales to China needed licenses. It rescinded the letters in early July 2025 as bilateral trade tensions eased, and the vendors resumed sales.[^S693] The Export Controls Modernization Act that Congress passed in December 2026 centers on AI chips and manufacturing equipment, and was not confirmed as law on 28 December.[^S289][^S290] The episode showed Chinese customers that access can be withdrawn within days.
+
+Domestic tools are advancing where Huawei needs them most: 3D stacking. Peking University built a prototype flow for Huawei's LogicFolding architecture that reported a 30% cut in internal wire length.[^S231] In November 2026 Huawei and Hangzhou-based Phlexing said a jointly developed extraction and sign-off toolchain, integrated with other Chinese software, had supported the tape-out of a large batch of Huawei chips.[^S694] Empyrean launched a 3D physical-verification platform in June and says AI agents cut one layout task from four weeks to one.[^S694][^S695] These are company claims, and trade press still describes place-and-route and sign-off as dominated by Synopsys and Cadence.[^S694]
+
+For CXMT and YMTC the relevance is indirect but growing. Domestic HBM needs a logic base die, PHY and package signoff, and YMTC's bonded-array NAND expertise is a natural base for 3D flows. Commercial-grade EDA still requires years of foundry data and customer correlation. Open tools lower the entry barrier: IICPilot, a 2024 framework, used language-model agents to automate backend tasks across OpenROAD and iEDA.[^S232]
 
 ## KPI Watchlist
 
-Track HBM PHY/controller IP availability for HBM4/HBM4E and customer-custom base dies. Track Synopsys, Cadence, and Siemens multi-die signoff announcements, especially tools that bridge die, interposer, substrate, package, and board. Track thermal and power-integrity tool adoption for CoWoS, EMIB, Foveros, and hybrid-bonded packages. Track UCIe memory semantics and whether on-package memory proposals move from papers into customer roadmaps.[^S230] Track China-local EDA progress in true-3D design, advanced-node physical verification, and package-aware signoff.[^S231]
+- First silicon results for 16 Gb/s HBM4E PHYs, and Synopsys or Cadence HBM4E tape-out announcements.
+- Whether NVHBM base dies are single-sourced at TSMC or Samsung's 2 nm version qualifies.
+- Number of custom base-die programs per memory maker, starting with NVIDIA, AMD, Meta and Annapurna Labs.
+- First memory-logic die that supports UCIe.mem.
+- Synopsys Design IP growth after the backlog jump, and Cadence IP growth in 2027.
+- LPDDR6 speed grades above 10.67 Gb/s demonstrated with DRAM.
+- Any new U.S. license requirement on EDA, and Chinese adoption of domestic 3D sign-off at memory makers.
 
-The core risk is correlation. EDA tools are only as valuable as their silicon correlation. A thermal model, parasitic extraction, or timing signoff method that misses package reality can cause late respins, yield loss, or conservative guardbands. The core opportunity is the opposite: better EDA can release performance, reduce overdesign, shorten package iteration, and help customers choose the right memory tier before committing billions of dollars of wafers, HBM stacks, and packaging capacity.
+The core risk remains correlation. A thermal model, extraction or timing method that misses package reality causes respins, yield loss or excess guardband. The core opportunity is that each HBM generation now consumes leading-edge logic design effort, a market that barely existed for EDA and IP vendors before HBM4.
 
 ## Database Links
 
-This file connects [03-hbm-deep-dive/05-hbm-customer-ecosystem.md](../03-hbm-deep-dive/05-hbm-customer-ecosystem.md), [07-semicap-ecosystem/02-substrate-interposer-osat.md](02-substrate-interposer-osat.md), [07-semicap-ecosystem/03-testing-equipment.md](03-testing-equipment.md), [08-manufacturing-process/03-hbm-packaging-process-flow.md](../08-manufacturing-process/03-hbm-packaging-process-flow.md), and [09-research-frontier/02-hybrid-bonding-advanced-packaging.md](../09-research-frontier/02-hybrid-bonding-advanced-packaging.md). The shared theme is that memory architecture, physical design, packaging, test, firmware, and thermal behavior can no longer be optimized in separate silos.
+This file connects [03-hbm-deep-dive/05-hbm-customer-ecosystem.md](../03-hbm-deep-dive/05-hbm-customer-ecosystem.md), [02-substrate-interposer-osat.md](02-substrate-interposer-osat.md), [03-testing-equipment.md](03-testing-equipment.md), [08-manufacturing-process/03-hbm-packaging-process-flow.md](../08-manufacturing-process/03-hbm-packaging-process-flow.md), and [09-research-frontier/02-hybrid-bonding-advanced-packaging.md](../09-research-frontier/02-hybrid-bonding-advanced-packaging.md).
 
 ## Sources
 
@@ -136,3 +173,30 @@ This file connects [03-hbm-deep-dive/05-hbm-customer-ecosystem.md](../03-hbm-dee
 [^S230]: On-Package Memory with Universal Chiplet Interconnect Express, arXiv, published 2025-10-07, https://arxiv.org/abs/2510.06513
 [^S231]: Chinese university builds 3D chip design tool tailored to Huawei's LogicFolding architecture, Tom's Hardware, published 2026-05-28, https://www.tomshardware.com/tech-industry/semiconductors/peking-university-builds-3d-chip-design-tool-tailored-to-huaweis-logicfolding-architecture
 [^S232]: IICPilot: An Intelligent Integrated Circuit Backend Design Framework Using Open EDA, arXiv, published 2024-07-17, https://arxiv.org/abs/2407.12576
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S282]: SK hynix Completes Development and Begins Mass Production of HBM4E, SK hynix Newsroom, published 2026-12-27, https://news.skhynix.com/en/mass-production-hbm4e/
+[^S283]: New JEDEC SPHBM4 Standard Enables HBM4-Class Bandwidth on Organic Substrates, JEDEC via Business Wire/Yahoo Finance, published 2026-07-13, https://finance.yahoo.com/technology/ai/articles/jedec-sphbm4-standard-enables-hbm4-150000348.html
+[^S289]: The Export Controls Modernization Act Passes Congress, Baker McKenzie, published 2026-12-24, https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more/
+[^S290]: Trump says he won't sign chip export control bill but will let it become law, ABC News, published 2026-12-28, https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507
+[^S298]: Nvidia unveils NVHBM to design HBM controller in-house, Digital Today, published 2026-08-27, https://www.digitaltoday.co.kr/en/view/97038/nvidia-unveils-nvhbm-to-design-hbm-controller-in-house
+[^S317]: JEDEC Releases New LPDDR6 Standard to Enhance Mobile and AI Memory Performance, JEDEC, published 2025-07-09, https://www.jedec.org/news/pressreleases/jedec%C2%AE-releases-new-lpddr6-standard-enhance-mobile-and-ai-memory-performance
+[^S347]: SK hynix Hits HBM4E Mass Production Milestone, Betting on 8-High over 12-High as NVIDIA Demand Reportedly Shifts, TrendForce News, published 2026-12-28, https://www.trendforce.com/news/2026/12/28/news-sk-hynix-hits-hbm4e-mass-production-milestone-betting-on-8-high-over-12-high-as-nvidia-demand-reportedly-shifts/
+[^S353]: NVIDIA's NVHBM Reshapes Base Die Strategies: How Micron, Samsung Are Bringing TSMC Into the Fold, TrendForce News, published 2026-10-09, https://www.trendforce.com/news/2026/10/09/news-nvidias-nvhbm-reshapes-memory-makers-base-die-strategies-as-micron-samsung-turn-to-external-foundries/
+[^S365]: Samsung Grapples with HBM Base Die Crunch as Internal Demand Seen Doubling to 30K per Month in 2027, TrendForce News, published 2026-11-25, https://www.trendforce.com/news/2026/11/25/breaking-samsung-grapples-with-hbm-base-die-crunch-as-internal-wafer-demand-seen-doubling-to-30k-per-month-in-2027/
+[^S336]: Hot Chips 2026: SK hynix pushes hybrid bonding to HBM5 as AI memory hits 775-micron ceiling, Tom's Hardware, published 2026-08-24, https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling
+[^S573]: Samsung Evolving HBM Base Die at Hot Chips 2026, ServeTheHome, published 2026-08-23, https://www.servethehome.com/samsung-evolving-hbm-base-die-at-hot-chips-2026/
+[^S607]: UCIe 4.0 intros means to boost chiplet memory bandwidth and power efficiency, SDxCentral, published 2026-12-01, https://www.sdxcentral.com/news/ucie-40-intros-means-to-boost-chiplet-memory-bandwidth-and-power-efficiency/
+[^S612]: UCIe Consortium press releases, UCIe Consortium, accessed 2026-12-29, https://www.uciexpress.org/press-releases
+[^S685]: Synopsys Q4 2026 Earnings Call Transcript, The Motley Fool via Yahoo Finance, published 2026-12-09, https://finance.yahoo.com/markets/stocks/articles/synopsys-snps-q4-2026-earnings-150125403.html
+[^S686]: Cadence Reports Third Quarter 2026 Financial Results, Cadence via Business Wire/AOL, published 2026-10-26, https://www.aol.com/articles/cadence-reports-third-quarter-2026-200200000.html
+[^S687]: Cadence Q3 2026 Earnings Call Transcript, The Motley Fool, published 2026-10-26, https://www.fool.com/earnings/call-transcripts/2026/10/26/cadence-cdns-q3-2026-earnings-call-transcript/
+[^S688]: Q4 2026: Automation Boosts Siemens' Earnings, Computer&Automation, published 2026-11, exact day not listed on page, https://www.computer-automation.de/industrial-software/q4-2026--automation-boosts-siemens--earnings.htm?thema=plc-830294
+[^S689]: GUC Announces 2nm 16 Gbps HBM4E IP, Global Unichip Corp., published 2026-09-22, https://www.guc-asic.com/en/news/PressReleases/PR_20260922
+[^S690]: Rambus targets AI memory bottlenecks with new HBM4E controller IP, SiliconANGLE, published 2026-03-04, https://siliconangle.com/2026/03/04/rambus-targets-ai-memory-bottlenecks-new-hbm4e-controller-ip-1/
+[^S691]: Delivering LPDDR6 Read/Write Eyes at 10.67 Gb/s, Synopsys, published 2026-01-20, https://www.synopsys.com/blogs/chip-design/delivering-lpddr6-read-write-eyes-10-6-gbps.html
+[^S692]: Cadence IP for LPDDR6 Launched, ServeTheHome, published 2025-07-12, https://www.servethehome.com/cadence-ip-for-lpddr6-launched/
+[^S693]: US lifts export control of chip design software to China, South China Morning Post, published 2025-07-03, https://www.scmp.com/tech/policy/article/3316742/tech-war-us-lifts-export-control-chip-design-software-china
+[^S694]: Huawei Claims Domestic EDA Breakthrough for Tau Scaling Law, Backed by Successful Chip Tape-Outs, TrendForce News, published 2026-11-30, https://www.trendforce.com/news/2026/11/30/news-huawei-claims-domestic-eda-breakthrough-for-tau-scaling-law-backed-by-successful-chip-tape-outs/
+[^S695]: China's Empyrean Reportedly Cuts Chip Design Task from 4 Weeks to One with AI, TrendForce News, published 2026-09-15, https://www.trendforce.com/news/2026/09/15/news-chinas-empyrean-reportedly-cuts-chip-design-task-from-4-weeks-to-one-with-ai-eyes-new-eda-opening-with-tau-law/
+[^S696]: Samsung Reportedly Developing Custom HBM4E for Meta, Plans 2nm Base Die Production, TrendForce News, published 2026-11-17, https://www.trendforce.com/news/2026/11/17/news-samsung-reportedly-developing-custom-hbm4e-for-meta-plans-2nm-base-die-production/
+[^S697]: NVIDIA Reportedly Pushes TSMC 3nm NVHBM Base Dies for Samsung, SK hynix, Micron, TrendForce News, published 2026-10-19, https://www.trendforce.com/news/2026/10/19/news-nvidia-reportedly-pushes-tsmc-3nm-nvhbm-base-dies-for-samsung-sk-hynix-micron-in-unlikely-foundry-tie-up/

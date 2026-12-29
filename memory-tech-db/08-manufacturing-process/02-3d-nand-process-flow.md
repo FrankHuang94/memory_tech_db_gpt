@@ -1,24 +1,52 @@
 # 3D NAND Process Flow
 
-3D NAND manufacturing is the memory industry's most literal example of vertical scaling. Planar NAND increased density by shrinking cells laterally until interference, endurance, and lithography economics became unattractive; 3D NAND instead stacks wordline layers, etches vertical channels through the stack, builds charge-trap memory cells around those channels, and connects the strings to peripheral CMOS and package I/O. Public flash-memory references describe the architecture shift from planar floating-gate NAND toward 3D charge-trap and CMOS-under-array or bonded-array approaches, while Kioxia's BiCS roadmap frames the current strategic split between layer-count scaling and CBA-enabled performance/power improvements.[^S018][^S174]
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
+
+## Key Takeaways
+
+- Wafer bonding is becoming the standard NAND architecture. Samsung's V10 (more than 400 word lines) and SK hynix's 375-layer V10 are each company's first bonded NAND, Micron adopts wafer-on-wafer bonding at G11 in the second half of 2027, and Kioxia, Sandisk and YMTC already ship bonded designs.[^S271][^S581][^S584]
+- Layer count alone no longer ranks suppliers. Samsung will present a "5XX-layer" 42 Gb/mm² TLC die at ISSCC 2027, while Solidigm reaches 31 Gb/mm² with only 240 layers by storing five bits per cell.[^S561]
+- Molybdenum is replacing part of the tungsten in wordlines. Samsung has used it since its 286-layer V9, and SK hynix introduces it at 375 layers with Tokyo Electron furnace tools.[^S580]
+- Cryogenic etch is now required to keep the number of decks low. Tokyo Electron estimates that a two-deck design above 400 layers needs holes at least 8 µm deep per deck.[^S585] Samsung's V10 uses three decks.[^S581]
+- Production status needs separate tracking from announcements. SK hynix targeted 375-layer output by the end of 2026 for enterprise SSDs in the first half of 2027.[^S580][^S584] Press reports say Samsung V10 and Kioxia's 332-layer BiCS10 have started production, but volumes are not disclosed.[^S583]
+- The investment case is less one-sided than it was in mid-2026. SEMI raised 2026 NAND equipment spending to $16.6 billion (+56.3%), while TrendForce expects NAND contract prices to start falling in the first quarter of 2027.[^S280][^S293]
+
+3D NAND is the memory industry's most direct example of vertical scaling. Planar NAND increased density by shrinking cells laterally until interference, endurance and lithography cost became unattractive. 3D NAND stacks wordline layers, etches vertical channels through the stack, builds memory cells around those channels, and connects the strings to peripheral CMOS and package I/O.[^S018]
 
 ```mermaid
 flowchart TB
-    W["300 mm wafer start"] --> CMOS["Peripheral CMOS<br/>decode, page buffers, charge pumps, I/O"]
-    CMOS --> Stack["Alternating film stack<br/>oxide/nitride or oxide/sacrificial layers"]
-    Stack --> CH["Channel-hole lithography and high-aspect-ratio etch"]
+    CMOS["CMOS wafer<br/>decode, page buffers, charge pumps, I/O"] --> Bond["Wafer-to-wafer bond<br/>CBA, Xtacking, BV-NAND, G11"]
+    W["Array wafer start"] --> Stack["Alternating film stack<br/>oxide / nitride pairs, 2-3 decks"]
+    Stack --> CH["Channel-hole lithography and cryogenic high-aspect-ratio etch"]
     CH --> Cell["Memory-cell formation<br/>blocking layer, charge trap, tunnel oxide, channel fill"]
-    Cell --> WL["Wordline replacement / gate fill<br/>metal gate and dielectric integration"]
+    Cell --> WL["Wordline replacement / gate fill<br/>tungsten or molybdenum"]
     WL --> Stair["Staircase and contact formation"]
-    Stair --> BEOL["Interconnect, passivation, wafer sort"]
+    Stair --> Bond
+    Bond --> BEOL["Thinning, interconnect, passivation, wafer sort"]
     BEOL --> Package["Die stack, package, SSD qualification"]
 ```
 
-This file should be read after [02-history/02-nand-evolution.md](../02-history/02-nand-evolution.md), which covers the planar-to-3D transition and SLC/MLC/TLC/QLC tradeoffs. It also cross-links to [07-semicap-ecosystem/01-wafer-fab-equipment-vendors.md](../07-semicap-ecosystem/01-wafer-fab-equipment-vendors.md) for the equipment basket and [07-semicap-ecosystem/04-materials-chemicals.md](../07-semicap-ecosystem/04-materials-chemicals.md) for the gases, CMP, cleans, and precursors that make the process repeatable. The emphasis here is the wafer route: how the stack is built, opened, converted into cells, contacted, bonded or integrated with CMOS, tested, and sent into SSD products.
+This file should be read after [02-history/02-nand-evolution.md](../02-history/02-nand-evolution.md), which covers the planar-to-3D transition and SLC/MLC/TLC/QLC tradeoffs. It cross-links to [07-semicap-ecosystem/01-wafer-fab-equipment-vendors.md](../07-semicap-ecosystem/01-wafer-fab-equipment-vendors.md) for the equipment basket and [07-semicap-ecosystem/04-materials-chemicals.md](../07-semicap-ecosystem/04-materials-chemicals.md) for gases, CMP, cleans and precursors.
+
+## Generation Map, End-2026
+
+| Vendor and node | Layers | Array/periphery integration | Notable process points | Status at 2026-12-28 |
+|---|---|---|---|---|
+| Samsung V10 BV-NAND | More than 400 word lines | Cell and periphery wafers bonded | Three-stack hole merge; bit density up more than 58% on V9; I/O above 4.8 Gb/s; power down more than 25% (vendor figures).[^S581] | Production start reported in August; volume not disclosed.[^S583] |
+| Samsung next | "5XX" | Wafer bonding | 1.5Tb TLC, 42 Gb/mm², 6.8 Gb/s per pin, 290 MB/s write.[^S561] | ISSCC 2027 paper |
+| SK hynix V10 | 375 | First SK hynix NAND with wafer bonding.[^S584] | Partial molybdenum wordline; label cut from "400-layer class" because of etch and stack difficulty; 1Tb TLC at 4.8 Gb/s.[^S561][^S580] | Line transfer at M15 targeted for end-2026.[^S580] |
+| SK hynix V9 | 321 | Periphery under cell | 2Tb QLC with six planes.[^S042] | More than half of its domestic NAND output planned for 4Q26.[^S269] |
+| Kioxia / Sandisk BiCS10 | 332 | CMOS directly bonded to array (CBA) | 1Tb TLC at 4.8 Gb/s, read as three decks of 100+ layers.[^S582] | Sampling since July; mass production reported in August, against an earlier 2027 expectation.[^S582][^S583] |
+| Micron G9 | 276 | CMOS under array, single wafer | More than half of NAND bits and nearly two-thirds of data-center NAND bits.[^S271] | Volume |
+| Micron G11 | More than 400 | Wafer-on-wafer bonding | About twice the bit density of G9 (target).[^S271] | Ramp in 2H27 |
+| YMTC Xtacking 4.0 | 294 gates, 267 active word lines | Wafer bonding since its first generations | 1Tb TLC and 2Tb QLC; most shipments are still 160 and 232 layers.[^S287] | Volume |
+| Solidigm PLC | 240 | Floating gate | 2.5Tb, five bits per cell, 31 Gb/mm².[^S561] | ISSCC 2027 paper |
+
+Until mid-2026 Kioxia's bonded approach could be set against SK hynix's focus on layer count. That contrast has closed: SK hynix, Samsung and Micron have all adopted bonding at their next nodes, and the open questions are cost, yield and timing.
 
 ## Process Economics
 
-The 3D NAND cost curve is dominated by three linked variables: layers, yield, and time in fab. More layers can increase bits per wafer, but they also raise deposition time, film stress, high-aspect-ratio etch difficulty, channel-fill complexity, staircase contact burden, inspection requirements, and test time. That is why layer count alone is an incomplete metric. Kioxia's current public roadmap is a useful example: its BiCS8 page emphasizes CBA and OPS for density, performance, and power efficiency; its BiCS9 sampling story describes a hybrid approach using mature array structures plus CBA and Toggle DDR 6.0; and its BiCS10 roadmap points to a 332-layer class product family.[^S174][^S180] SK hynix's 321-layer 2Tb QLC mass-production announcement shows the opposite side of the same race: extremely high layer counts and six-plane organization are being pushed into high-capacity consumer and later enterprise SSDs.[^S042]
+The 3D NAND cost curve is dominated by three linked variables: layers, yield and time in fab. More layers increase bits per wafer, but they also raise deposition time, film stress, etch difficulty, channel-fill complexity, staircase burden, inspection requirements and test time. SK hynix's reduction from a planned 400-class node to 375 layers is a public example of the tradeoff.[^S580] The Elec's source puts its following nodes at 480 and 604 layers.[^S580]
 
 ```mermaid
 flowchart LR
@@ -34,11 +62,13 @@ flowchart LR
     Cycle --> Cost
 ```
 
-Unlike DRAM, NAND does not require a capacitor for every bit. The cell is a charge-storage device in a vertical string, and the controller plus ECC hide much of the raw media's analog behavior from the host. That makes NAND a spectacular density technology, but not a simple one. TLC and QLC store multiple bits per cell by slicing threshold-voltage windows more finely; therefore, process variation, layer-to-layer variation, retention loss, program disturb, read disturb, and endurance all translate into controller overhead and product qualification. A 2018 3D NAND characterization paper found that 3D NAND introduced error sources not seen in the same way in planar NAND, including layer-to-layer process variation, early retention loss, and retention interference.[^S238] The paper is older than current 2026 products, but the mechanism remains a useful warning: vertical scaling creates vertical reliability gradients.
+Density can also come from other directions: tighter lateral cell pitch, thinner layers, more bits per cell, and moving the periphery out of the array footprint. Kioxia's BiCS9 combines a mature 112-layer or 218-layer class array with a new CMOS wafer and interface, showing that a supplier can improve performance without adding layers.[^S174][^S005][^S582]
+
+TLC and QLC store multiple bits by slicing threshold-voltage windows more finely, so process variation, retention loss, program and read disturb, and endurance all translate into controller overhead and qualification work. A 2018 characterization paper identified error sources specific to 3D NAND, including layer-to-layer process variation, early retention loss and retention interference.[^S238] Vertical scaling still creates vertical reliability gradients.
 
 ## Peripheral CMOS And Array Strategy
 
-3D NAND can be organized with peripheral CMOS beside the array, under the array, or fabricated separately and bonded to the memory array. Public flash-memory summaries describe CMOS-under-array and related schemes as routes to place control circuitry underneath or above the memory array, improving die-area efficiency and allowing more planes without simply expanding periphery area.[^S018] Kioxia's CBA approach is the more aggressive bonding version: logic and memory-cell wafers are fabricated separately under optimized conditions and then bonded into a single device, which Kioxia positions as improving density, performance, and power efficiency.[^S174][^S180]
+The periphery can sit beside the array, under the array on the same wafer, or on a second wafer bonded to the array.[^S018]
 
 ```mermaid
 flowchart TB
@@ -50,9 +80,9 @@ flowchart TB
     CBA --> Trade3["Bonding yield, alignment, surface prep"]
 ```
 
-The process implication is profound. If CMOS and memory are built monolithically, the thermal budget and process modules must satisfy both the logic devices and the vertical array. If CMOS is built separately and bonded, each wafer can be optimized more independently, but bonding cleanliness, wafer flatness, alignment, interface resistance, and post-bond defect inspection become central yield gates. This is why the NAND process flow increasingly overlaps with advanced-packaging process control even before the die reaches conventional package assembly.
+If CMOS and memory are built on one wafer, the thermal budget must satisfy both. The array anneals degrade the logic transistors underneath, which limits interface speed. Separate wafers remove that constraint. Samsung says bonding allowed low-temperature processing of the periphery, which let it scale the peripheral circuits and raise I/O speed.[^S581] Kioxia makes the same case for CBA.[^S174][^S005] The cost is a second wafer, bond-quality surface preparation, alignment across bowed wafers and post-bond inspection.
 
-For investors, CBA/CUA adoption changes the semicap basket. It still needs deposition, etch, cleans, CMP, inspection, and test, but the spend mix adds wafer bonding, surface preparation, bond-interface metrology, and yield-correlation software. Applied Materials' broad process library, TEL's bonding/debonding and clean offerings, KLA's process-control portfolio, and materials suppliers' CMP/clean chemistries all become relevant to the same NAND node.[^S198][^S199][^S202][^S203][^S216]
+Bonding also creates an intellectual-property dependency. Samsung licensed YMTC's Xtacking patents in February 2025, and both Samsung and SK hynix have reportedly negotiated cross-licenses.[^S287][^S584] A draft Chinese export rule would require a license to export 3D NAND design technology that uses bonding, which could complicate those agreements.[^S584] For semicap investors, the added spending falls on bonders, CMP, cleans, bond-interface metrology and inspection.[^S199][^S202][^S203][^S216]
 
 ## Stack Deposition
 
@@ -67,13 +97,13 @@ flowchart TB
     Metrology --> Release["Release to channel-hole lithography"]
 ```
 
-This is the deposition-heavy reason NAND is different from advanced DRAM. DRAM has difficult capacitors and contacts, but NAND layer transitions amplify blanket-film deposition. Lam, Applied, and TEL all map to this process basket through deposition, etch, strip/clean, CMP, and metrology-adjacent modules; Lam's public product positioning explicitly calls out advanced memory structures with complex film stacks and high aspect ratios.[^S201] Materials intensity also rises: ALD/CVD precursors, silanes, specialty gases, wet cleans, filtration, and CMP consumables shape defectivity before the most difficult etch step even begins.[^S216][^S218][^S222]
+NAND layer transitions amplify blanket-film deposition more than DRAM transitions do. Lam, Applied and TEL all supply this basket through deposition, etch, clean, CMP and metrology-adjacent modules.[^S201] ALD/CVD precursors, silanes, specialty gases, wet cleans, filtration and CMP consumables shape defectivity before the etch step begins.[^S216][^S218][^S222]
 
-The yield risk is not only random particles. Film stress can bow wafers and distort lithography. Thickness nonuniformity can shift gate length or channel dimensions by vertical position. Hardmask variation can change channel-hole critical dimensions. A small excursion repeated across 200-plus or 300-plus layers can become a systematic electrical signature. This is why high-layer NAND process flow should be modeled as a manufacturing discipline in repetition, not simply as one difficult etch.
+The yield risk goes beyond random particles. Film stress can bow wafers and distort lithography. Thickness nonuniformity shifts gate length by vertical position, and hardmask variation changes channel-hole dimensions. A small excursion repeated across 300-plus layers becomes a systematic electrical signature. The vertical pitch between word lines is about 40 nm in current devices, and imec warns that reducing it further increases lateral charge migration and cell-to-cell interference.[^S585] Imec and Kokusai showed a cell with a confined charge-trap layer and air gaps at a 30 nm pitch at IEDM 2026 to address both problems.[^S442]
 
 ## Deck Splitting And String Stacking
 
-Layer count does not have to be built as one monolithic deck. NAND vendors can split the memory stack into decks, form one partial vertical string, then form a second or additional deck above it and connect the strings. This is often described in industry discussions as string stacking or multi-deck integration. It reduces the maximum etch depth required in one pass, but it introduces a new alignment and interface problem: the upper and lower string segments must connect with low resistance, acceptable geometry, and no latent defect at the deck boundary. The tradeoff is therefore not "single deck good, multi-deck bad." It is a balance among channel-hole etch depth, deposition stress, wafer bow, lithography overlay, string current, cycle time, and yield learning.
+Layer count does not have to be built as one monolithic deck. Vendors form one partial string, then form one or more decks above it and connect the strings. This reduces the etch depth required in one pass but introduces an alignment and interface problem: the string segments must connect with low resistance and no latent defect at the deck boundary. Samsung describes its V10 as a three-stack structure, and Blocks and Files reads BiCS10 and SK hynix's 321-layer product as three-deck designs too.[^S581][^S582]
 
 ```mermaid
 flowchart TB
@@ -87,68 +117,81 @@ flowchart TB
     MultiPros --> Decision
 ```
 
-Deck strategy changes the tool bottleneck. A single tall deck leans heavily on the most aggressive high-aspect-ratio etch capability and on film-stress control across the full stack. A multi-deck route adds more lithography, alignment, deposition, clean, and interface-control steps, but may improve manufacturability if the single-deck etch becomes too close to the process edge. The right answer varies by vendor generation, target die capacity, TLC/QLC mix, and fab learning curve. Kioxia's dual-axis strategy and SK hynix's 321-layer QLC push illustrate that vendors are optimizing different points on this frontier rather than converging on one universal NAND recipe.[^S042][^S174][^S180]
+Deck strategy moves the tool bottleneck. Taller decks lean on etch capability and film-stress control. More decks add lithography, alignment, deposition and clean steps. Beyond about 500 layers, a further option is to bond array wafers to each other. Samsung showed a 900-layer-class structure at VLSI 2026 by bonding two 450-layer cell wafers, after solving warpage and overlay problems.[^S562] Sandisk presented a sub-block scheme at the same conference to limit the block-size growth that comes with 1,000-plus layers.[^S562]
 
-Deck splitting also affects test signatures. A weak deck boundary can show up as layer-localized raw bit errors, abnormal string current, or retention behavior that correlates with vertical position. The controller may be able to map around some blocks, but a systematic deck-boundary issue reduces effective yield and increases validation work. This is why the process engineer, controller engineer, and SSD qualification team need to read the same wafer-sort and reliability data. The physical route sets the statistical shape of the media, and the controller decides how much of that shape can be shipped.
+A weak deck boundary can appear as layer-localized bit errors, abnormal string current, or retention behavior that depends on vertical position. The controller may map around some blocks, but a systematic boundary problem reduces effective yield and lengthens validation.
 
 ## Channel-Hole Etch And Cell Formation
 
-Channel-hole etch is the flagship 3D NAND process module. The fab must open extremely deep, narrow holes through the stacked films with controlled profile, bow, twist, taper, and bottom critical dimension. If the channel-hole profile is too narrow, string current suffers. If it bows or twists, adjacent cells or wordlines can be affected. If residue remains, later liner and channel films inherit defects. Deep reactive-ion etch and high-aspect-ratio etch references describe the general physics problem: profile control, aspect-ratio effects, mask integrity, and etch lag all become harder as depth increases.[^S236]
+Channel-hole etch is the flagship 3D NAND process module. The fab must open deep, narrow holes through the stack with controlled bow, twist, taper and bottom dimension. If the hole is too narrow, string current suffers. If it bows or twists, neighboring cells are affected. Aspect-ratio effects, mask integrity and etch lag all become harder with depth.[^S236]
 
 ```mermaid
 flowchart TB
-    Litho["Channel-hole lithography<br/>hardmask pattern"] --> Etch["High-aspect-ratio etch<br/>through multilayer stack"]
-    Etch --> Ash["Resist strip / hardmask clean"]
+    Litho["Channel-hole lithography<br/>hardmask pattern"] --> Etch["Cryogenic high-aspect-ratio etch<br/>chilled wafer, HF-based chemistry"]
+    Etch --> Ash["Hardmask strip and clean"]
     Ash --> Liner["Blocking oxide / charge-trap / tunnel oxide deposition"]
-    Liner --> Poly["Channel polysilicon or channel fill"]
+    Liner --> Poly["Channel silicon<br/>polysilicon or induced crystallization"]
     Poly --> Plug["Source/drain and string connection prep"]
     Plug --> Monitor["Inline electrical and profile monitors"]
 ```
 
-The cell film sequence converts the etched hole into a vertical string of charge-trap cells. Charge-trap flash stores charge in an insulating trapping layer rather than a floating polysilicon gate, and that property is important for 3D structures because the trapping layer can wrap the channel through many wordline levels.[^S239] The fab then fills the channel and prepares the string connections. These steps need conformality: films must coat deep holes without pinching off at the top or leaving voids at depth. ALD, CVD, etchback, cleans, and metrology are therefore tightly coupled.
+Cryogenic etch is the main answer to depth. Cooling the wafer suppresses unwanted sidewall etch and keeps ions effective at the bottom of the hole. Holes up to 10 µm deep can now be opened through a 100 nm mask with profile deviation below 0.1%, according to Lam, which introduced its third-generation tool in 2024 and says about 1,000 of its cryogenic chambers are installed for 3D NAND.[^S585] Tokyo Electron introduced its first cryogenic etcher in 2023 and reports that hydrogen fluoride chemistry cuts greenhouse-gas emissions by 84% against the first cryogenic process.[^S585] Semiconductor Engineering describes the two companies as the dominant suppliers for volume production.[^S585]
 
-Channel-hole defects are economically brutal because one vertical defect can affect many cells in a string, and because vertical-position effects can create layer-dependent fail modes. A controller can tolerate raw bit errors within ECC limits, but a process module that creates correlated fail patterns consumes controller margin and reduces product endurance or retention qualification headroom. This is the process origin of many downstream SSD validation costs.
+The cell film sequence converts the hole into a vertical string of charge-trap cells, which store charge in an insulating layer that can wrap the channel through many wordline levels.[^S239] Films must coat deep holes without pinching off at the top or leaving voids. String current falls as strings lengthen, so the channel itself is now a target. SK hynix reported at IEDM 2026 that metal-induced crystallization of the channel in 176-layer NAND tripled cell current and could scale past 500 word lines.[^S442]
 
-## Wordline Replacement And Staircase Contacts
+One vertical defect can affect many cells in a string. A controller can tolerate raw bit errors within ECC limits, but correlated fail patterns consume that margin and reduce endurance or retention headroom.
 
-In a replacement-gate style process, after cell films and channels are in place, the fab removes sacrificial layers and replaces them with conductive wordline material. This requires selective removal, high conformality, barrier/metal fill, and isolation across many layers. The wordline module determines gate control, threshold-voltage distribution, program/erase behavior, and disturb characteristics. The integration problem resembles building a skyscraper of gates around many vertical strings without shorting floors together.
+## Wordline Replacement And The Move To Molybdenum
+
+After cell films and channels are in place, the fab removes the sacrificial nitride and fills the gaps with metal. This wordline module determines gate control, threshold-voltage distribution, program and erase behavior, and disturb characteristics.
 
 ```mermaid
 flowchart TB
     Slot["Slit / access structure etch"] --> Remove["Sacrificial layer removal<br/>selective wet or dry process"]
     Remove --> GateDie["Gate dielectric / interface conditioning"]
-    GateDie --> Metal["Wordline metal fill<br/>conformal replacement gate"]
+    GateDie --> Metal["Wordline metal fill<br/>tungsten with barrier, or barrierless molybdenum"]
     Metal --> Iso["Isolation and recess control"]
     Iso --> Stair["Staircase etch<br/>expose each wordline level"]
     Stair --> Contacts["Staircase contact fill<br/>connect levels to decoders"]
 ```
 
-Staircase formation is less famous than channel-hole etch, but it is just as central to yield. Each wordline layer needs an electrical contact. The process forms a stepped edge of the stack so that the interconnect can land contacts on individual levels. As layer counts increase, the staircase consumes more area and process complexity unless the vendor improves layout, etch, or deck partitioning. Mislanding contacts, incomplete etch, shorts, opens, or contact-resistance tails can all reduce die yield. This is one reason "332 layers" is not merely 332 useful storage layers; it also implies a contact and decoding infrastructure large enough to access those layers reliably.
+Tungsten resistance rises as wordlines get thinner, and tungsten needs a barrier liner that takes thickness from every layer. Molybdenum has lower resistance at these dimensions and can be deposited without the liner.[^S580] Adoption by vendor:
 
-The process-control burden maps directly to KLA, TEL, Lam, Applied, and materials suppliers. KLA's inspection/metrology portfolio matters because layer-dependent defects and staircase-contact failures can hide until electrical test if not detected earlier.[^S203] TEL and Lam compete around dry etch and cleans; Applied and Lam around deposition and CMP; materials suppliers around etchants, slurries, pads, cleans, and gas purity.[^S199][^S201][^S202][^S216]
+| Vendor | Adoption | Tool route |
+|---|---|---|
+| Samsung | In production since V9 (286 layers, April 2024); more steps converted at V10.[^S580] Its V9 QLC paper at IEDM 2026 describes a fluorine-free molybdenum gate with redesigned oxide-nitride-oxide layers.[^S442] | Lam single-wafer ALD.[^S580] |
+| SK hynix | First used in the 375-layer V10, replacing part of the tungsten.[^S580] | Tokyo Electron furnace, about 100 wafers per batch.[^S580] |
+| Micron | In volume production on its latest NAND generation as of 2025, according to a Micron executive quoted at Lam's tool launch.[^S579] | Lam ALTUS Halo single-wafer ALD.[^S579] |
+| Kioxia, YMTC | Not disclosed | — |
+
+The difficulty is supply. Molybdenum precursors are solid at room temperature and must be heated and delivered at a stable rate. The Elec names Air Liquide, Entegris and Merck as expected suppliers to SK hynix.[^S580]
+
+Staircase formation is equally central to yield. Each wordline layer needs an electrical contact. The process forms a stepped edge of the stack so that the interconnect can land contacts on individual levels. As layer counts increase, the staircase consumes more area and process complexity unless the vendor improves layout, etch, or deck partitioning. Mislanding contacts, incomplete etch, shorts, opens, or contact-resistance tails can all reduce die yield. Layer counts quoted by vendors also include dummy and select gates: YMTC's 294-gate die has 267 active word lines.[^S287]
 
 ## Bonding, BEOL, And Wafer Sort
 
-For CBA-like flows, memory-array and CMOS wafers are bonded after each has been fabricated to the required stage. Bonding requires surface flatness, low particle counts, alignment, and post-bond integrity. The materials file already notes that CMP and cleans become enabling technologies for hybrid or direct bonding surfaces; in NAND, that is not an optional packaging flourish but part of the device architecture when CBA is used.[^S216][^S218] Kioxia's BiCS9 reporting explicitly describes logic and memory-cell wafers being fabricated separately and bonded into a single high-performance device.[^S180]
+In bonded flows, array and CMOS wafers are joined after each has been fabricated to the required stage. The bond needs a flat surface, low particle counts, accurate alignment and sound copper contacts.
 
 ```mermaid
 flowchart TB
     CMOSW["CMOS wafer<br/>page buffers, charge pumps, I/O"] --> Prep1["CMP / clean / bond prep"]
     ArrayW["Array wafer<br/>3D NAND cell deck"] --> Prep2["CMP / clean / bond prep"]
-    Prep1 --> Bond["Wafer bonding<br/>alignment, interface control"]
-    Prep2 --> Bond
-    Bond --> Thin["Optional thinning / via / BEOL routing"]
-    Thin --> Sort["Wafer sort<br/>bad-block map, planes, interface speed"]
-    Sort --> Package["Die package / stacked packages / SSD assembly"]
+    Prep1 --> BondW["Wafer bonding<br/>alignment, warpage and interface control"]
+    Prep2 --> BondW
+    BondW --> Thin["Array substrate removal, via and BEOL routing"]
+    Thin --> SortW["Wafer sort<br/>bad-block map, planes, interface speed"]
+    SortW --> Pack["Die package / stacked packages / SSD assembly"]
 ```
 
-Wafer sort for NAND differs from DRAM because the product is expected to ship with bad blocks and to rely on controller-level mapping, ECC, wear leveling, read-retry, and firmware policy. The wafer-level objective is therefore not "perfect raw array"; it is a qualified die with enough good blocks, acceptable bad-block distribution, acceptable speed/power bins, and correct interface behavior. More planes can improve parallelism, but they also require robust per-plane validation and controller scheduling. SK hynix's 321-layer QLC reporting highlighted six planes and a 3,200 MT/s interface, showing how process architecture and product interface are now marketed together.[^S042]
+NAND is currently the largest-volume use of wafer-to-wafer bonding in memory, and it is the main learning base for bonded DRAM. Micron's G11 ramp in the second half of 2027 will test whether its bonding process works at volume before the company applies wafer bonding to DRAM at 1ε.[^S299]
 
-The SSD endpoint determines how strict the die must be. Client SSDs, enterprise SSDs, AI data-lake drives, and HBF-like future modules do not use identical qualification windows. Kioxia's LC9 and CM9 enterprise pages show the system-level layer: BiCS generation, PCIe 5.0, NVMe, capacity, random I/O, sequential bandwidth, power efficiency, endurance, and firmware all package the raw die into a product.[^S175][^S176] The fab process sets the distribution the SSD team can work with; the controller decides how much of that distribution can become revenue.
+Wafer sort for NAND differs from DRAM because the product is expected to ship with bad blocks and to rely on controller-level mapping, ECC, wear leveling, read-retry, and firmware policy. The wafer-level objective is a qualified die with enough good blocks, acceptable bad-block distribution, acceptable speed/power bins, and correct interface behavior. More planes can improve parallelism, but they also require robust per-plane validation and controller scheduling. Interface speed has moved from 3,200 MT/s on SK hynix's 321-layer QLC to 4.8 Gb/s on its 375-layer die.[^S042][^S561]
 
-## Reliability And Controller Coupling
+The SSD endpoint determines how strict the die must be. Client SSDs, enterprise SSDs, AI data-lake drives and HBF modules use different qualification windows. Kioxia's LC9 and CM9 pages show the system-level layer: BiCS generation, interface, capacity, random I/O, endurance and firmware all package the raw die into a product.[^S175][^S176]
 
-NAND process flow cannot be separated from controller design. Floating-gate or charge-trap cells store analog threshold states, and TLC/QLC encode multiple bits through narrow threshold windows. Program/erase cycling, retention, read disturb, program disturb, temperature, and layer-dependent variation all change error distributions. The 2018 3D NAND reliability paper is especially useful because it shows that vertical architecture creates layer-to-layer process variation and early retention loss, not merely more of the same planar NAND behavior.[^S238]
+## QLC, PLC And Controller Coupling
+
+NAND process flow cannot be separated from controller design. Program/erase cycling, retention, read and program disturb, temperature and layer-dependent variation all change error distributions, and QLC and PLC leave less voltage margin to absorb them.[^S238]
 
 ```mermaid
 flowchart LR
@@ -161,13 +204,20 @@ flowchart LR
     Feedback --> Process
 ```
 
-This controller coupling is why NAND vendors can pursue different process strategies. Kioxia/Sandisk can use CBA and performance/power improvements to attack enterprise SSD workloads even when a specific generation does not maximize layer count.[^S180] SK hynix can use very high layer count, QLC, six planes, and die-package stacking to push high-capacity SSD economics.[^S042] Micron can build NAND fab capacity in Singapore while using controller and enterprise-product strategy to monetize AI storage demand.[^S167] The fab process and SSD controller are two sides of the same gross-margin problem.
+Two IEDM 2026 papers show how process work is used to buy back that margin. Samsung reported a ninth-generation 2Tb QLC die with endurance and retention close to TLC, using fewer shallow traps, a redesigned gate stack, layer-specific cell pitches and an optimized hole etch.[^S442] Solidigm moved its floating-gate PLC from 192 to 240 layers and narrowed programmed-state width with a timed programming scheme.[^S442] Its ISSCC 2027 paper describes the same platform as aimed at hyperscale SSD deployment.[^S561] PLC remains unproven in volume products, and its write endurance limits it to read-heavy, high-capacity drives.
+
+A longer-dated branch is ferroelectric NAND, which stores data by polarization and can use lower read-pass voltage. SK hynix demonstrated a 176-layer chip-level version at IEDM 2026 and projected 32% lower energy per bit.[^S442] Suppliers therefore pursue different strategies with the same objective: Kioxia and Sandisk stress lateral scaling and CMOS performance, Samsung stresses layers and bonding, and SK hynix pairs QLC with Solidigm's floating-gate PLC.
 
 ## KPI Watchlist
 
-Track layer count, but never treat it as the only metric. Track channel-hole etch profile, deck stacking strategy, staircase-area overhead, bonding yield for CBA/CUA flows, wafer bow, film stress, and inline defect density. Track bit density per wafer after yield, not theoretical bits. Track plane count, interface rate, die capacity, TLC/QLC mix, and package stack height. Track Kioxia/Sandisk BiCS8/BiCS9/BiCS10 progress, SK hynix 321-layer QLC qualification, Micron Singapore NAND fab timing, and whether AI SSD contracts pull NAND capex toward enterprise products rather than client oversupply.[^S042][^S167][^S174][^S180]
+- **Bonded-node ramps:** Samsung V10 shipment volumes, SK hynix 375-layer enterprise SSD qualification in the first half of 2027, Micron G11 in the second half of 2027, and Kioxia/Sandisk BiCS10 output at Kitakami.
+- **Etch:** hole depth per deck, number of decks, and Lam versus Tokyo Electron cryogenic share.
+- **Molybdenum:** share of wordline steps converted, precursor supply, and single-wafer versus furnace tool wins.
+- **Density after yield:** bits per wafer shipped. A theoretical Gb/mm² figure does not capture dummy layers, bad blocks or bonding loss.
+- **Capital discipline:** TrendForce expects 2027 NAND bit supply to grow 25–30% with capital spending of $29.9 billion, and a broad price decline from the second quarter.[^S293] Conversions such as SK hynix's M15 line add bits without new cleanrooms. Micron's new Singapore NAND fab is not due until the second half of 2028.[^S167][^S271]
+- **Policy:** the final text of China's export rule on NAND design technology and U.S. licenses for Samsung's and SK hynix's Chinese fabs.[^S584]
 
-For semicap, track Lam/TEL high-aspect-ratio etch share, Applied/Lam/TEL deposition share, KLA inspection and metrology attach, and materials demand for cleans, precursors, CMP, and bonding surfaces. For memory-cycle work, track whether NAND suppliers can add bits through layer transitions without flooding low-margin client channels. AI demand has made NAND strategically visible again, but the process flow remains unforgiving: the cheapest bit is the one that survives the stack, channel, staircase, bond, sort, package, controller, and customer qualification path.
+## Sources
 
 [^S018]: Flash memory overview, Wikipedia, crawled 2026-05, no stable page publish date listed, https://en.wikipedia.org/wiki/Flash_memory
 [^S042]: SK hynix announces mass production of its 2Tb 3D QLC NAND, Tom's Hardware, published 2025-08-25, https://www.tomshardware.com/pc-components/ssds/sk-hynix-announces-mass-production-of-its-2tb-3d-qlc-nand-cheaper-high-capacity-consumer-drives-and-244tb-enterprise-ssds-incoming
@@ -175,8 +225,7 @@ For semicap, track Lam/TEL high-aspect-ratio etch share, Applied/Lam/TEL deposit
 [^S174]: 3D Flash Memory BiCS FLASH product page, Kioxia, accessed 2026-07-06, no stable page publish date listed, https://www.kioxia.com/en-jp/business/memory/bics.html
 [^S175]: LC9 Series enterprise SSD product page, Kioxia, accessed 2026-07-06, no stable page publish date listed, https://www.kioxia.com/en-jp/business/ssd/enterprise-ssd/lc9.html
 [^S176]: CM9-V Series enterprise SSD product page, Kioxia, accessed 2026-07-06, no stable page publish date listed, https://www.kioxia.com/en-jp/business/ssd/enterprise-ssd/cm9-v.html
-[^S180]: Kioxia and SanDisk start shipping BiCS9 3D NAND samples, Tom's Hardware, published 2025-07-27, https://www.tomshardware.com/pc-components/storage/kioxia-and-sandisk-start-shipping-bics9-3d-nand-samples-hybrid-design-combining-112-layer-bics5-with-modern-cba-and-ddr6-0-interface-for-higher-performance-and-cost-efficiency
-[^S198]: Applied Materials Announces Second Quarter 2026 Results, Applied Materials, published 2026-05-14, https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-second-quarter-2026-results
+[^S005]: Kioxia and SanDisk start shipping BiCS9 3D NAND samples, Tom's Hardware, published 2025-07-27, https://www.tomshardware.com/pc-components/storage/kioxia-and-sandisk-start-shipping-bics9-3d-nand-samples-hybrid-design-combining-112-layer-bics5-with-modern-cba-and-ddr6-0-interface-for-higher-performance-and-cost-efficiency
 [^S199]: Product Library, Applied Materials, accessed 2026-07-06, no stable page publish date listed, https://www.appliedmaterials.com/us/en/product-library.html
 [^S201]: Products, Lam Research, accessed 2026-07-06, no stable page publish date listed, https://www.lamresearch.com/products/
 [^S202]: Products and Services, Tokyo Electron, accessed 2026-07-06, no stable page publish date listed, https://www.tel.com/product/
@@ -187,3 +236,19 @@ For semicap, track Lam/TEL high-aspect-ratio etch share, Applied/Lam/TEL deposit
 [^S236]: Deep reactive-ion etching overview, Wikipedia, crawled 2025-10, no stable page publish date listed, https://en.wikipedia.org/wiki/Deep_reactive-ion_etching
 [^S238]: Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation, arXiv, published 2018-07-13, https://arxiv.org/abs/1807.05140
 [^S239]: Charge trap flash overview, Wikipedia, crawled 2026-05, no stable page publish date listed, https://en.wikipedia.org/wiki/Charge_trap_flash
+[^S269]: SK hynix Announces 3Q26 Financial Results, SK hynix via PR Newswire, published 2026-10-27, https://www.prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S280]: SEMI Forecasts 35.1% Growth in Global Chip Equipment Market This Year, DRAM Tools Up 65%, The Elec, published 2026-12-16, https://www.thelec.net/news/articleView.html?idxno=16486
+[^S287]: The state of China's memory industry in 2026, Tom's Hardware, published 2026-11-25, https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-chinas-memory-industry-in-2026-cxmt-and-ymtc-are-booming-but-hbm-remains-a-headache
+[^S293]: TrendForce: NAND contract prices start falling in Q1 2027, DRAM declines risked from Q4 2027, MobiFacts, published 2026-11-27, https://mobifacts.com/trendforce-memory-price-outlook/
+[^S299]: Micron's Technology Webinar Routes DRAM Scaling to 3D, Futurum Group, published 2026-10-26, https://futurumgroup.com/insights/micron-accelerates-3d-dram-from-a-fifth-consecutive-node-of-process-leadership/
+[^S442]: 2026 IEDM Technical Program (version 3, abstracts for the 12-16 December 2026 conference), IEEE IEDM, published 2026-11, exact day not listed, https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf
+[^S561]: ISSCC 2027 Advance Program, IEEE Solid-State Circuits Society, published 2026-12-21, https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf
+[^S562]: 2026 IEEE/JSAP Symposium on VLSI Technology and Circuits Technical Program, VLSI Symposium, published 2026-05, exact day not listed, https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf
+[^S579]: Lam Research announces ALTUS Halo molybdenum ALD tool (in Japanese), TECH+ (Mynavi), published 2025-05-15, https://news.mynavi.jp/techplus/article/20250515-3320303/
+[^S580]: SK hynix to Mass Produce 375-Layer NAND by Year-End, Introduce Molybdenum, The Elec, published 2026-06-11, https://www.thelec.net/news/articleView.html?idxno=11210
+[^S581]: V10 BV-NAND: Pushing the Boundaries of AI Storage Beyond 400 Layers, Samsung Semiconductor Tech Blog, published 2026-08-31, https://semiconductor.samsung.com/news-events/tech-blog/fms-2026-3d-nand-innovation-award-v10-bv-nand-pushing-the-boundaries-of-ai-storage-beyond-400-layers/
+[^S582]: Kioxia and Sandisk sample shipping 332-layer 3D NAND, Blocks and Files, published 2026-07-03, https://www.blocksandfiles.com/flash/2026/07/03/kioxia-and-sandisk-sample-shipping-332-layer-3d-nand/5266362
+[^S583]: Kioxia Steps Up AI NAND Competition With South Korean Rivals, Eyes PCIe 6.0 and UFS 5.0 Mass Production, TrendForce News, published 2026-08-04, https://www.trendforce.com/news/2026/08/04/news-kioxia-steps-up-ai-nand-competition-with-south-korean-rivals-eyes-pcie-6-0-and-ufs-5-0-mass-production/
+[^S584]: China's draft export rule threatens Samsung and SK hynix's reported patent licensing deals with YMTC, Tom's Hardware, published 2026-12-07, https://www.tomshardware.com/tech-industry/semiconductors/chinas-draft-export-rule-threatens-samsung-and-sk-hynixs-reported-patent-licensing-deals-with-countrys-premier-flash-fab-exporting-3d-nand-wafer-bonding-tech-would-need-beijings-approval
+[^S585]: Cryogenic Etch: A Key Enabler Of 3D NAND, Semiconductor Engineering, published 2026-01-05, https://semiengineering.com/cryogenic-etch-a-key-enabler-of-3d-nand/

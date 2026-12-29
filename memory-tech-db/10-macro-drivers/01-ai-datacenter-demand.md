@@ -1,92 +1,159 @@
 # AI Datacenter Demand: How Compute Buildout Pulls HBM, DRAM, NAND, CXL, And Power
 
-AI datacenter demand is the macro driver behind the current memory cycle because it converts model scale, inference traffic, and cloud competition into a hard bill of materials. The unit of demand is no longer a server DIMM or a client SSD. It is a rack-scale or campus-scale AI factory that consumes accelerators, HBM stacks, CPU memory, CXL expansion, enterprise SSDs, networking, liquid cooling, transformers, switchgear, and power contracts as one coupled system. Microsoft said on January 3, 2025 that it was on track to invest approximately $80 billion in FY2025 to build AI-enabled datacenters for model training and AI/cloud deployment, with more than half in the United States.[^S260] OpenAI and SoftBank announced Stargate on January 21, 2025 as a new company intending to invest $500 billion over four years in U.S. AI infrastructure for OpenAI, starting with $100 billion immediately.[^S263] Those figures do not map one-for-one to memory revenue, but they explain why memory vendors shifted wafer starts, packaging capacity, and customer negotiations toward AI infrastructure.
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
+
+## Key Takeaways
+
+- Five U.S. buyers (Amazon, Alphabet, Meta, Microsoft, SpaceX) spent about $227 billion on capex in the third quarter of 2026 and are heading for $803–828 billion in the year. All five indicated higher spending in 2027.[^S301]
+- Forecasts for 2027 now span a wide range: about 40% growth at Bloomberg Intelligence, 44% at JPMorgan, and roughly 60% at Morgan Stanley and in TrendForce's October view.[^S396][^S395] The 2027 budgets due with results in late January and February will decide which is right.
+- Unit growth is the weaker leg. TrendForce cut its 2027 AI server shipment forecast from about 36% in October to 28–29% in December and sees only about 8% in 2028.[^S395][^S296] On those numbers the added units in 2028 are about 64% fewer than in 2027 (derived).
+- Memory suppliers still see shortage. Micron expects the HBM market to triple in 2027 to nearly $200 billion and says projected DRAM and NAND demand exceeds its supply in both 2027 and 2028.[^S271]
+- Financing is the first visible crack. Bloomberg Intelligence cut its 2027–2030 forecast for neocloud and AI-landlord spending from $1.27 trillion to $754.8 billion, and Nscale paused a West Virginia site tied to a $45 billion Anthropic contract.[^S397]
+- Inference now pulls every memory tier. One rack of NVIDIA's context-memory platform manages about 9,600 TB of flash to hold KV cache that no longer fits in HBM.[^S398]
+
+AI datacenter demand is the macro driver behind the current memory cycle because it converts model scale, inference traffic, and cloud competition into a hard bill of materials. The unit of demand is a rack or campus that consumes accelerators, HBM, CPU memory, enterprise SSDs, networking, cooling, transformers, and power contracts as one system. The scale has changed quickly. In January 2025 Microsoft planned about $80 billion of AI datacenter investment for its fiscal year, and OpenAI and SoftBank announced Stargate with an intended $500 billion over four years.[^S260][^S263] By late 2026 Microsoft expected about $170 billion for the calendar year and Amazon about $220 billion.[^S301]
 
 ```mermaid
 flowchart TD
-    Models["Larger models and agentic inference"] --> Compute["GPU / TPU / ASIC clusters"]
+    Models["Reasoning models and agentic inference"] --> Compute["GPU / TPU / ASIC clusters"]
     Compute --> HBM["HBM capacity and bandwidth per accelerator"]
     Compute --> SysDRAM["CPU memory, SOCAMM, DDR5, CXL memory"]
-    Compute --> Storage["Enterprise SSDs, QLC NAND, checkpoint and retrieval tiers"]
-    Compute --> Network["NVLink, Ethernet, InfiniBand, optical fabrics"]
+    Compute --> Storage["Enterprise SSDs, KV-cache flash tiers, checkpoints"]
     Compute --> Power["Power, cooling, grid interconnection"]
-    HBM --> Supply["HBM allocation and packaging bottlenecks"]
+    HBM --> Supply["Memory allocation and multi-year contracts"]
     SysDRAM --> Supply
     Storage --> Supply
-    Power --> Site["Campus siting and time-to-power"]
-    Supply --> Capex["Hyperscaler and neocloud capex"]
+    Finance["Debt, leases, vendor guarantees"] --> Capex["Hyperscaler and neocloud capex"]
+    Policy["Export controls, remote-access rules, state and federal power law"] --> Site["Campus siting and time-to-power"]
+    Power --> Site
+    Supply --> Capex
     Site --> Capex
+    Capex --> Compute
 ```
 
-The most important modeling shift is that AI capex is constrained by several serial bottlenecks at once. If GPUs are available but HBM is not, the accelerator cannot ship. If HBM ships but CoWoS-like package capacity, burn-in, or known-good-die test lags, the rack slips. If racks are ready but transformer lead times or grid interconnection delays persist, the campus slips. The International Energy Agency's 2025 Energy and AI report said global data-centre investment had nearly doubled since 2022 and reached roughly $500 billion in 2024; it also estimated data centres used about 415 TWh in 2024, or around 1.5% of global electricity consumption.[^S261] By 2030, IEA expected data-centre electricity use to more than double to around 945 TWh, with AI as the most important growth driver.[^S261] For memory, that means demand is tied to physical infrastructure delivery, not only to model hype.
+The most important modeling point is that AI capex passes through several serial bottlenecks. If HBM is short, the accelerator cannot ship. If racks are ready but transformers or grid connections slip, the campus slips. If lenders withdraw, a campus with chips on order stops. In 2026 the binding constraint for most buyers was memory and packaging. For 2028 the evidence points toward power, policy, and credit.
+
+## Capex And Server Growth In Late 2026
+
+| Measure | 2026 | 2027 | 2028 | Source and date |
+|---|---|---|---|---|
+| Capex, five U.S. hyperscalers | $803–828B | "Increase" signaled by all | Not given | Company guidance compiled 2026-10-30[^S301] |
+| Capex, nine global CSPs | $957B (+106%) | Above $1.5T (+60%) | Not given | TrendForce, 2026-10-14[^S395] |
+| Hyperscaler capex, Morgan Stanley | About $1T | About $1.6T | Slows "more appreciably" | 2026-12-10[^S396] |
+| Hyperscaler capex growth, other houses | Base year | 40% (Bloomberg Intelligence, incl. neoclouds); 44% (JPMorgan) | Not given | 2026-12[^S396] |
+| AI server shipments | +32.2% | +28–29% (was nearly +36% in October) | About +8% | TrendForce[^S395][^S296] |
+| AI server revenue | About $479B | Nearly $920B | Not given | TrendForce, 2026-10-14[^S395] |
+| All server units | High-teens % growth | High-teens % growth | Not given | Micron, 2026-12-17[^S271] |
+
+Three points follow from the table. The capex figures use different company lists, so they should not be mixed; TrendForce's nine include Oracle and four Chinese firms. Revenue is growing much faster than units: TrendForce's October numbers have AI server revenue rising by more than 90% in 2027 on a unit forecast of 36%, and it names memory as a main cause of higher rack prices.[^S395] And part of the capex increase is itself inflation and prepayment, since TrendForce attributed its October upgrade to higher system prices, higher component quotes, and advance payments to secure supply.[^S395]
+
+Memory is taking an unusual share of this spending. WSTS put 2026 memory sales at $1.02 trillion, up about 345%, which is more than the combined 2026 capex of the five U.S. hyperscalers.[^S279][^S301] The scopes differ, because memory also goes into phones, PCs, and Chinese servers, but the comparison shows how much of the growth is price. A cost of that size gives buyers a strong reason to trim content, delay purchases, or lock in prices.
+
+There were also early signs of caution in the third-quarter reports. Microsoft lowered its calendar-year outlook because third-party datacenter capacity arrived late, and Amazon's implied fourth-quarter spending was below its third quarter.[^S301]
 
 ## The Demand Stack
 
-AI datacenter memory demand begins at the accelerator package. NVIDIA's March 18, 2024 Blackwell launch described the GB200 NVL72 as a liquid-cooled rack-scale system with 72 Blackwell GPUs, 36 Grace CPUs, fifth-generation NVLink, 1.4 exaflops of AI performance, and 30 TB of fast memory.[^S058] That one rack reframes HBM as utilization insurance: every idle tensor core is expensive, so the customer pays for enough bandwidth and capacity to keep accelerators fed. NVIDIA also said Blackwell would be adopted by major cloud providers and AI companies including AWS, Google, Meta, Microsoft, OpenAI, Oracle, Tesla, and xAI.[^S058] Demand therefore propagates from a small number of platform launches into many customer procurement programs.
+AI memory demand begins at the accelerator package. The Blackwell GB200 NVL72, launched in March 2024, combined 72 GPUs, 36 CPUs, and 30 TB of fast memory in one liquid-cooled rack.[^S058] Its successor, Vera Rubin NVL72, holds 20.7 TB of HBM4 alone, and AMD's Helios rack holds 31 TB.[^S351][^S385] Idle tensor cores are expensive, so customers pay for enough bandwidth and capacity to keep accelerators fed.
 
-The next layer is platform-specific memory attach. Micron announced on March 16, 2026 that its 36 GB 12-high HBM4 for NVIDIA Vera Rubin was in high-volume production, with more than 2.8 TB/s per stack, over 11 Gb/s pin speeds, a 2.3x bandwidth gain, and more than 20% better power efficiency versus its HBM3E reference point.[^S159] The same release said Micron had shipped 48 GB 16-high HBM4 samples, had SOCAMM2 in high-volume production in capacities spanning 48 GB to 256 GB, and had a PCIe Gen6 9650 data-center SSD delivering up to 28 GB/s sequential reads and 5.5 million random-read IOPS.[^S159] The important signal is portfolio breadth: Rubin pulls not only HBM4, but also low-power CPU-adjacent memory and high-throughput SSDs.
+The next layer is the memory around the accelerator. Micron's March 2026 release tied three products to Vera Rubin: 36 GB 12-high HBM4, SOCAMM2 modules from 48 GB to 256 GB, and a PCIe Gen6 SSD.[^S159] That breadth has since become a constraint. NVIDIA halved the SOCAMM capacity of its Vera Rubin modules because it expects LPDDR5X supply to stay tight through 2027.[^S382]
 
-HBM demand is especially nonlinear because the stack count per package, the capacity per stack, and the package's launch volume multiply. A 12-high 36 GB stack and a 16-high 48 GB stack use different die counts, different assembly process windows, and different thermal envelopes. If a GPU generation moves from eight HBM placements to twelve, or a rack-scale architecture doubles the number of accelerators per domain, demand rises before end-customer workloads have changed. Conversely, if a package is simplified to improve manufacturability, HBM demand can fall even when AI service demand stays strong. This is why public HBM roadmaps and customer qualification milestones carry macro value.
+HBM demand is nonlinear because stack count, capacity per stack, and launch volume multiply. A package that moves from eight placements to twelve lifts demand before any workload changes. The reverse now happens as well: NVIDIA is weighing lower stacks for Rubin Ultra, and several cloud providers are evaluating lower HBM capacity for in-house chips.[^S382] The [customer file](../03-hbm-deep-dive/05-hbm-customer-ecosystem.md) gives per-accelerator figures.
+
+On the revenue side, HBM is still accelerating. Micron expects the industry HBM market to triple in calendar 2027 to nearly $200 billion.[^S271] TrendForce estimates HBM at about 23% of DRAM wafer input in 2026 and 30% in 2027 for roughly 13% of bits.[^S297] Every wafer moved to HBM removes conventional DRAM supply, which is how AI demand reaches the price of ordinary server and PC memory.
 
 ## Hyperscalers, Neoclouds, And Reservation Behavior
 
-Hyperscalers entered 2025-2026 treating AI infrastructure as a strategic input rather than an ordinary cloud capacity line. Microsoft disclosed the approximate $80 billion FY2025 AI datacenter investment plan in January 2025, framing datacenters as the foundation for training and deploying AI and cloud applications.[^S260] OpenAI's Stargate announcement added a separate, OpenAI-specific infrastructure vehicle with SoftBank, Oracle, MGX, Arm, Microsoft, NVIDIA, Oracle, and OpenAI named as funders or key initial technology partners, and Texas as the initial buildout geography.[^S263] These commitments pressure memory supply before revenue is realized because cloud operators need purchase agreements, qualification slots, and delivery windows years ahead of service monetization.
+Hyperscalers treat AI infrastructure as a strategic input, and by the end of 2026 their reservations had become contracts. SK hynix has long-term agreements with 14 customers for more than half of 2027 and 2028 capacity, usually over five years with prices moving inside an agreed band.[^S269] Micron has 29 take-or-pay agreements and about $172 billion of remaining obligations at minimum prices.[^S300] NVIDIA's own supply commitments rose from $279 billion to $390 billion in one quarter, mainly for multi-year memory procurement.[^S394] As recently as April 2026 the same behavior was described only as customers reserving supply years ahead.[^S077]
 
-Neoclouds and build-to-suit colocation providers intensify the effect. They buy GPU capacity to resell training and inference service, often financing hardware and datacenter shells with customer contracts. That makes memory demand less visible than a direct hyperscaler order but still real: a CoreWeave-type or Oracle-type deployment ultimately consumes the same HBM stacks, server DRAM, SSDs, networking optics, power electronics, and cooling hardware. McKinsey's data-center analysis noted that demand for global data-center capacity could grow 19-22% annually from 2023 to 2030, reaching 171-219 GW, with a possible high case of 298 GW.[^S262] It also estimated AI-ready capacity demand could grow 33% annually in a midrange case and represent around 70% of total data-center capacity demand by 2030.[^S262]
+Contracts reduce volume risk without removing it. They transfer the risk to the balance sheets of buyers and, through vendor support, to NVIDIA. The CFO commentary for the October 2026 quarter lists up to $32 billion of commitments to neoclouds that take effect once capacity is financed and accepted, $3.5 billion of land, power, and shell guarantees, $9.5 billion of power and systems credit support, and up to $105 billion for one OpenAI-leased campus in Ohio.[^S394] No payment had been made under the guarantees.
 
-Reservation behavior is the bridge between macro capex and memory pricing. April 2026 reporting said Samsung and SK hynix warned AI-driven memory shortages could last into 2027 and beyond, with customers already reserving supply years ahead.[^S077] That is rational if a cloud operator believes GPU fleet monetization is constrained by HBM supply. A reserved HBM allocation protects a much larger AI rack investment. It also shifts bargaining power toward the memory vendor that can demonstrate yield, stack height, thermal behavior, platform certification, and delivery reliability.
+Neoclouds are where the strain shows. They buy GPUs to resell compute and fund the purchases with contract-backed debt, so their memory demand depends on credit conditions.
+
+- Bloomberg Intelligence cut its 2027–2030 spending forecast for neoclouds and AI datacenter landlords by about $515 billion, citing higher financing costs and slower permits.[^S397]
+- Nscale paused construction in West Virginia because project financing was not in place.[^S397]
+- CoreWeave's third-quarter net interest expense was $846 million, about four times its operating income, against a revenue backlog of about $132.5 billion.[^S397]
+- Lenders still fund leased capacity. CoreWeave closed a $4.3 billion investment-grade loan on December 14 at SOFR plus 300 basis points, backed by an investment-grade customer contract.[^S397]
+
+Memory companies can already see the effect. Micron said export licensing, datacenter regulation and financing, and weak consumer markets had affected its demand outlook, with a stronger near-term effect on NAND than on DRAM. It added that its datacenter DRAM projection for 2027 and 2028 had still risen.[^S271] Chinese cloud providers cut server DRAM demand from early in the fourth quarter, and North American buyers absorbed most of the released supply.[^S294] So far, demand has moved between customers without shrinking in total.
 
 ## Inference Changes The Mix
 
-Training demand explains the first wave of AI infrastructure, but inference is changing the memory mix. Training is batchable, can tolerate more remote siting, and is dominated by large accelerator clusters. Inference adds latency, burstiness, geographical distribution, KV-cache growth, retrieval, and user-facing service-level obligations. Long-context models and agentic workflows expand memory pressure because active sessions preserve state, intermediate tool outputs, and retrieved context. ITME, a June 2026 paper on inference tiered memory expansion, argued that LLM systems are moving beyond individual-server capacity toward shared context layers and evaluated CXL-hybrid memory with SK hynix CMM and PCIe Gen5 NVMe SSDs, reporting up to 35.7% throughput improvement in its setup.[^S246]
+Training explains the first wave of AI infrastructure. Inference now shapes the memory mix, because active sessions must keep state. TrendForce, using NVIDIA data, says average output per query has grown more than fivefold a year since the second half of 2024, to about 30,000–40,000 tokens.[^S398]
 
-That makes AI memory demand broader than HBM. HBM remains the accelerator-local tier for bandwidth-sensitive tensors and KV cache. CPU memory and low-power modules hold orchestration, host-side cache, metadata, and model-serving support. CXL memory can absorb colder or more predictable state when software can manage latency. Enterprise SSDs and QLC NAND hold checkpoints, embeddings, vector databases, training corpora, model shards, and persistent cache. See [04-hbf-emerging-tech/03-hbf-vs-hbm-vs-cxl.md](../04-hbf-emerging-tech/03-hbf-vs-hbm-vs-cxl.md) for the technology comparison; this file's macro point is that inference monetization can pull all tiers at once.
+KV cache is the mechanism. Its size is two times layers, KV heads, head dimension, sequence length, batch, and bytes per value.[^S398] For an illustrative model with 80 layers, 8 KV heads of dimension 128, and 16-bit values, each token of context needs about 328 KB. One 128K-token session therefore needs about 43 GB, so a 288 GB Rubin GPU could hold fewer than seven such sessions even with no room for weights. A single one-million-token session would exceed the whole GPU (derived). Quantized caches, prefix sharing, and sparse attention lower these figures, which explains why software work on cache efficiency gets as much attention as hardware.
 
 ```mermaid
 flowchart LR
-    Token["User tokens / agent steps"] --> Hot["Hot state: HBM"]
-    Token --> Warm["Warm state: CPU DRAM / SOCAMM / CXL"]
+    Token["User tokens / agent steps"] --> Fast["Fastest decode: on-chip SRAM"]
+    Token --> Hot["Hot state: HBM"]
+    Token --> Warm["Warm state: SOCAMM / DDR5 / CXL"]
+    Token --> Context["Pod-level KV cache: flash context tier"]
     Token --> Cold["Cold state: eSSD / QLC NAND / object store"]
-    Hot --> Metric["Latency and throughput"]
+    Fast --> Metric["Latency and cost per token"]
+    Hot --> Metric
     Warm --> Metric
+    Context --> Metric
     Cold --> Metric
-    Metric --> Revenue["Cloud AI revenue per rack"]
+    Metric --> Revenue["AI revenue per rack"]
     Revenue --> Reorder["Accelerator and memory reorder cycle"]
 ```
 
-## Power And Time-To-Capacity
+The overflow creates demand in other tiers:
 
-AI datacenter demand cannot be modeled only from accelerator purchase orders. Power and cooling decide when purchased memory becomes productive. IEA estimated that around 20% of planned data-centre projects could be at risk of delays unless grid risks are addressed, and noted that transmission lines in advanced economies can take four to eight years while wait times for transformers and cables doubled over the previous three years.[^S261] McKinsey similarly described average rack power densities more than doubling in two years to 17 kW per rack, rising toward 30 kW by 2027, while model-training racks can exceed 80 kW and GB200-class systems can require up to 120 kW per rack.[^S262] Those numbers matter to memory because HBM growth can be deferred by facility constraints even when customer demand is real.
+- **Flash.** NVIDIA's CMX platform uses 64 BlueField-4 DPUs per rack to manage about 9,600 TB as a pod-level cache between local SSD and shared storage.[^S398] Micron says industry datacenter NAND bit demand is on track to nearly double in 2026, and it names KV-cache offload as a long-term driver of SSD demand.[^S271]
+- **CPU memory.** TrendForce expects agentic workloads to move the CPU-to-GPU ratio from 1:4 or 1:8 toward roughly 1:1.[^S398] That raises server DRAM and LPDDR content without adding any accelerator.
+- **CXL and pooled memory.** ITME, a June 2026 research paper, used CXL-hybrid memory with NVMe SSDs as a shared context layer and reported up to 35.7% higher throughput in its setup.[^S246]
+- **SRAM.** AWS introduced an SRAM-based decode system in December 2026 that works with HBM-based Trainium3 for prefill.[^S390] It takes some bandwidth-bound work away from HBM.
 
-Liquid cooling is therefore part of the memory demand function. Higher HBM bandwidth and stack height raise package heat density, but AI racks also concentrate CPUs, switches, NICs, optics, SSDs, voltage regulators, and power shelves. McKinsey described direct-to-chip liquid cooling as commonly deployed for 60-120 kW rack densities and immersion as technically capable of 100 kW-plus racks, with dual-phase immersion used above 150 kW in some cases.[^S262] A memory vendor that improves HBM power efficiency, server DRAM watts per GB, SSD performance per watt, or thermal telemetry can therefore help unlock deployable rack density. Micron's 2026 Vera Rubin release explicitly paired HBM4 power efficiency, SOCAMM2, and liquid-cooled PCIe Gen6 SSD positioning inside the same AI infrastructure story.[^S159]
+See [HBF vs HBM vs CXL](../04-hbf-emerging-tech/03-hbf-vs-hbm-vs-cxl.md) for the technology comparison. The macro point is that inference pulls all tiers at once, and spreads demand from HBM toward cheaper bits as it scales.
+
+## Power, Policy, And Time-To-Capacity
+
+Power decides when purchased memory becomes productive. The IEA's 2025 report estimated datacenter use at about 415 TWh in 2024, or 1.5% of world electricity, and projected about 945 TWh by 2030. It put around 20% of planned projects at risk of delay, with transmission lines taking four to eight years in advanced economies and waits for transformers and cables having doubled in three years.[^S261] McKinsey's 2024 analysis projected 171–219 GW of capacity demand by 2030 and noted that GB200-class racks need up to 120 kW each, against an average of 17 kW for racks at the time.[^S262]
+
+Policy added new limits in late 2026.
+
+- **Who pays for the grid.** The Bipartisan American Affordability and Jobs Act, signed on December 3, 2026, directs the federal energy regulator to charge datacenter customers embedded plus incremental transmission cost, and to propose a rule within 90 days. It bars utilities from passing the incremental retail cost of serving a datacenter to other customers, and lets states treat datacenters as a separate and less favorable rate class.[^S399] The Act raises the cost of a campus and offers cheaper service to loads that accept interruption.
+- **Who may use the compute.** A November 2026 interim final rule on remote access restricts leasing of advanced compute to Chinese customers in four Southeast Asian countries and Brazil, and the administration has said it may extend the limits to U.S. sites.[^S296] The Export Controls Modernization Act passed Congress on December 21, and the president said on December 27 that he would let it become law without signing. As of December 28 that step was not confirmed.[^S289][^S290]
+- **Where sites get approved.** TrendForce points to changes in political leadership in Texas, Georgia, and Wisconsin after the November midterms as a risk to 2028 deployments.[^S296]
+
+Liquid cooling belongs in the same function. McKinsey described direct-to-chip cooling as the common choice for 60–120 kW racks.[^S262] Memory that saves watts frees power for compute inside a fixed site limit. That is why vendors quote HBM power savings, and why Micron paired HBM4 efficiency with SOCAMM2 and liquid-cooled SSDs in its Vera Rubin release.[^S159]
+
+## Slowdown Scenarios For 2027–2028
+
+| Scenario | What has to be true | AI server units | Memory read-through |
+|---|---|---|---|
+| Supply-bound | Hyperscaler budgets land near +60%; neocloud gaps are absorbed by larger buyers[^S396] | At or above TrendForce's October 36% for 2027[^S395] | DRAM tighter in 2027–2028 than in 2026, as Micron projects;[^S271] demand above supply through 2030, as SK hynix projects[^S269] |
+| Base | Capex up 40–44%; unit growth slows as shown in the table above[^S396] | +28–29% in 2027, about +8% in 2028[^S296] | Conventional DRAM contract prices flatten in the second half of 2027 and fall across categories from 1Q28; NAND falls earlier[^S294][^S293] |
+| Credit and policy shock | Neocloud investment falls or consolidates; tighter export rules; server makers cut inventory[^S294] | Slows from 2027[^S294] | Conventional DRAM contract prices start to fall in 4Q27 and declines widen in 2028[^S294] |
+
+The base case deserves a closer look, because 8% growth sounds benign. If 2026 AI server shipments are set at 100, TrendForce's path gives about 128.5 in 2027 and 139 in 2028. The annual increment drops from 28.5 to about 10 (derived). For total AI memory bits to grow 20% in 2028 on that unit path, content per server would have to rise about 11% (derived). That is achievable when new platforms add HBM placements, and Micron does see more HBM4E placements per accelerator in 2028 plans.[^S271] It is harder if customers keep trimming stack height, SOCAMM capacity, and DIMM size to save money.
+
+Supply arrives into the same window. TrendForce expects strong DRAM bit growth from 2026 through 2028, so new supply would meet slower server growth, and it dates broad contract-price declines to the first quarter of 2028.[^S294] The disagreement between suppliers and forecasters is therefore about 2028, and mostly about content per system and financing. The [supply-demand file](02-supply-demand-cycle.md) covers pricing.
 
 ## Market Implications
 
-The first implication is mix. AI datacenter demand raises the share of bits sold as premium HBM, high-capacity server DRAM, SOCAMM-like low-power modules, and enterprise SSDs. Commodity PC and handset memory can remain weak while the industry reports tightness because the scarce inputs are not identical. HBM uses advanced DRAM die, TSVs, stacking, underfill, thermal materials, high-end test, and customer qualification capacity. Enterprise SSDs need NAND, controllers, firmware, power-loss protection, validation, and hyperscaler certification. A cycle can therefore be tight in AI memory while loose in consumer memory, or vice versa.
+The first implication is mix. AI demand raises the share of revenue from HBM, high-capacity server DRAM, low-power modules, and enterprise SSDs. These need advanced dies, TSVs, stacking, controllers, firmware, and customer qualification, so a cycle can be tight in AI memory while consumer memory weakens. That divergence is visible at the end of 2026: the benchmark 16Gb DDR5 spot price fell 16% between early December and December 22, while Micron's 2027 HBM is sold out.[^S292][^S271]
 
-The second implication is duration. If data-center capacity demand grows into the 2030 window described by McKinsey and IEA, memory suppliers will not treat AI as a one-year inventory correction.[^S261][^S262] They will build packaging lines, TSV capacity, high-end test capability, and geographically diversified fabs. But those additions arrive with lags. The capital intensity and qualification burden make supply response slower than a spot-price chart suggests.
+The second is attach-rate leverage. A small change in HBM or CPU memory per accelerator can matter more than a large change in shipments of lower-value parts. The useful denominators are memory per rack and memory per megawatt, because power sets the size of a site.
 
-The third implication is attach-rate leverage. A small change in HBM content per accelerator can matter more than a large change in unit shipments for lower-value memory. If an accelerator platform moves from 192 GB to 288 GB, or from 12-high stacks to 16-high stacks, the incremental DRAM die pull is immediate. The same is true for host memory. Micron's SOCAMM2 comments around Vera Rubin matter because they point to system memory becoming part of the accelerator platform, not a generic server afterthought.[^S159] This is also why the CPU side should not be ignored. AI racks still need host memory for scheduling, preprocessing, storage metadata, network stacks, virtualization, security, and failure recovery. A GPU-rich rack with inadequate host memory can strand expensive accelerators.
+The third is monetization risk. Contracts, guarantees, and leases have been signed before end-user revenue is proven, and NVIDIA appears as supplier, investor, guarantor, and future customer of the same neoclouds.[^S394] If model demand disappoints, the first effects would probably be canceled SSD orders, pressure on contract price floors, and slower qualification of new HBM parts. NAND is the most exposed, since TrendForce already expects its contract prices to slip in the first quarter of 2027.[^S293]
 
-Attach-rate math should be done at rack and campus level. The Blackwell NVL72 reference point of 72 GPUs and 30 TB of fast memory gives a rack-scale denominator.[^S058] If an operator deploys hundreds or thousands of comparable racks, even modest changes in HBM stack count, SOCAMM capacity, or SSD cache depth become large memory orders. At campus scale, the relevant question is not only how many accelerators are installed. It is how much memory is installed per megawatt and how much revenue that memory enables per megawatt. This framing explains why memory power efficiency receives unusual attention in AI releases. Every watt saved in HBM, DRAM, or SSDs can be reallocated to compute, cooling margin, or rack density.
-
-The fourth implication is monetization risk. AI capex can outrun revenue, and infrastructure buyers may over-order if they extrapolate early model growth too aggressively. The risk is amplified when datacenter shells, GPUs, HBM, power contracts, and financing are committed before utilization is proven. Stargate-scale and hyperscaler-scale announcements are important because they validate infrastructure intent, but they are not the same as realized token revenue.[^S263] If model demand disappoints, cloud buyers could defer orders, lease excess capacity, or pressure suppliers on price. That would hit the highest-beta parts of the memory stack first: HBM allocation premiums, advanced packaging urgency, and high-performance enterprise SSD mix.
-
-The counterweight is elasticity. Software efficiency, smaller models, sparsity, quantization, distillation, and inference scheduling can reduce memory intensity per token, but lower cost per token usually expands usage. If token volume rises faster than efficiency, aggregate memory demand still increases. ITME's 2026 CXL-hybrid memory work is a useful example: moving some inference state into tiered memory may reduce pressure on local HBM, yet it also makes larger serving contexts economically possible and can pull CXL memory plus SSDs into the architecture.[^S246] For memory investors and semicap suppliers, the right KPI is not only model parameter count. It is deployed accelerator count, HBM GB per accelerator, HBM bandwidth per watt, CPU memory per rack, SSD TB per rack, power availability, and sustained utilization.
+The counterweight is elasticity. Smaller models, quantization, and better scheduling cut memory per token, but cheaper tokens can expand usage faster. The indicators that matter are deployed accelerators, HBM per accelerator, SSD capacity per rack, sustained utilization, and the credit spread at which leased capacity can be financed.
 
 ## KPI Watchlist
 
-| KPI | Why It Matters | Memory Read-Through |
-|---|---|---|
-| Hyperscaler AI capex guidance | Measures willingness to keep building AI capacity | Pulls HBM, server DRAM, SSDs, networking, and power gear |
-| HBM stack count per accelerator | Converts platform roadmap into die and package demand | Drives DRAM wafer allocation and advanced packaging |
-| HBM GB per rack | Links accelerator density to memory content | Measures demand quality, not only units |
-| Inference token volume | Determines recurring utilization after training | Pulls KV cache, CXL memory, and SSD tiers |
-| Grid interconnection lead time | Determines when capex becomes revenue-generating capacity | Can delay realized memory shipments |
-| Liquid-cooling adoption | Enables higher rack density and sustained performance | Supports hotter HBM and higher-power packages |
-| Supplier reservation comments | Reveals whether customers are securing future supply | Early indicator of shortage duration |
+| KPI | Why it matters | Current reading | Memory read-through |
+|---|---|---|---|
+| 2027 hyperscaler budgets | Tests the 40% versus 60% growth debate | Due late January to February 2027[^S396] | HBM, server DRAM, SSDs |
+| AI server shipment forecasts | Unit leg of demand | 28–29% for 2027, about 8% for 2028[^S296] | Bits, before content changes |
+| HBM stacks and height per accelerator | Converts roadmaps into die demand | Rubin Ultra undecided[^S382] | DRAM wafer allocation |
+| Neocloud financing | Funds the marginal buyer | Forecast cut by about $515 billion[^S397] | NAND first, then server DRAM |
+| NVIDIA supply commitments | A leading memory buyer's view of future need | $390 billion in October 2026[^S394] | Multi-year HBM and LPDDR volume |
+| Grid cost and siting rules | Decide 2028 campus timing | Federal rule proposal due within 90 days of December 3[^S399] | Delays realized shipments |
+| Long-term agreement coverage | Shows who holds the price risk | More than 50% of SK hynix 2027–2028 capacity[^S269] | Slows the pass-through of spot weakness |
 
-The base case is that AI datacenter demand remains the dominant macro support for memory through the next buildout phase. The bull case is that inference turns AI from a training-cycle capex surge into a recurring, token-driven infrastructure business that continuously absorbs HBM, CXL, server DRAM, and SSD capacity. The bear case is not that AI disappears; it is that power, financing, utilization, and software efficiency reduce the rate at which new AI datacenters convert into memory orders. The practical conclusion is narrower: memory demand analysis must start with AI infrastructure architecture, not with historical PC-and-smartphone bit growth.
+AI datacenter demand remains the main support for memory going into 2027, and contracts make that year relatively predictable. The open question is 2028. It depends on whether content per system keeps rising while unit growth slows, whether credit stays available to buyers outside the largest five, and how quickly power can be connected.
 
 ## Sources
 
@@ -98,3 +165,25 @@ The base case is that AI datacenter demand remains the dominant macro support fo
 [^S261]: Energy and AI, International Energy Agency, published 2025, https://www.iea.org/reports/energy-and-ai/executive-summary
 [^S262]: AI data center growth: Meeting the demand, McKinsey & Company, published 2024-10-29, https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/ai-power-expanding-data-center-capacity-to-meet-growing-demand
 [^S263]: Announcing The Stargate Project, OpenAI, published 2025-01-21, https://openai.com/index/announcing-the-stargate-project/
+[^S269]: SK hynix Announces 3Q26 Financial Results, SK hynix via PR Newswire, published 2026-10-27, https://www.prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S279]: WSTS lifts its 2027 chip market forecast to $2.6 trillion as memory tops $1 trillion, MLQ.ai, published 2026-12-02, https://mlq.ai/news/wsts-lifts-its-2027-chip-market-forecast-to-26-trillion-as-memory-tops-1-trillion/
+[^S289]: The Export Controls Modernization Act Passes Congress, Baker McKenzie, published 2026-12-24, https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more/
+[^S290]: Trump says he won't sign chip export control bill but will let it become law, ABC News, published 2026-12-28, https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507
+[^S292]: Memory Spot Price Update: DRAM Selling Pressure Mounts as DDR5 2Gx8 Prices Slide 16% Since Early December, TrendForce, published 2026-12-23, https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december
+[^S293]: TrendForce: NAND contract prices start falling in Q1 2027, DRAM declines risked from Q4 2027, MobiFacts, published 2026-11-27, https://mobifacts.com/trendforce-memory-price-outlook/
+[^S294]: Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, TrendForce, published 2026-11-27, https://www.trendforce.com/presscenter/news/20261127-13327.html
+[^S296]: 2027 AI Server Shipment Growth Forecast Cut to 28–29%, TrendForce, published 2026-12-23, https://www.trendforce.com/presscenter/news/20261223-13370.html
+[^S297]: HBM4 Memory Price Forecast: TrendForce Sees $3 to $5.50 Per Gigabit Next Year, Tech Times, published 2026-11-18, https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm
+[^S300]: Micron Q1 FY 2027 Earnings: $172B Backlog, Futurum Group, published 2026-12-18, https://futurumgroup.com/insights/micron-q1-fy-2027-contracted-backlog-reaches-172-billion/
+[^S301]: AI hyperscalers are expected to finish the year spending $828 billion on capex, Business Insider via Yahoo Finance, published 2026-10-30, https://finance.yahoo.com/technology/ai/articles/ai-hyperscalers-expected-finish-spending-081101595.html
+[^S382]: DRAM Supply to Remain Tight in 2027, Prompting NVIDIA to Lower HBM Configurations for Rubin Ultra, TrendForce, published 2026-08-04, https://www.trendforce.com/presscenter/news/20260804-13166.html
+[^S351]: NVIDIA's Memory Shake-Up: Rubin Ultra Rethinks 12-Hi HBM4E for 8-Hi HBM4, Rubin GPU Bandwidth Cut 13%, TrendForce News, published 2026-10-27, https://www.trendforce.com/news/2026/10/27/news-nvidias-memory-shake-up-rubin-ultra-rethinks-12-hi-hbm4e-for-8-hi-hbm4-rubin-gpu-bandwidth-cut-13/
+[^S385]: AMD Instinct MI400 Series GPUs product page, AMD, no publish date listed, accessed 2026-12-29, https://www.amd.com/en/products/accelerators/instinct/mi400.html
+[^S390]: AWS Trainium product page, Amazon Web Services, no publish date listed, accessed 2026-12-29, https://aws.amazon.com/ai/machine-learning/trainium/
+[^S394]: CFO Commentary on Third Quarter Fiscal 2027 Results, NVIDIA via 6ix, published 2026-11-17, https://6ix.com/news/nvidia-third-quarter-2027-cfo-commentary
+[^S395]: CSP CapEx Projected to Exceed US$1.5 Trillion in 2027, with AI Server Revenue Growing Over 90% YoY, TrendForce, published 2026-10-14, https://www.trendforce.com/presscenter/news/20261014-13269.html
+[^S396]: "$1.6 Trillion in Hyperscaler Capex" in 2027 per Morgan Stanley's Mike Gapen (also reports JPMorgan and Bloomberg Intelligence forecasts), TIKR via Yahoo Finance, published 2026-12-12, https://finance.yahoo.com/technology/ai/articles/1-6-trillion-hyperscaler-capex-142122704.html
+[^S397]: Neocloud Capex Forecast Cut; CoreWeave's Landlords Feel It First (reports Bloomberg Intelligence forecast and CoreWeave filings), TIKR via Yahoo Finance, published 2026-12-16, https://finance.yahoo.com/markets/stocks/articles/neocloud-capex-forecast-cut-1-191725384.html
+[^S398]: Why AI Inference Is Quietly Rewriting the Memory Market, TrendForce, published 2026-07-07, https://www.trendforce.com/insights/ai-inference-drives-memory-demand
+[^S399]: Bipartisan American Affordability and Jobs Act of 2026: Key Data Center, Power, and Grid Implications, National Law Review, published 2026-12-08, https://natlawreview.com/article/bipartisan-american-affordability-and-jobs-act-2026-key-data-center-power-and-grid

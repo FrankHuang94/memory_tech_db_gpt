@@ -1,6 +1,17 @@
 # SK hynix Profile: AI Memory Leader, HBM Bottleneck Owner, And Korea Capacity Anchor
 
-SK hynix is the memory vendor most directly levered to the AI accelerator cycle. The company is not the largest diversified semiconductor vendor, but its product mix, customer intimacy, and execution in HBM3E/HBM4 have made it the clearest pure-play expression of high-value DRAM scarcity. In FY2025, SK hynix reported record revenue of KRW 97.1467 trillion, operating profit of KRW 47.2063 trillion, and net profit of KRW 42.9479 trillion; management attributed the result to AI memory competitiveness and high value-added products including HBM.[^S144] HBM revenue more than doubled year-on-year, conventional DRAM moved into full-scale 1c mass production, NAND completed 321-layer QLC development, and management said large-scale HBM4 production was underway to meet customer requests.[^S144]
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
+
+## Key Takeaways
+
+- **Peak earnings with contract cover.** 3Q26 revenue was KRW 104.6 trillion and operating profit KRW 83.3 trillion, an 80% margin. Long-term agreements with 14 customers now cover more than half of 2027–28 capacity, with prices moving inside agreed bands.[^S269]
+- **HBM lead is shrinking.** Counterpoint puts SK hynix at 44% of HBM revenue in 3Q26, down from 56% a year earlier. TrendForce forecasts 32% in 2027, behind Samsung at 40%, because NVIDIA supply terms leave SK hynix with lower HBM4 prices than its rivals.[^S277][^S295]
+- **DRAM leadership was lost.** SK hynix led global DRAM revenue in 2025 with 34.8% on IDC data. TrendForce has it second in 3Q26 with 28.7% against Samsung's 37.8%.[^S273][^S274]
+- **First to volume on HBM4E, in the shorter stack.** Mass production of an 8-high, 32 GB HBM4E began on 27 December 2026. Customers want more cubes from the same constrained DRAM output.[^S282]
+- **Capacity is a 2027–2031 story.** M15X reaches its maximum by end-2026; the first Yongin cleanroom is due in 1Q27, P&T7 at end-2027, Indiana in 2H28, M17 in December 2028 and Yongin Y2 in June 2029.[^S269][^S273][^S465]
+- **NAND strategy has narrowed.** Solidigm ended its IPO review, citing weak markets, and dropped a planned USD 45 billion New York fab after Dalian export licenses did not arrive.[^S345][^S471]
+
+SK hynix is the memory vendor most directly levered to the AI accelerator cycle. It is not the largest diversified semiconductor vendor, but its product mix and execution in HBM3E and HBM4 made it the clearest listed exposure to high-value DRAM scarcity. The scale of the change is visible in two numbers: FY2025, then a record year, produced revenue of KRW 97.1 trillion and operating profit of KRW 47.2 trillion; the single quarter of 3Q26 exceeded both.[^S144][^S269] For 2027 the open question is how much share and pricing it keeps while Samsung recovers in HBM and the wider memory cycle shows its first signs of cooling.
 
 ![SK hynix CES 2026 AI memory exhibition booth](https://d36ae2cxtn9mcr.cloudfront.net/wp-content/uploads/2026/01/05223820/CES-2026_1-1.jpg)
 
@@ -16,137 +27,215 @@ SK hynix is the memory vendor most directly levered to the AI accelerator cycle.
 
 ```mermaid
 flowchart TB
-    AI["AI infrastructure demand"] --> HBM["HBM3E / HBM4"]
-    AI --> ServerDRAM["Server DDR5 / 256GB RDIMM / SOCAMM2"]
-    AI --> NAND["321-layer QLC NAND / eSSD"]
-    HBM --> Cheongju["Cheongju M15X + advanced packaging"]
-    HBM --> Indiana["Indiana advanced packaging"]
-    HBM --> Yongin["Yongin Semiconductor Cluster first fab"]
-    ServerDRAM --> Icheon["Icheon DRAM R&D and production base"]
-    NAND --> Solidigm["Solidigm QLC eSSD channel"]
-    Cheongju --> Customers["NVIDIA and hyperscale AI customers"]
+    AI["AI infrastructure demand"] --> HBM["HBM4 and 8-high HBM4E"]
+    AI --> ServerDRAM["1c server DDR5 / SOCAMM"]
+    AI --> NAND["321-layer TLC and QLC eSSD"]
+    HBM --> M15X["Cheongju M15X<br/>max capacity by end-2026"]
+    HBM --> Y1["Yongin fab 1<br/>first cleanroom 1Q27"]
+    ServerDRAM --> Icheon["Icheon M14 / M16"]
+    ServerDRAM --> Wuxi["Wuxi, China<br/>annual US license"]
+    M15X --> PT["Cheongju packaging<br/>P&T7 cleanroom end-2027"]
+    Y1 --> PT
+    Y1 --> Indiana["Indiana HBM packaging<br/>cleanroom 2H28"]
+    NAND --> M17["Cheongju M17<br/>cleanroom Dec 2028"]
+    NAND --> Dalian["Dalian (Solidigm)<br/>upgrade license pending"]
+    PT --> Customers["NVIDIA, hyperscalers, ASIC designers"]
     Indiana --> Customers
-    Yongin --> Customers
 ```
+
+## Financial Position After 3Q26
+
+| Metric | FY2025 | 2Q26 | 3Q26 | Source treatment |
+|---|---:|---:|---:|---|
+| Revenue (KRW trillion) | 97.1 | 79.3 | 104.6 | Company results[^S144][^S269] |
+| Operating profit (KRW trillion) | 47.2 | 60.5 | 83.3 | Company results[^S144][^S269] |
+| Operating margin | 49% | 76% | 80% | Company results; 2Q26 derived[^S144][^S269] |
+| Net profit (KRW trillion) | 42.9 | n/a | 39.8 | Company results[^S144][^S269] |
+| Net cash (KRW trillion) | n/a | n/a | 98.7 | Company results[^S269] |
+
+3Q26 net profit was less than half of operating profit because of KRW 32.6 trillion of net non-operating expense, mainly KRW 22.9 trillion of valuation losses on investment assets and an KRW 11.6 trillion currency loss.[^S345] Readers comparing quarters should use operating profit.
+
+Growth came from price more than volume. DRAM bit shipments rose about 10% sequentially and average selling prices rose by a high-20% rate, while NAND bits slipped slightly and NAND prices rose by a mid-20% rate.[^S345] Server DDR5 shipments grew more than 40%.[^S345] For 4Q26 management guided to mid-20% DRAM bit growth, helped by 1c conversion and M15X, and mid-single-digit NAND bit growth.[^S345]
 
 ## Strategic Position
 
-SK hynix's current moat is not "memory" in the generic sense. It is HBM yield learning, customer qualification, packaging execution, and the ability to allocate scarce high-value DRAM bits into AI systems. The company entered 2026 with unusually strong public confidence: its FY2025 release said it had stably supplied both HBM3E and HBM4, had prepared for industry-first HBM4 mass production in September 2025, and was moving large-scale HBM4 production to meet customer requests.[^S144] That language matters because HBM is not sold like commodity DDR. It is qualified stack-by-stack, platform-by-platform, and customer-by-customer.
+SK hynix's advantage is HBM yield learning, customer qualification, packaging execution, and the ability to allocate scarce DRAM bits into AI systems. HBM is qualified platform by platform, so early success compounds. SK hynix prepared HBM4 production in September 2025, moved to full-scale shipments in 3Q26, and expects HBM4 to pass HBM3E in both volume and revenue in 4Q26.[^S144][^S269]
 
-At NVIDIA GTC 2026, SK hynix said it would display HBM4, HBM3E, SOCAMM2, high-capacity server DRAM, LPDDR6, GDDR7, eSSD, and automotive solutions under a "Spotlight on AI Memory" theme.[^S145] The company explicitly framed memory as moving from component status to a core element that determines AI infrastructure architecture and performance.[^S145] This is exactly the strategic shift that moved HBM from a specialty graphics memory to the allocation center of the DRAM industry.
+The same early position now carries a cost. TrendForce attributes the forecast loss of HBM revenue leadership to long-standing supply arrangements with NVIDIA, which hold SK hynix's HBM4 prices slightly below competitors' and slow growth in its blended HBM price.[^S295] Samsung and Micron, which came later, are quoting into a tighter market. Counterpoint, which measures shipments in its 2027 forecast, also has Samsung ahead at 40% but keeps SK hynix closer at 37%.[^S480] The two forecasts agree on direction and differ on the size of the gap.
 
-The company's narrower focus is a strength and a risk. Unlike Samsung, SK hynix does not have the same scale in logic, foundry, smartphones, or consumer electronics. Unlike Micron, it is not tied to the same U.S. CHIPS Act manufacturing narrative. Its equity story therefore depends heavily on memory-cycle discipline, AI DRAM attach, HBM yield, and packaging capacity. When that cycle is favorable, operating leverage is extraordinary; when DRAM and NAND prices break, the same focus cuts the other way.
+The company's narrower focus cuts both ways. It has no large foundry, smartphone or display business to cushion a memory downturn, and none of those businesses competes for its capital.
 
 ## Product Portfolio
 
-| Product family | 2026 role | Strategic read-through |
+| Product family | Position at end-2026 | Strategic read-through |
 |---|---|---|
-| HBM3E / HBM4 | AI accelerator memory, GPU/ASIC package attach | Highest-margin DRAM allocation, packaging-limited |
-| Custom HBM / cHBM | Base-die and function integration for customer ASICs | Moves SK hynix closer to platform co-design |
-| SOCAMM2 | Low-power AI server memory module | Broadens beyond GPU-attached HBM into system memory |
-| LPDDR6 | On-device AI, mobile, edge systems | Keeps conventional DRAM node leadership visible |
-| 321-layer QLC NAND / eSSD | AI PC and data-center storage | Links NAND to AI storage and Solidigm eSSD channel |
-| GDDR7 / automotive | Graphics and edge/vehicle memory | Diversifies away from pure HBM concentration |
+| HBM4 | Full-scale shipments since 3Q26; lead HBM product from 4Q26[^S269] | Highest-value DRAM allocation; 2027 volume and price agreed with major customers[^S345] |
+| HBM4E | 8-high 32 GB in mass production from 27 Dec 2026; 12-high 48 GB sampled June 2026[^S282] | More cubes per wafer; volume depends on accelerator schedules |
+| Custom HBM | Joint projects with major customers[^S345] | Exposed to customer-owned base dies such as NVHBM[^S298] |
+| SOCAMM / LPDDR5X, LPDDR6 | 1c LPDDR6 developed March 2026; AI-server SOCAMM sales expanding[^S147][^S269] | Low-power system memory next to CPUs |
+| Server DDR5 | 1c products ramping; 256 GB RDIMM from 32 Gb dies[^S144][^S345] | Largest non-HBM profit driver in 2026 |
+| 321-layer NAND / eSSD | More than half of domestic NAND capacity in 4Q26[^S269] | KV-cache and data-lake storage |
+| HBF | First OCP specification with Sandisk, August 2026[^S284] | Option on a tier between HBM and SSD |
 
-The CES 2026 showcase gives the cleanest public cross-section. SK hynix said it would unveil 16-layer HBM4 with 48 GB for the first time, after the 12-layer HBM4 with 36 GB had demonstrated 11.7 Gbps speed and was aligned with customer schedules.[^S146] The company also said it would present 12-layer HBM3E with 36 GB, SOCAMM2, LPDDR6, 321-layer 2 Tb QLC NAND optimized for ultra-high-capacity eSSDs, custom HBM, PIM-based AiMX, Compute-using-DRAM, CXL Memory Module-Accelerator xPU, and data-aware computational storage.[^S146]
+HBM4E is the newest data point. The product runs above 16 Gbps per pin and improves power efficiency by more than 20% over HBM4, using 1c DRAM, a 12 nm base die and Advanced MR-MUF packaging, according to the company.[^S282] Leading with eight layers is a response to supply. Management told investors that customers lowering stack height are trying to obtain more cubes from limited DRAM, and that moving from 12-high HBM4 to 8-high HBM4E loses only part of the capacity because each die is denser.[^S345] Shorter stacks need more base dies and more back-end steps for the same number of bits, which raises the importance of packaging capacity.
 
-That portfolio reveals the direction of travel. HBM is still the profit engine, but SK hynix is surrounding it with adjacent memory-side compute and system-memory products. Custom HBM integrates functions into the HBM base die for customer requirements; CMM-Ax adds computation to CXL memory; Data-aware CSD processes data in storage; AiMX uses a GDDR6-AiM chip for large language models.[^S146] These are not all near-term revenue drivers, but they show that SK hynix wants to be viewed as an AI memory architecture supplier, not just a die vendor.
+The CES 2026 showcase remains the best public cross-section of adjacent work: 16-layer 48 GB HBM4, custom HBM, PIM-based AiMX, Compute-using-DRAM, a CXL memory module with compute, and computational storage.[^S146] At the October call management added SALT-KV, software that places KV cache across HBM, DRAM and SSD, and CMM-hybrid, a CXL device that holds the full KV cache on SSD and preloads into DRAM.[^S345] None of these is a material revenue line yet.
 
 ## HBM And Packaging Execution
 
-HBM execution has three separate bottlenecks: DRAM die yield, stack assembly/yield, and customer qualification. SK hynix's competitive advantage is that it has been public and specific about all three. The company highlights Advanced MR-MUF packaging, high-stack know-how, and customer-aligned HBM4 timing; 2026 third-party coverage of SK hynix's 16-high HBM4 described a 48 GB stack, a 2,048-bit interface, and up to 10 GT/s signaling, while noting the importance of MR-MUF for high-stack thermal and structural reliability.[^S149]
+HBM execution has three bottlenecks: DRAM die yield, stack assembly yield, and customer qualification. SK hynix says HBM4 yield has passed its original plan, that the target was raised, and that HBM3E has exceeded its mature-yield goal; no percentages were disclosed.[^S345] Independent coverage early in 2026 described its 16-high HBM4 as a 48 GB stack with a 2,048-bit interface and up to 10 GT/s signaling, and stressed the role of MR-MUF in managing thermal and structural stress.[^S149]
 
-Management's capacity comments in the FY2025 release are also telling. SK hynix said it would maximize M15X fab capacity in Cheongju at an early stage, secure mid-to-long-term production through the first fab in the Yongin Semiconductor Cluster, and continue construction of advanced packaging facilities in Cheongju and Indiana.[^S144] This creates a front-end/back-end map: Cheongju carries near-term HBM and packaging leverage, Yongin creates the next DRAM capacity base, and Indiana gives the company U.S. advanced-packaging presence for AI customers.
+Demand still exceeds supply by a wide margin. Management said customers' HBM volume requests are more than double what the company can supply, and that 2027 volume and prices are settled with major customers.[^S345] It also expects the profitability gap between HBM and conventional DRAM to narrow.[^S345] The gap arose because conventional DRAM prices outran annual HBM contracts in 2026: Eugene Investment & Securities estimates USD 1.61 per Gb for HBM against USD 1.82 for commodity DRAM this year, based on Samsung products.[^S480]
 
-The investment implication is that HBM share is not simply DRAM wafer share. A vendor can have enough DRAM wafers and still lose if stack yield, thermal solution, base-die integration, and test throughput lag. Conversely, a vendor with stronger stack yield can convert a limited wafer base into disproportionate HBM profit. SK hynix's 2025 results and public HBM4 language suggest it has captured that second dynamic, at least for the current cycle.[^S144]
+HBM share is therefore different from DRAM wafer share. A vendor can have enough wafers and still lose if stack yield, thermal design, base-die integration or test throughput lag. SK hynix sources its HBM4 base die from TSMC, while Samsung uses its own 4 nm foundry process.[^S480] NVIDIA's NVHBM plan, which moves the memory controller into the base die, will test how much of the value in custom HBM stays with the memory vendor.[^S298]
 
 ## DRAM Node And Conventional Memory
 
-SK hynix cannot live on HBM alone. It needs conventional DRAM leadership to feed server modules, mobile, graphics, and the HBM die roadmap. In March 2026, the company announced 16 Gb LPDDR6 based on its sixth-generation 10 nm-class 1c process, claimed 33% faster speed and more than 20% better power efficiency compared with LPDDR5X, and said mass-production preparations would complete in the first half of 2026 with supply beginning in the second half.[^S147] The LPDDR6 announcement is a useful marker because it ties the 1c process to on-device AI, not only to commodity mobile DRAM.
+Conventional DRAM carried the 2026 profit surge. Conversion to the 1c node is the main volume lever before Yongin opens, and management is rapidly raising the 1c share in server products.[^S345] In March 2026 the company announced a 16 Gb 1c LPDDR6 with 33% higher speed and more than 20% better power efficiency than LPDDR5X.[^S147]
 
-The FY2025 release also said conventional DRAM entered full-scale mass production of the 1c process and that SK hynix had developed a 256 GB DDR5 RDIMM based on 32 Gb 1b DRAM for high-capacity servers.[^S144] That matters because AI infrastructure is not only GPU HBM. CPU memory, inference serving, storage metadata, CXL-attached pools, and rack-scale management all need high-capacity DDR5 and low-power modules. HBM wins the headlines; server DRAM determines whether the rest of the rack keeps pace.
+On cell architecture, SK hynix intends to extend today's 6F² cell with EUV for as long as it remains economic, then move to 4F² or 3D DRAM.[^S345] It treats the two as parallel options and has not given a commercial date.
 
 ## NAND And Solidigm
 
-SK hynix's NAND position is more complicated than its DRAM position. The company owns the former Intel NAND business through Solidigm, giving it enterprise SSD reach, QLC depth, and U.S.-linked customer channels. In FY2025, SK hynix said its NAND business completed 321-layer QLC development and achieved its highest annual revenue on record, supported by eSSD demand in the second half.[^S144] In April 2026, the newsroom highlighted supply of 321-layer QLC NAND cSSD for the AI PC era.[^S148]
+SK hynix and Solidigm together were the second-largest NAND supplier in 3Q26 with more than USD 17.7 billion of revenue, up 24.1% sequentially, on higher prices and a larger enterprise SSD mix.[^S276] IDC put the group at 20.9% of 2025 NAND revenue.[^S273]
 
-The NAND strategy is not to outshout HBM. It is to attach QLC density and enterprise SSD capability to AI infrastructure and AI PCs. If inference clusters increase storage reads, vector databases, model checkpoints, and data-prep pipelines, QLC eSSD demand can improve even when consumer NAND is soft. Solidigm gives SK hynix a credible enterprise SSD channel, but NAND margins remain structurally more volatile than HBM margins.
+Three events in 4Q26 changed the NAND outlook:
+
+- **IPO dropped.** On 28 October the CEO said Solidigm had ended its review of pre-IPO and IPO options because of market volatility and the correction in semiconductor shares.[^S345]
+- **New York fab canceled.** In early December Solidigm withdrew from a plan for two NAND fabs in Marcy, New York, costed at about USD 45 billion or more. Reuters, cited by DatacenterDynamics, linked the decision to the lack of US export licenses for equipment at the Dalian fab, whose output was meant to help fund the project.[^S471]
+- **Domestic NAND growth moved to Cheongju.** The board approved KRW 19.1 trillion for the M17 fab, with a first cleanroom in December 2028.[^S465]
+
+TrendForce expects NAND contract prices to begin falling in 1Q27, with 2027 bit supply up 25–30%.[^S293] SK hynix has argued that KV-cache offload will create a new storage tier.[^S345] The NAND business should be modeled with a falling price deck and that demand as upside.
+
+### Kioxia holding
+
+SK hynix entered Kioxia with the 2018 Bain consortium. The Bain fund vehicle, SPC 1, sold its remaining Kioxia shares in June 2026.[^S460] The second vehicle, BCPE Pangea Cayman2, held convertible bonds for SK hynix. On 20 November the company disclosed that JPY 129 billion of bonds would convert into 129,000 shares of the vehicle, with completion scheduled for 4 December, giving it an indirect 14.1% of Kioxia.[^S472] The vehicle had already become the largest registered holder in August, when Toshiba sold down.[^S615] Independent confirmation that the transaction closed was not found by 28 December. Its rights to appoint directors are restricted, so the position is financial and strategic optionality without control.[^S472]
 
 ## Manufacturing Footprint
 
-SK hynix's core Korean footprint is Icheon and Cheongju, with international manufacturing and packaging exposure through China, Solidigm, and the planned Indiana site. The FY2025 statement explicitly names M15X in Cheongju, the first fab in Yongin, and advanced packaging in Cheongju and Indiana as capacity priorities.[^S144] Recent South Korean investment coverage also describes a much larger national plan in which SK hynix is expected to invest hundreds of trillions of won across Yongin, Cheongju, and future regional clusters, though exact government/private allocation and timelines remain subject to project-level execution.[^S150]
+The registration statement gives a clear map. DRAM is made at Icheon (M10, M14, M16) and Wuxi (C2, C2F); NAND at Cheongju (M11, M12, M15) and Dalian; M15X in Cheongju started wafers in 1Q26 for HBM and advanced DRAM.[^S273]
 
-The Yongin cluster is strategically different from an incremental cleanroom. It is intended to provide a mid-to-long-term DRAM production base large enough to support AI memory demand beyond the current HBM3E/HBM4 cycle. The Cheongju priority is nearer-term: M15X, packaging, and NAND/HBM-adjacent capacity. Indiana matters because advanced packaging has become a geopolitical and customer-proximity issue, not only a back-end cost center.
+| Project | Purpose | Disclosed cost | Next milestone |
+|---|---|---:|---|
+| M15X, Cheongju | HBM and advanced DRAM | n/a | Maximum capacity by end-2026[^S269] |
+| Yongin fab 1 | DRAM, six cleanrooms | KRW 31.0T, building only | Phase 1 in 1Q27; phases 2–6 by end-2030[^S273][^S460] |
+| P&T7, Cheongju | AI-memory packaging | KRW 19.0T incl. equipment | First cleanroom end-2027[^S273][^S460] |
+| M17, Cheongju | NAND | KRW 19.1T approved | First cleanroom Dec 2028[^S465] |
+| Yongin Y2 | DRAM | KRW 35.2T approved | First cleanroom June 2029[^S465] |
+| Indiana | HBM packaging and R&D | KRW 5.9T incl. equipment | First cleanroom 2H28[^S273] |
+
+The stated goal is to double wafer capacity within five years.[^S273] The Elec reported the supplier-facing version of that plan: about 550,000 DRAM wafers a month in mid-2026, including roughly 200,000 at Wuxi, rising to about 1 million by 2030–31, with each Yongin cleanroom adding 60,000 every six months.[^S464] Press estimates of M15X capacity range from 50,000 to 80,000 wafers a month.[^S470][^S464] SK hynix has not confirmed any of these wafer figures. The full fab list, with comparisons, is in the [fab capacity and capex tracker](07-fab-capacity-capex-tracker.md).
+
+China remains a regulatory dependency. Samsung and SK hynix received annual US tool licenses for 2026, and none had been reported for 2027 as of mid-October.[^S265][^S287] The Export Controls Modernization Act, passed by Congress on 21 December and not confirmed as law by the evidence cut-off, exempts existing fabs owned by companies headquartered outside countries of concern. Wuxi and Dalian could qualify, but equipment shipments would still need US licenses.[^S289][^S291]
 
 ## Customer Ecosystem
 
-NVIDIA is the key reference customer because HBM qualification for NVIDIA platforms creates both volume and signaling power. SK hynix's GTC 2026 materials said the company would highlight memory configurations mounted on GPU-based AI accelerators and showcase actual application of HBM4, HBM3E, and SOCAMM2 designed for NVIDIA AI platforms.[^S145] The company also said executives including SK Chairman Chey Tae-won and CEO Kwak Noh-jung would attend GTC 2026 to expand AI collaborations.[^S145]
+NVIDIA is the key reference customer, and SK Group and NVIDIA signed letters of intent in July 2026 for a relationship valued by the parties at more than USD 500 billion, combining long-term memory supply with a planned 2 GW AI data center in Korea.[^S366] Letters of intent are not purchase orders.
 
-The risk is customer concentration. If one accelerator customer absorbs the bulk of HBM supply, SK hynix gains pricing power and roadmap visibility but also exposes itself to qualification timing, platform redesigns, and procurement normalization. The counterweight is custom HBM. As hyperscalers and ASIC vendors move toward differentiated base dies and memory-side functions, SK hynix can sell not just JEDEC stacks but customer-specific memory architecture.
+Reported concentration has fallen as conventional DRAM prices rose. The largest customer was 23.9% of revenue in 2025.[^S273] In the first nine months of 2026 the largest customer, widely believed to be NVIDIA, was 14.8% and the second 10.1%. US sales were 62.5% of revenue and China 23.7%.[^S478] The mix explains why a slowdown in US hyperscaler spending would matter more than the loss of any one accelerator socket.
+
+Customers are now sharing risk. The LTAs typically run five years, include deposits, and set a price range within which contract prices follow the market.[^S345] Management says volumes under contract and under negotiation leave DRAM and HBM effectively sold out through 2029; that claim includes volumes not yet signed.[^S345]
 
 ## Competitive Positioning Versus Samsung And Micron
 
-SK hynix's competitive positioning is unusual because it has the narrowest strategic story of the three global DRAM vendors. Samsung can bundle memory with logic/foundry, advanced nodes, packaging, display, smartphones, and broad consumer-electronics demand. Micron can emphasize U.S. manufacturing, Idaho/New York/Japan/Singapore capacity, and close alignment with U.S. AI infrastructure policy. SK hynix is more exposed to memory execution itself. In an HBM-constrained AI cycle, that exposure is a feature; in a broad memory downturn, it is a vulnerability.
+Samsung's advantage is scale and vertical integration, and it has now converted that into delivery. Counterpoint shows its HBM share moving from 23% to 35% in a year.[^S277] SK hynix's response is speed on HBM4E, proven MR-MUF packaging, and an external foundry partner for logic.
 
-The company's current edge is time-to-qualified-stack. HBM3E and HBM4 customers do not only buy theoretical bandwidth. They buy a stack that has passed thermal, mechanical, electrical, and platform-level validation in an accelerator package. SK hynix's FY2025 language about stably supplying both HBM3E and HBM4, plus its GTC 2026 focus on products designed for NVIDIA AI platforms, points to qualification depth rather than ordinary catalog availability.[^S144][^S145] That is the lead Samsung and Micron must attack: not merely matching data rate, but matching stack yield, customer confidence, and delivery timing.
+Micron's advantage is US manufacturing and contract breadth. It has sold its entire 2027 HBM output at fixed price and volume and is co-developing NVHBM with NVIDIA.[^S271] SK hynix's Indiana plant gives it a US back-end anchor for HBM but no US front-end fab.
 
-Samsung's advantage is scale and vertical optionality. It can pair HBM with advanced logic/foundry ambitions and may be structurally better placed if custom HBM base dies become tightly linked with logic process choices. SK hynix's response is partnership and specialization: it highlights customer-specific HBM, base-die functions, and memory-side compute without owning a merchant foundry of Samsung's scale.[^S146] The key question is whether customers want one-stop logic-memory integration or best-in-class HBM stack execution with external foundry partners.
-
-Micron's advantage is geographic diversification and U.S. policy leverage. Its HBM ramp can appeal to customers seeking non-Korean supply and U.S.-aligned manufacturing. SK hynix's Indiana advanced-packaging plan is therefore strategically important. It does not replicate Micron's U.S. front-end footprint, but it gives SK hynix a U.S. back-end anchor for AI memory customers and may reduce geopolitical friction around packaging, qualification, and supply assurance.[^S144]
+CXMT is the new factor in conventional DRAM. It held 9.1% of 3Q26 DRAM revenue on TrendForce data.[^S275] It competes in DDR5 and LPDDR and does not yet ship HBM in volume.[^S287]
 
 ## Capacity And Execution Risk
 
-The capacity question is not "will SK hynix spend?" It is "will spending arrive in the right constraint at the right time?" HBM needs front-end DRAM wafers, known-good-die test, TSV/stacking, underfill, thermal control, interposer coordination, and customer package integration. A new cleanroom can expand wafer output, but if bottlenecks sit in stack assembly or advanced package test, the economic result is delayed. That is why the FY2025 release's combined emphasis on M15X, Yongin, Cheongju advanced packaging, and Indiana advanced packaging matters.[^S144] Management is not only talking about wafers; it is talking about an integrated manufacturing chain.
+Spending is accelerating. Property, plant and equipment additions reached KRW 31.2 trillion in the first nine months of 2026, above the KRW 30.2 trillion for all of 2025, and management guided to the upper-KRW 40 trillion range for the year.[^S478] It expects 2027 to be significantly higher.[^S345] On the nine-month figures capex was about 13% of revenue, far below the mid-30% three-year average that company policy allows.[^S273][^S478] The binding constraints are cleanroom, EUV delivery and packaging throughput.
 
-The Yongin cluster creates a second risk: long-cycle execution. Large Korean fab clusters require permitting, utilities, power, water, chemical supply, equipment delivery, and workforce ramp. 2026 third-party coverage described South Korea's memory expansion plans as involving hundreds of trillions of won across SK hynix sites including Yongin and Cheongju, but these are multi-year programs whose timing can shift with policy and infrastructure readiness.[^S150] Investors should distinguish announced national ambition from tool-installed, yield-qualified capacity.
+The July 2026 US listing was designed around those constraints. SK hynix sold 177.9 million American depositary shares at USD 149 on Nasdaq under the ticker SKHY, raising about USD 26.2 billion net.[^S460] The prospectus allocates proceeds to Yongin fab 1, P&T7, and roughly KRW 11.9 trillion of EUV scanners for delivery by December 2027.[^S460]
 
-Packaging is the nearer-term risk. High-stack HBM introduces mechanical warpage, thermal-interface, yield, and test-time constraints that commodity DRAM fabs do not fully capture. SK hynix's MR-MUF positioning is a strength because the package is part of the product. But if 16-high HBM4 ramps more slowly than planned, a vendor can have the correct customer and the correct die but still miss revenue timing. The HBM race is therefore a packaging and test race as much as a DRAM cell race.
+Management says new shells will be finished early while cleanrooms and tools are released in stages, so output can be slowed if demand falls short.[^S345] That flexibility covers equipment. Buildings, utilities and deposits on tools are committed earlier.
 
-The NAND side carries a different execution risk. QLC eSSD demand can recover with AI storage, but NAND oversupply can erase product improvements quickly. SK hynix's 321-layer QLC and Solidigm channel can help, yet enterprise SSD pricing remains exposed to industry wafer discipline.[^S144][^S148] A realistic profile should treat NAND as an upside stabilizer, not as the reason to own the company.
+Other risks are more specific:
+
+- **Price cycle.** TrendForce's base case has conventional DRAM contract prices falling in all categories from 1Q28; its bear case starts in 4Q27.[^S294] Yongin's later phases, M17 and Y2 open into that window.
+- **Antitrust.** On 14 November a US judge declined to dismiss a proposed class action alleging that SK hynix, Samsung and Micron restricted DRAM supply. The ruling found the claims plausible and did not find wrongdoing.[^S314]
+- **Local litigation.** Residents of West Lafayette have challenged the rezoning for the Indiana plant.[^S273]
 
 ## KPI Dashboard
 
-| KPI | Why it matters | Source signal to watch |
+| KPI | Latest reading | What would change the view |
 |---|---|---|
-| HBM revenue growth | Measures premium DRAM mix and AI attach | FY results, quarterly commentary, customer supply language |
-| HBM4 production readiness | Determines next accelerator design wins | HBM4 qualification, 12-high/16-high ramp, customer schedule alignment |
-| Advanced packaging capacity | Governs bottleneck conversion from wafers to stacks | Cheongju/Indiana progress, test capacity, yield commentary |
-| 1c DRAM transition | Supports cost, power, and density outside HBM | LPDDR6, DDR5 RDIMM, SOCAMM2 product ramps |
-| NAND/eSSD recovery | Stabilizes non-DRAM revenue | 321-layer QLC, Solidigm enterprise SSD demand |
-| Shareholder returns | Shows confidence and balance-sheet flexibility | Dividend pool, treasury cancellation, capex-return balance |
+| HBM revenue share | 44% in 3Q26 (Counterpoint)[^S277] | A 2027 share holding above 40% would contradict both forecasts |
+| HBM4 mix | To pass HBM3E in 4Q26[^S269] | Slower crossover would signal yield or qualification trouble |
+| LTA coverage | Above 50% of 2027–28 capacity[^S269] | Renegotiation or band resets as spot prices fall |
+| M15X output | Maximum by end-2026[^S269] | Any delay removes most 2027 HBM growth |
+| Yongin first cleanroom | 1Q27[^S273] | Tool move-in pace, not the opening date, sets 2028 bits |
+| Dalian and Wuxi licenses | 2027 status unconfirmed | Denial would strand the 192-layer Dalian base[^S287] |
+| Capex | Upper-KRW 40T in 2026[^S478] | A 2027 step-up beyond contracted demand would raise 2029 supply risk |
 
-The most important KPI is not total wafer capacity. It is premium-bit conversion: what percentage of available DRAM output turns into qualified, high-margin HBM stacks or high-capacity server modules. A vendor that grows commodity DRAM bits into oversupply can hurt pricing. A vendor that grows constrained HBM stacks into customer demand can expand margin. SK hynix's FY2025 operating margin of 49% was a premium-bit signal.[^S144]
+The most useful single indicator is premium-bit conversion: the share of available DRAM output that becomes qualified HBM or high-capacity server modules under contract.
 
 ## Valuation Lens
 
-From a valuation perspective, SK hynix should be modeled less like a normal memory-cycle company during the current AI ramp and more like a bottleneck supplier with cyclical tail risk. The near-term variables are HBM average selling price, stack yield, customer prepayment or long-term-supply commitments, and advanced packaging utilization. The medium-term variables are HBM4/HBM4E timing, custom HBM adoption, and whether SOCAMM2/CXL memory become meaningful revenue layers rather than showcase products. The long-term variable is whether AI compute demand keeps memory intensity high enough to prevent HBM from reverting toward ordinary DRAM economics.
+SK hynix should be modeled as a bottleneck supplier with cyclical tail risk. The near-term variables are HBM price realization, the share of volume under LTA price ceilings, and packaging utilization. The medium-term variables are HBM4E and custom-HBM terms and the slope of conventional DRAM prices in 2H27. The long-term variable is how much supply arrives in 2028–30 from all vendors at once.
 
-The danger in the bull case is extrapolation. FY2025 was an exceptional year: annual revenue rose by more than KRW 30 trillion and operating profit nearly doubled year-on-year.[^S144] If investors capitalize those margins indefinitely, they assume that HBM scarcity is durable, customers remain supply-constrained, and competitors cannot normalize the profit pool. The better approach is scenario analysis: base case assumes HBM remains premium but gradually broadens; bull case assumes custom HBM and packaging keep SK hynix ahead; bear case assumes HBM supply catches demand while NAND/DRAM cycles turn down.
+The bull case holds that 80% margins fade slowly because contracts set a floor and HBM absorbs a rising share of wafers. The base case has 2027 profit above 2026 with a narrowing price tailwind. The bear case combines earlier contract price declines, HBM share loss and new capacity. Investors should avoid capitalizing 3Q26 as a steady state: TrendForce, Counterpoint and SK hynix itself all describe a market whose pricing depends on constrained supply.
+
+Capital returns are the clearest change since the FY2025 results, when dividends totaled KRW 2.1 trillion.[^S144] For fiscal 2026 the company plans about KRW 100 trillion: at least KRW 30 trillion in dividends and at least KRW 60 trillion in buybacks and cancellations, including a KRW 40 trillion repurchase completed in October.[^S269] The 3Q26 dividend of KRW 20,000 per share included a KRW 10,000 special dividend funded by Kioxia gains.[^S269]
 
 ## Role In The Semicap Chain
 
-SK hynix's capex mix is a read-through for semicap vendors. HBM and 1c DRAM support EUV exposure, high-aspect-ratio etch, deposition, metrology, TSV, wafer thinning, bonding, molding, test, and thermal materials demand. NAND 321-layer QLC supports staircase etch, channel-hole etch, deposition, inspection, and controller validation. Advanced packaging adds demand for bonders, underfill, substrate, test handlers, thermal-interface materials, and inspection tools.
+SK hynix's capex mix is a read-through for equipment vendors. HBM and 1c DRAM pull EUV, high-aspect-ratio etch, deposition, metrology, TSV, wafer thinning, bonding, molding and test. NAND at 321 layers supports channel-hole etch and deposition. The move to 8-high stacks increases the number of cubes, base dies and final tests per bit shipped, which favors bonder and tester volumes over stack-height upgrades.
 
-The semicap implication is that SK hynix's AI memory ramp is not just another DRAM wafer build. HBM changes the equipment basket toward process control, back-end integration, and known-good-die testing. The value chain extends from front-end DRAM cell shrink to package-level yield. This is why [07-semicap-ecosystem/03-testing-equipment.md](../07-semicap-ecosystem/03-testing-equipment.md) will treat HBM test as a distinct bottleneck rather than a generic memory-test line.
+EUV is the scarcest tool. SK hynix's disclosed order runs to the end of 2027, and ASML has warned that supply will fall short of demand in both 2027 and 2028.[^S486] HBM test remains a distinct bottleneck and is covered in [07-semicap-ecosystem/03-testing-equipment.md](../07-semicap-ecosystem/03-testing-equipment.md).
 
 ## Investment Debate
 
-The bull case is straightforward: SK hynix has converted HBM execution into record profit, is ahead in public HBM4 readiness, has visible capacity expansion through Cheongju/Yongin/Indiana, and is broadening into custom HBM, CXL memory, SOCAMM2, and AI storage. The company is also returning capital: FY2025 dividends totaled KRW 2.1 trillion and management announced cancellation of 15.3 million treasury shares, about 2.1% of shares outstanding by its calculation.[^S144]
+The bull case: contracted volume through 2028, sold-out 2027 HBM, the first HBM4E in production, KRW 98.7 trillion of net cash, and a funded path to double wafer capacity. The company expects demand to exceed supply through 2030.[^S269]
 
-The bear case is also clear. Memory is cyclical. HBM supply eventually grows. NAND remains volatile. Customer concentration can flip from advantage to bargaining pressure. Advanced packaging capacity can bottleneck gross margin if yields miss. Yongin and large-scale Korean capacity plans require infrastructure, power, water, equipment delivery, labor, and policy continuity. The same operating leverage that produced FY2025 records can reverse if AI memory demand slows or customer inventory builds.
+The bear case: the company has already lost DRAM leadership and is forecast to lose HBM leadership, its largest customer negotiated prices that lag the market, NAND contract prices are turning, and DDR5 spot prices fell 16% between early and late December.[^S292] The same operating leverage that produced an 80% margin works in reverse.
 
 ## Watchpoints
 
-The first watchpoint is HBM4 ramp yield, not headline speed. The second is the timing of M15X and Cheongju/Indiana packaging capacity. The third is whether custom HBM becomes a paid premium or only a customer accommodation. The fourth is the shape of NAND recovery through QLC eSSD and Solidigm. The fifth is whether 1c DRAM products such as LPDDR6 and high-capacity DDR5 modules translate into non-HBM profit resilience.
+1. HBM4E volume orders and the final Rubin Ultra memory configuration, which had not been published by the evidence cut-off.
+2. The first Yongin cleanroom opening and the pace of tool installation behind it.
+3. 2027 US licenses for Wuxi and Dalian, and Solidigm's alternative to the canceled New York site.
+4. Whether LTA price bands hold when contract prices stop rising.
+5. The 2027 capex figure, expected with FY2026 results.
 
-SK hynix is therefore best viewed as the AI-memory execution benchmark. Samsung may have broader vertical scope, and Micron may have stronger U.S. manufacturing leverage, but SK hynix is the current pure-play HBM profit case. For this database, it is the vendor profile that anchors the link between memory-device physics, packaging yield, customer qualification, and the macro AI capex cycle.
+SK hynix is still the reference case for AI-memory execution. The 2026 evidence shows that execution leadership and share leadership can separate once the whole industry is qualified and supply is short.
 
 ## Sources
 
 [^S144]: SK hynix Announces FY25 Financial Results, SK hynix Newsroom, published 2026-01-28, https://news.skhynix.com/sk-hynix-announces-fy25-financial-results/
-[^S145]: SK hynix to Showcase AI Memory Leadership at NVIDIA GTC 2026, SK hynix Newsroom, published 2026-03-16, https://news.skhynix.com/skhynix-at-gtc2026/
 [^S146]: SK hynix Showcases Next-Generation AI Memory Innovations at CES 2026, SK hynix Newsroom, published 2026-01-05, https://news.skhynix.com/sk-hynix-showcases-next-generation-ai-memory-innovations-at-ces-2026/
 [^S147]: SK hynix Develops 1c LPDDR6, 6th-Generation 10nm-Class DRAM, SK hynix Newsroom, published 2026-03-10, https://news.skhynix.com/1c-lpddr6-development-2026/
-[^S148]: SK hynix Begins Supply of 321-layer QLC NAND cSSD, SK hynix Newsroom, published 2026-04-08, https://news.skhynix.com/begin-supply-321-layer-qlc-nand-cssd/
 [^S149]: SK hynix shows 16-Hi HBM4 memory for AI accelerators, Tom's Hardware, published 2026-02, exact day not captured in accessed search result, https://www.tomshardware.com/tech-industry/sk-hynix-shows-16-hi-hbm4-memory-for-ai-accelerators-48-gb-at-10-gt-s-over-a-2-048-interface
-[^S150]: SK hynix to invest $712.5 billion in South Korean operations, Tom's Hardware, published 2026-07-02, https://www.tomshardware.com/pc-components/dram/sk-hynix-to-invest-usd712-5-billion-in-south-korean-operations-cheongju-nand-expansion-yongin-semiconductor-cluster-for-dram-detailed
+[^S265]: U.S. grants Samsung and SK hynix 2026 licenses for chipmaking tool shipments to China, Tom's Hardware, published 2025-12-30, https://www.tomshardware.com/tech-industry/us-grants-samsung-and-sk-hynix-2026-licenses-for-chipmaking-tool-shipments-to-china
+[^S269]: SK hynix Announces 3Q26 Financial Results, SK hynix via PR Newswire, published 2026-10-27, https://www.prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S273]: SK hynix draft registration statement (Form DRS/A), U.S. SEC, submitted 2026-06-11, https://www.sec.gov/Archives/edgar/data/0002120882/000119312526266801/filename1.htm
+[^S274]: Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, TrendForce, published 2026-12-01, https://www.trendforce.com/presscenter/news/20261201-13333.html
+[^S275]: SK hynix gains DRAM share as industry revenue jumps 24.5% to $192.6 billion (reproduces TrendForce ranking table), MLQ.ai, published 2026-12-01, https://mlq.ai/news/sk-hynix-gains-dram-share-as-industry-revenue-jumps-245-to-1926-billion/
+[^S276]: Global Top Five NAND Flash Suppliers' Combined Revenue Rose by 25.2% QoQ in 3Q26, TrendForce, published 2026-12-02, https://www.trendforce.com/presscenter/news/20261202-13336.html
+[^S277]: Gap between SK, Samsung in HBM market share narrows to single digits (Counterpoint data), The Korea Times, published 2026-12-13, https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits
+[^S282]: SK hynix Completes Development and Begins Mass Production of HBM4E, SK hynix Newsroom, published 2026-12-27, https://news.skhynix.com/en/mass-production-hbm4e/
+[^S284]: SK hynix Unveils First HBF Standard Specifications with Sandisk at FMS 2026, SK hynix Newsroom, published 2026-08-04, https://news.skhynix.com/en/hbf-at-fms-2026/
+[^S287]: The state of China's memory industry in 2026, Tom's Hardware, published 2026-11-25, https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-chinas-memory-industry-in-2026-cxmt-and-ymtc-are-booming-but-hbm-remains-a-headache
+[^S289]: The Export Controls Modernization Act Passes Congress, Baker McKenzie, published 2026-12-24, https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more/
+[^S291]: US Senate Passes Tighter Chip Equipment Export Controls on China, The Elec, published 2026-12-22, https://www.thelec.net/news/articleView.html?idxno=16622
+[^S292]: Memory Spot Price Update: DRAM Selling Pressure Mounts as DDR5 2Gx8 Prices Slide 16% Since Early December, TrendForce, published 2026-12-23, https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december
+[^S293]: TrendForce: NAND contract prices start falling in Q1 2027, DRAM declines risked from Q4 2027, MobiFacts, published 2026-11-27, https://mobifacts.com/trendforce-memory-price-outlook/
+[^S294]: Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, TrendForce, published 2026-11-27, https://www.trendforce.com/presscenter/news/20261127-13327.html
+[^S295]: Samsung Poised to Reclaim HBM Revenue Leadership in 2027, TrendForce, published 2026-12-24, https://www.trendforce.com/presscenter/news/20261224-13372.html
+[^S298]: Nvidia unveils NVHBM to design HBM controller in-house, Digital Today, published 2026-08-27, https://www.digitaltoday.co.kr/en/view/97038/nvidia-unveils-nvhbm-to-design-hbm-controller-in-house
+[^S460]: SK hynix Inc. prospectus (Form 424B4), U.S. SEC, dated 2026-07-09, https://www.sec.gov/Archives/edgar/data/0002120882/000119312526299963/d32785d424b4.htm
+[^S345]: SK hynix Q3 2026 Earnings Call Transcript, The Motley Fool, published 2026-10-28, https://www.fool.com/earnings/call-transcripts/2026/10/28/sk-hynix-skhy-q3-2026-earnings-call-transcript/
+[^S464]: SK hynix Plans to Double DRAM Wafer Capacity by 2030-2031, The Elec, published 2026-06-05, https://www.thelec.net/news/articleView.html?idxno=11059
+[^S465]: AI bust? Korea presses on with chip republic despite Huang setback, Aju Press, published 2026-11-13, https://www.ajupress.com/view/20261113111917578
+[^S470]: Samsung, SK chip investment timelines leave room for adjustment, The Korea Times, published 2026-06-30, https://www.koreatimes.co.kr/business/companies/20260630/samsung-sk-chip-investment-timelines-leave-room-for-adjustment
+[^S471]: Solidigm cancels planned $45bn memory chip fab in Marcy New York, DatacenterDynamics, published 2026-12, exact day not listed on page, https://www.datacenterdynamics.com/en/news/solidigm-cancels-planned-45bn-memory-chip-fab-in-marcy-new-york/
+[^S472]: SK hynix converts Kioxia bonds into shares, becoming de facto top shareholder, The Herald Business, published 2026-11-20, https://biz.heraldcorp.com/article/10944382
+[^S314]: U.S. Judge Rejects Samsung, SK hynix, Micron's DRAM Price-Fixing Dismissal Bid, Citing Plausible Collusion, TrendForce News, published 2026-11-16, https://www.trendforce.com/news/2026/11/16/news-u-s-judge-rejects-samsung-sk-hynix-microns-dram-price-fixing-dismissal-bid-citing-plausible-collusion/
+[^S366]: Nvidia and SK Group enter $500 billion AI partnership, Tom's Hardware, published 2026-07-25, https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-sk-group-enter-usd500-billion-ai-partnership-plan-to-supercharge-ai-infrastructure-with-next-gen-memory-and-massive-ai-factories
+[^S478]: Six in 10 SK hynix sales dollars came from U.S. in 2026, Aju Press, published 2026-11-16, https://www.ajupress.com/view/20261116195120572
+[^S480]: Samsung Set to Overtake SK hynix in HBM After DRAM Reversal (Counterpoint data), Seoul Economic Daily, published 2026-12-26, https://en.sedaily.com/business/2026/12/26/samsung-set-to-overtake-sk-hynix-in-hbm-after-dram-reversal
+[^S486]: Samsung, SK hynix Reportedly Race for ASML EUV Amid 2027–2028 Shortages, TrendForce News, published 2026-11-10, https://www.trendforce.com/news/2026/11/10/news-samsung-sk-hynix-reportedly-race-for-asml-euv-amid-2027-2028-shortages-orders-worth-up-to-krw-20t-each/
+[^S615]: SK hynix effectively becomes Kioxia's top shareholder, The Korea Herald, published 2026-08-12, https://www.koreaherald.com/article/10838975

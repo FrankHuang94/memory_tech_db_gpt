@@ -1,8 +1,17 @@
 # Samsung Memory Profile: Scale, HBM Catch-Up, And Vertical Integration
 
-Samsung Electronics is the broadest memory competitor in the AI infrastructure cycle. It combines DRAM, NAND, foundry, logic base-die capability, advanced packaging, smartphone/consumer demand visibility, and one of the largest semiconductor capex engines in the world. That breadth is both the bull case and the problem. Samsung has the assets to offer an integrated HBM stack, base die, foundry process, and package service, but it entered the HBM3E cycle under pressure from SK hynix's earlier qualification lead. The 2026 profile is therefore a recovery-and-repositioning story: restore credibility in high-end HBM while keeping conventional DRAM, NAND, foundry, and system-LSI economics aligned.
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
 
-Samsung's FY2025 results show why the market is paying attention again. In the fourth quarter of 2025, Samsung reported consolidated revenue of KRW 93.8 trillion and operating profit of KRW 20.1 trillion; full-year 2025 revenue was KRW 333.6 trillion and operating profit was KRW 43.6 trillion.[^S151] The Device Solutions division posted KRW 44.0 trillion of quarterly revenue and KRW 16.4 trillion of operating profit, while the Memory Business set all-time highs in quarterly revenue and operating profit on HBM, server DDR5, enterprise SSDs, and price improvement.[^S151]
+## Key Takeaways
+
+- **The HBM reset worked.** HBM4 revenue more than tripled sequentially in 3Q26 and reached 60% of HBM sales. Counterpoint puts Samsung at 35% of HBM revenue in 3Q26, up from 23% a year earlier, and TrendForce forecasts 40% and the lead in 2027.[^S346][^S277][^S295]
+- **Memory is almost all of the profit.** 3Q26 operating profit was KRW 107.4 trillion, of which the chip division earned KRW 106.5 trillion. Phones, TVs and appliances lost money as memory costs rose.[^S270]
+- **It leads DRAM again.** Samsung held 37.8% of 3Q26 DRAM revenue and 27.9% of NAND revenue on TrendForce data.[^S274][^S276]
+- **HBM4E is the next test.** Samsung sampled first, in May 2026, and guides to mass production in 1H27. SK hynix announced mass production of an 8-high version on 27 December 2026.[^S346][^S282]
+- **Capacity arrives in steps.** The third P4 cleanroom opened in October 2026, P5's first cleanroom is planned for 1H28, and the first new Onyang HBM packaging line for June 2028.[^S468][^S465]
+- **Labor is now a cost line.** The May 2026 settlement gives chip staff 12% of division operating profit as bonuses for ten years, subject to profit targets.[^S487]
+
+Samsung Electronics is the broadest memory competitor in the AI infrastructure cycle. It combines DRAM, NAND, foundry, logic base-die capability, advanced packaging and one of the largest capex budgets in the industry. It entered the HBM3E generation behind SK hynix on qualification. By the end of 2026 it had recovered DRAM revenue leadership, closed most of the HBM gap, and become the first technology company to report more than KRW 100 trillion of operating profit in a quarter.[^S270] The debate has moved from whether Samsung can qualify at NVIDIA to how long its pricing advantage lasts and what its expansion does to 2028 supply.
 
 ![Samsung HBM4 product photo](https://img.kr.news.samsung.com/kr/wp-content/uploads/2026/02/12151545/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%B0%98%EB%8F%84%EC%B2%B4-HBM4-%EC%96%91%EC%82%B0-%EC%B6%9C%ED%95%98-1.jpg)
 
@@ -18,135 +27,166 @@ Samsung's FY2025 results show why the market is paying attention again. In the f
 
 ```mermaid
 flowchart TB
-    AI["AI accelerator demand"] --> HBM["HBM3E / HBM4 / HBM4E"]
-    AI --> ServerDRAM["Server DDR5, SOCAMM2, GDDR7"]
-    AI --> NAND["Enterprise SSD / TLC and QLC NAND"]
-    HBM --> Memory["1c DRAM core dies"]
-    HBM --> Foundry["4nm base die; 2nm future logic"]
-    HBM --> Package["Advanced packaging / thermal path"]
-    Memory --> Pyeongtaek["Pyeongtaek memory campus"]
-    Foundry --> Taylor["Taylor, Texas foundry ramp"]
-    Package --> Customers["GPU and ASIC customers"]
-    NAND --> Inference["Inference storage / Key Value SSD demand"]
+    AI["AI accelerator demand"] --> HBM["HBM4 now, HBM4E from 1H27"]
+    AI --> ServerDRAM["8,000 Mbps server DDR5, SOCAMM2, GDDR7"]
+    AI --> NAND["PCIe Gen6 TLC and high-capacity QLC SSD"]
+    HBM --> Core["1c DRAM core dies<br/>Pyeongtaek P3 / P4, then P5"]
+    HBM --> Base["4nm base die<br/>Samsung Foundry"]
+    HBM --> Pack["Cheonan and Onyang packaging<br/>new Onyang line June 2028"]
+    Core --> Customers["NVIDIA, AMD, Google ASIC programs"]
+    Base --> Customers
+    Pack --> Customers
+    Base --> Taylor["Taylor, Texas<br/>2nm logic, base dies, packaging"]
+    NAND --> Xian["Xi'an V9 conversion by late 2027"]
+    NAND --> PT["Pyeongtaek V9 and V10"]
 ```
+
+## Financial Position After 3Q26
+
+| Metric | 4Q25 | FY2025 | 3Q26 | Source treatment |
+|---|---:|---:|---:|---|
+| Consolidated revenue (KRW trillion) | 93.8 | 333.6 | 195.3 | Company results[^S151][^S270] |
+| Consolidated operating profit (KRW trillion) | 20.1 | 43.6 | 107.4 | Company results[^S151][^S270] |
+| DS division revenue (KRW trillion) | 44.0 | n/a | 147.1 | Company results[^S151][^S270] |
+| DS division operating profit (KRW trillion) | 16.4 | n/a | 106.5 | Company results[^S151][^S270] |
+| DS operating margin | 37% | n/a | 72% | Derived |
+| Total capex (KRW trillion) | n/a | 52.7 | 29.0 | FY2025 derived from 2026 guidance[^S270][^S346] |
+
+Price did most of the work in 3Q26. DRAM bits grew by a low- to mid-single-digit percentage and DRAM prices by about 20%; NAND bits grew by a mid-single-digit percentage and prices by a high-teens percentage.[^S346] Currency moves cut operating profit by about KRW 10 trillion against the prior quarter.[^S346] For 4Q26 the company guided to mid- to high-teens DRAM bit growth and mid-teens NAND growth.[^S346] Preliminary 4Q26 results had not been published by 28 December.
+
+The DX division, which makes phones, TVs and appliances, lost KRW 0.8 trillion in the same quarter, and management expects component costs to weigh on it through 2027.[^S270][^S346] Samsung therefore has a partial internal hedge: falling memory prices would relieve DX while hurting DS, though the two are far from equal in size.
 
 ## Strategic Position
 
-Samsung's memory story is different from SK hynix's. SK hynix is the pure-play HBM execution benchmark. Samsung is the integrated-supplier option. Its strategic claim is that future HBM is not just stacked DRAM; it is a coordinated product spanning memory cell, base-die logic, foundry process, advanced packaging, power delivery, thermal path, and customer-specific design-technology co-optimization. Samsung's Korean HBM4 launch explicitly framed the company as the only IDM spanning logic, memory, foundry, and packaging, and said base-die importance rises as HBM becomes more advanced.[^S152]
+Samsung is the integrated-supplier option in HBM. Its claim is that future HBM is a coordinated product spanning memory cell, logic base die, foundry process, packaging, power delivery and thermal path. The February 2026 HBM4 launch framed the company as the only manufacturer covering all of those steps and argued that the base die matters more with each generation.[^S152]
 
-That integrated story is powerful if customers want custom HBM and base-die differentiation. It is weaker if customers simply want the most reliable HBM stack fastest. The HBM3E cycle demonstrated that scale and vertical breadth do not automatically beat focused packaging execution and customer qualification. Samsung's 2026 task is to prove that vertical integration can convert into delivery: HBM4 shipments, HBM4E samples, custom-HBM roadmap, and foundry-base-die credibility.
+The 2026 results support part of that claim. Samsung co-developed the HBM4 base die on its own 4 nm process, and its foundry business reported better earnings on base-die sales.[^S270][^S346] The company met its target of matching HBM share to overall DRAM share in 3Q26, at the start of the second-half window it had set.[^S346] Timing also helped. Later contracts carried higher prices, while SK hynix's long-standing NVIDIA arrangements held its HBM4 prices slightly lower.[^S295][^S467] Press reports in October put Samsung's HBM quotes at about USD 4.50 per Gb, against USD 3.60–3.80 for SK hynix and USD 4 for Micron, without disclosing specifications or terms.[^S467]
 
-The Q4 2025 results put Samsung back in the conversation. Management said the Memory Business was on track to begin delivering HBM4 in Q1 2026, including products with 11.7 Gbps performance, with the explicit aim of reestablishing leadership in high-end HBM.[^S151] That phrasing is unusually candid. It acknowledges that leadership had been contested and that HBM4 is Samsung's reset window.
+The evidence does not yet show that integration itself wins sockets. Tight supply, proven HBM4 yield and later contract dates would have helped any qualified vendor.
 
 ## Product Portfolio
 
-| Product family | 2026 role | Competitive issue |
+| Product family | Position at end-2026 | Competitive issue |
 |---|---|---|
-| HBM3E | Current AI accelerator attach | Must sustain qualification while HBM4 ramps |
-| HBM4 | Next-generation AI memory | 1c DRAM, 4nm base die, 2,048 I/O pins |
-| HBM4E / Custom HBM | Roadmap premium layer | Samples planned after HBM4; customer-specific optimization |
-| DDR5 / SOCAMM2 / GDDR7 | Server, AI memory modules, graphics | Broad AI infrastructure revenue beyond HBM |
-| Enterprise SSD / Key Value SSD | Inference and data-center storage | NAND attach to AI workloads |
-| Foundry base die | Logic layer for HBM and AI silicon | Converts foundry weakness into HBM integration option |
+| HBM4 | 60% of HBM sales in 3Q26; 2027 HBM volume sold out at agreed prices[^S346] | Holding price once SK hynix and Micron HBM4 broadens |
+| HBM4E | Samples shipped May 2026; mass production planned 1H27, volume in 2H27[^S346] | Accelerator configurations still open; buyers are considering less HBM per device[^S297] |
+| HBM3E | Growing on Google ASIC demand, per TrendForce[^S295] | Ageing product in a rising-price year |
+| Server DDR5, SOCAMM2, GDDR7 | Focus on 8,000 Mbps and faster DDR5[^S346] | Largest earnings pool; exposed to contract price turn |
+| Enterprise SSD | 35.1% revenue share in 2Q26, first in TrendForce's ranking[^S469] | NAND contract prices forecast to fall from 1Q27[^S293] |
+| Foundry base die | 4 nm in production; next generation in development[^S346] | NVIDIA's NVHBM would move controller logic into a customer-defined base die[^S298] |
 
-Samsung's HBM4 product page says HBM4 uses 1c DRAM and 4nm foundry technologies, provides up to 13 Gbps data processing performance, doubles I/O pin count from 1,024 to 2,048, and reaches up to 3,300 GB/s of bandwidth, about 2.7x prior-generation performance.[^S153] The same page states that low-voltage TSV I/O and PDN optimization improve energy efficiency by about 40%, vertical thermal resistance by about 10%, and heat dissipation by about 30%.[^S153]
-
-The official Korean HBM4 announcement adds more commercial detail. Samsung said it had begun mass production and shipment of HBM4, had secured stable 11.7 Gbps operation, could implement up to 13 Gbps, supported 24 GB to 36 GB through 12-high stacking, and planned to extend to 48 GB through 16-high stacking aligned with customer schedules.[^S152] It also said HBM4 used a 4nm base die and 1c DRAM, beating the JEDEC 8 Gbps standard by about 46% at 11.7 Gbps.[^S152]
+Samsung's product page lists HBM4 at up to 13 Gbps and 3,300 GB/s, about 2.7 times the prior generation, with 2,048 I/O pins.[^S153] The same page claims about 40% better energy efficiency, 10% lower thermal resistance and 30% better heat dissipation.[^S153] The launch announcement gave 11.7 Gbps as the stable operating speed, 24–36 GB capacities in 12-high stacks, and a 48 GB 16-high extension.[^S152] These are vendor figures.
 
 ## HBM Catch-Up And Reset
 
-Samsung's HBM reset has three moving parts. The first is qualification. Q3 2025 results said HBM3E was in mass production and sold to all related customers, while HBM4 samples were being shipped to key clients.[^S154] Q4 2025 results moved the narrative forward by saying HBM4 delivery was expected in Q1 2026 and that Samsung wanted to reestablish leadership in high-end HBM.[^S151] The Korean HBM4 announcement then claimed mass production and shipment in February 2026.[^S152]
+The recovery had four steps. HBM3E reached all related customers by 3Q25, with HBM4 samples in parallel.[^S154] HBM4 mass production and shipment were announced in February 2026.[^S152] HBM4 revenue then more than tripled in 3Q26.[^S346] Counterpoint's market data confirmed the share shift in December.[^S277]
 
-The second is base-die strategy. HBM4 increases the importance of the logic base die because power, signal, repair, test, and customer-specific control functions all become more valuable. Samsung is better positioned than a memory-only vendor if customers want the base die built on Samsung's own foundry process. The Q4 results noted that Samsung Foundry began shipments of 4nm HBM base-die products in Q4 2025.[^S151] That is a direct strategic link between memory and foundry that SK hynix and Micron cannot replicate internally at the same scale.
+Yield is the least certain part of the record. Korean press reports put HBM4 yield near 80% by early September, up from about 60% six months earlier; Samsung has not disclosed a figure.[^S482] The same reports put Samsung's HBM wafer input at about 150,000 a month, half of it for HBM4.[^S482]
 
-The third is thermal design. HBM4 already raises heat density; HBM5 will raise it further. 2026 Computex coverage reported that Samsung showed an HBM5 mockup with Heat Path Block cooling, a thermal-pillar approach intended to move heat out from within the stack, and said Samsung confirmed HBM5's base die would use the company's 2nm process rather than the 4nm used for HBM4/HBM4E.[^S155] That is still roadmap territory, but it shows where Samsung wants the debate to move: from "Can Samsung catch HBM3E?" to "Can Samsung use logic process and thermal architecture to win future HBM?"
+HBM4E timing moved forward. Samsung guided to mass production in 1H27 with volume in 2H27.[^S346] Press reports in December said the start had been pulled to March 2027 and that first core-die wafers had been loaded.[^S468] Aju Press reported a KRW 20 trillion-plus investment to process up to 160,000 wafers a month for HBM4E at P3, P4 and P5; a source told the outlet that neither figure could be confirmed.[^S467] SK hynix's 27 December announcement removes Samsung's claim to be first in production, although both vendors depend on the same accelerator launch schedule for volume.[^S282]
+
+For HBM5, Samsung showed a mock-up at Computex 2026 with Heat Path Block cooling, a thermal-pillar structure that draws heat out of the stack, and said the base die would use its 2 nm process.[^S062] Seoul Economic Daily reports a 2028 target for HBM5.[^S480]
 
 ## Manufacturing Footprint
 
-Samsung's Korean manufacturing base is centered around large DRAM/NAND and logic campuses including Pyeongtaek, Hwaseong, Giheung, and Xi'an for NAND. For this profile, Pyeongtaek is the key AI-memory site. Samsung's HBM4 launch said the Pyeongtaek 2nd campus Line 5, scheduled for full-scale operation from 2028, would be used as a core HBM production hub.[^S152] That official statement is more important than older rumors about P4/P5 timing because it ties a named future line directly to HBM supply.
+Pyeongtaek is the center of Samsung's memory output. P4 holds four cleanrooms' worth of space: the third opened in October 2026 and a fourth remains.[^S468] The Korea Times put each of the third and fourth P4 phases at 50,000 wafers a month and P5's first phase at 100,000.[^S470] P5 was described at the HBM4 launch as a core HBM hub from 2028, and current reporting puts its first cleanroom in 1H28.[^S152][^S468] Aju Press estimates Samsung's total DRAM capacity at 750,000 wafers a month at the end of 2026.[^S467]
 
-The same announcement said Samsung has industry-leading DRAM production capacity and cleanroom capacity secured through proactive infrastructure investment, allowing it to respond flexibly if HBM demand expands.[^S152] This is the bull case for Samsung's scale: if HBM becomes capacity-limited across the industry, the vendor with the largest DRAM infrastructure and internal packaging/foundry links has a path to close share gaps quickly.
+Packaging is the second constraint. Samsung broke ground at Onyang on 12 November 2026 on the first of five planned HBM lines. The plan totals KRW 46 trillion, KRW 40 trillion of it for equipment, and the first line is due in June 2028.[^S465] Until then, 2027 HBM growth depends on existing Cheonan and Onyang space.
 
-Recent reporting on South Korea's June 2026 semiconductor plan also framed Samsung and SK hynix as anchors of an KRW 800 trillion public-private capacity push that includes new fabs and HBM packaging facilities, underscoring that Samsung's memory strategy is partly national-industrial-policy infrastructure rather than only company-level capex.[^S156]
+The Taylor site matters to memory through base dies. Samsung says the Taylor cleanroom is running, tools are being installed, and wafers are being used to set up the line, with operations starting in 2027.[^S346][^S270] That is later than the 2026 start the company described in October 2025 and that press coverage repeated in April 2026.[^S154][^S070] On 16 December 2026 Samsung raised its planned Texas investment from USD 37 billion to as much as USD 133 billion, including USD 75 billion for three more Taylor fabs that would make sub-2 nm logic, HBM base dies and advanced packages.[^S466] DRAM production stays in Korea under that plan.
 
-The U.S. footprint matters more for foundry than memory, but it affects the HBM base-die and AI customer narrative. Q3 2025 results said Samsung Foundry planned to begin operations at Taylor, Texas in a timely manner in 2026 and would focus on new 2nm GAA products and the HBM4 base die.[^S154] External 2026 coverage reported that tooling installation was progressing at the Taylor site and that the project was targeting operations by the end of 2026.[^S157] For Samsung memory, Taylor is not a DRAM fab; it is a geopolitical and customer-proximity option for AI logic and possibly base-die economics.
+Longer-dated commitments are larger and less firm. Samsung and SK hynix each pledged KRW 400 trillion for new fabs in Korea's south-west as part of the government's June 2026 program, without construction dates.[^S156][^S470]
 
 ## NAND And AI Storage
 
-Samsung remains a major NAND and enterprise SSD supplier, but NAND is a less clean AI profit story than HBM. The Q4 2025 release said the Memory Business would expand AI-related NAND sales with high-performance TLC products for Key Value SSD demand for inference.[^S151] That is a useful detail because it ties NAND to inference architecture rather than generic SSD replacement. The company is not only relying on consumer SSD cycles; it is trying to align NAND with retrieval, KV-store, and inference-data pipelines.
+Samsung remains the largest NAND supplier with 3Q26 revenue of USD 28.0 billion.[^S276] Management sees two sources of AI demand: KV-cache growth for fast TLC drives, and per-user virtual machines for personal AI agents, which favor QLC.[^S346]
 
-The risk is that NAND economics can deteriorate even when product technology improves. Samsung has enormous NAND capacity and a broad SSD business, but NAND historically suffers from faster oversupply than DRAM. If AI storage demand rises but QLC/TLC supply expands faster, margins may still compress. For investors, Samsung NAND should be modeled as a cyclical stabilizer with AI upside, not as a second HBM.
+The roadmap has three parts:
+
+- **V9** is the current volume node. A 256 TB drive based on 2 Tb V9 QLC with 32-die stacks is planned for early 2027.[^S346]
+- **V10** uses wafer bonding. Management called V10 TLC production-ready as of 3Q26.[^S346] A volume date has not been given.
+- **Xi'an** is being converted to V9. Reports say V9 output at the second fab would rise from about 10,000 to 50,000 wafers a month by November 2027, with no added capacity.[^S469]
+
+Xi'an carries regulatory risk. The two fabs there run about 100,000 wafers a month, against 200,000 for NAND at Pyeongtaek, according to Seoul Economic Daily.[^S469] Tools need an annual US license, and the status for 2027 was unconfirmed at the evidence cut-off.[^S265] The pending Export Controls Modernization Act contains an exemption that Xi'an could meet as an existing foreign-owned fab.[^S291]
+
+NAND should be modeled as cyclical. TrendForce expects contract prices to fall from 1Q27 and to enter a broad decline from 2Q27.[^S293]
 
 ## Competitive Positioning
 
-Against SK hynix, Samsung's challenge is credibility in the current AI socket. SK hynix has been rewarded for execution and early HBM qualification; Samsung must show that HBM4 shipments convert into durable customer share. Samsung's advantage is vertical integration. If custom HBM becomes a base-die co-design business rather than a commodity JEDEC stack business, Samsung can use memory, foundry, and packaging under one roof.
+Against SK hynix, Samsung now leads in DRAM revenue and is forecast to lead in HBM. SK hynix still held the larger HBM share in 3Q26, reports a higher margin than the DS division (which includes foundry), and reached HBM4E production first.[^S277][^S269][^S282]
 
-Against Micron, Samsung's challenge is geopolitical diversification and U.S.-aligned supply. Micron can lean into U.S. manufacturing policy and HBM capacity in Boise/Hiroshima/Singapore. Samsung has Taylor for foundry, Austin for legacy logic, and enormous Korean memory capacity. Its memory footprint is still Korea-heavy, but its foundry footprint gives it a U.S. AI manufacturing narrative that SK hynix lacks at front-end scale.
+Against Micron, Samsung's Korean manufacturing base is a political exposure. US officials have pressed both Korean vendors to build memory in the United States; Samsung answered with logic, base dies and packaging.[^S466] Micron offers customers US-made DRAM from 2027.[^S271]
 
-Samsung's greatest internal advantage is also a management complexity. The DS division includes Memory, System LSI, and Foundry, and the company also has powerful DX consumer businesses. The memory team can benefit from internal logic and packaging capabilities, but capital allocation must compete with foundry, mobile SoCs, image sensors, displays, and consumer electronics. In an HBM shortage, the answer is easy: fund HBM. In a normalized cycle, those internal priorities can blur the investment case.
+Against CXMT, Samsung's risk sits in PC, mobile and legacy DRAM, where the Chinese vendor held 9.1% of the global market in 3Q26.[^S275]
+
+Internal complexity remains a cost. Memory competes for capital with foundry, displays and device businesses, and the bonus settlement has widened pay gaps between divisions.[^S487]
 
 ## Financial And Capital-Allocation Lens
 
-Samsung's FY2025 results show the rebound, but not all of it is pure memory. Consolidated revenue and operating profit include smartphones, display, consumer electronics, Harman, foundry, and system LSI.[^S151] The DS division did most of the profit heavy lifting in Q4 2025, but the investor must still disaggregate memory from foundry and logic. Q4 DS operating profit of KRW 16.4 trillion was exceptional, and Memory set record quarterly revenue/profit; System LSI and Foundry had more mixed profitability, even as foundry began shipping 4nm HBM base-die products.[^S151]
+Samsung expects 2026 capex of KRW 84.4 trillion, including KRW 76.8 trillion for the DS division, up KRW 29.3 trillion from 2025.[^S270][^S346] The DS figure covers foundry as well as memory. The company does not publish a memory split.
 
-The HBM4 announcement said Samsung expects 2026 HBM revenue to more than triple from 2025 and is proactively expanding HBM4 production capacity.[^S152] That creates an aggressive near-term revenue bridge, but it also raises execution risk. If yields, customer qualifications, or packaging throughput disappoint, the revenue ramp slips. If the ramp succeeds, Samsung could close part of the HBM margin gap with SK hynix and make its integrated-supplier thesis more tangible.
+Spending is buying floor space more than near-term bits. BofA estimates Samsung's DRAM capex at USD 30 billion in 2026, rising a further 32% in 2027, while a separate IBK report using Omdia data has Samsung's DRAM wafer output growing just 1.3% in 2027, compared with 11.9% for SK hynix and 8.3% for Micron.[^S489] Samsung's own argument is similar: higher building costs, tool prepayments and larger HBM dies mean that 2027 capex will add little to 2028 bits.[^S346]
+
+Shareholder returns rose with cash flow. The company estimates total 2026 returns of KRW 90–110 trillion. KRW 35 trillion was planned or completed by October, including a KRW 30 trillion dividend for 3Q26 at KRW 4,601 per share. The balance and the policy from 2027 are to be settled at a January 2027 board meeting.[^S270]
+
+Multi-year contracts are the main support for visibility. Samsung had signed 10 major customers by October, was negotiating with 10 more, and targets 60–70% of medium- to long-term capacity under contract on rolling terms.[^S346]
 
 ## KPI Dashboard
 
-| KPI | Why it matters | Watchpoint |
+| KPI | Latest reading | Watchpoint |
 |---|---|---|
-| HBM4 customer shipments | Proof that Samsung has moved beyond sampling | Q1/Q2 2026 shipment commentary and customer references |
-| 4nm HBM base-die volume | Converts foundry into memory advantage | Base-die yields, capacity, thermal/power data |
-| HBM4E and Custom HBM samples | Shows roadmap beyond standard HBM4 | 2H 2026 HBM4E samples; 2027 custom-HBM samples |
-| Pyeongtaek Line 5 schedule | Long-cycle HBM capacity | 2028 full-scale operation and equipment timing |
-| Taylor ramp | U.S. AI logic/foundry credibility | 2026 operations and customer orders |
-| Key Value SSD revenue | NAND link to inference | TLC/eSSD growth and attach to AI data pipelines |
+| HBM revenue share | 35% in 3Q26 (Counterpoint)[^S277] | TrendForce's 40% for 2027 requires both price and volume gains[^S295] |
+| HBM4E mass production | Planned 1H27[^S346] | Customer qualification and 8-high versus 12-high mix |
+| Contract coverage | 10 customers signed[^S346] | Progress toward 60–70% of capacity |
+| P4 and P5 | P4 third cleanroom open; P5 1H28[^S468] | Tool deliveries, especially EUV |
+| Onyang line | June 2028[^S465] | Packaging gap in 2027 if core-die output rises first |
+| Taylor | Start of operations in 2027[^S270] | Base-die production in the US and foundry losses |
+| Xi'an license | 2027 status unconfirmed | V9 tool move-in reported for February 2027[^S469] |
 
-The most important KPI is not Samsung's total DRAM share. It is qualified HBM share at the customers that define the accelerator cycle. Samsung can remain the largest memory vendor and still trail in HBM profit if SK hynix owns the highest-value stacks. Conversely, Samsung can improve margins materially if HBM4 restores its position with GPU and ASIC customers.
+The most important KPI is realized HBM price against peers. Share gains earned through scarcity can fade when supply catches up; a price premium that survives 2028 would show that customers value integration.
 
 ## Operational Risk
 
-Samsung's operational risk is concentrated in synchronization. HBM4 requires memory die, base die, package assembly, test, customer board design, and accelerator qualification to converge on the same schedule. If DRAM die yields are ready but base-die capacity is late, shipment slips. If the base die is ready but thermal data misses the customer's stack-height target, the product may be accepted only in lower configurations. If HBM4 stack yield is stable but customer accelerator packages are delayed, inventory and revenue timing move. This is why Samsung's "one-stop" model is not automatically safer: it reduces external coordination but increases internal coordination burden.
+**Synchronisation.** HBM4 needs core dies, base dies, assembly, test and customer qualification to converge. Integration removes external coordination and adds internal dependency: a base-die delay in foundry would idle DRAM and packaging that rivals could route elsewhere.
 
-The second operational risk is that foundry and memory have different yield-learning rhythms. Commodity DRAM ramps through enormous bit volumes. Advanced foundry base dies ramp through customer-specific designs, IP integration, and process-node maturity. Samsung's HBM4 thesis assumes those learning curves can be made mutually reinforcing. The Q4 2025 disclosure that 4nm HBM base-die shipments had begun is positive, but the harder test is whether those base dies can scale across multiple HBM customers without choking foundry capacity or yield.[^S151]
+**Labor.** Samsung avoided an 18-day general strike by about 90 minutes in May 2026. An April rally of more than 40,000 workers had already cut night-shift fab output by 58%. The ratified deal allocates 10.5% of chip-division operating profit in stock and 1.5% in cash, plus a 6.2% average raise.[^S487] At 3Q26 profit levels the 12% share would exceed KRW 12 trillion a quarter, by simple arithmetic.
 
-The third operational risk is thermal margin. HBM4's 2,048 I/O interface and higher total stack bandwidth increase power-density pressure. Samsung's official HBM4 page emphasizes low-voltage TSV I/O, PDN optimization, improved energy efficiency, lower thermal resistance, and improved heat dissipation.[^S153] Those claims are directly relevant to customer qualification. AI accelerator vendors do not buy peak bandwidth alone; they need predictable performance inside a package thermal envelope across realistic training and inference workloads.
+**Thermal margin.** The 2,048-bit interface raises power density. Samsung's published efficiency and heat figures address the right constraint, but accelerator vendors qualify behavior under sustained workloads, which product pages do not show.[^S153]
+
+**Antitrust.** Samsung, SK hynix and Micron failed on 14 November 2026 to have a proposed US class action on DRAM supply restriction dismissed. The judge found the allegations plausible; no wrongdoing has been established.[^S314] Discovery could expose capacity and allocation decisions while the company is expanding.
 
 ## Customer Qualification And Commercial Proof
 
-The decisive evidence for Samsung will not be a product page. It will be named accelerator ramps, customer platform inclusion, and shipment cadence across multiple customers. Samsung's own Q3 2025 results said HBM4 samples were going to key clients, and its Q4 2025 results said the company was on track to begin HBM4 delivery in Q1 2026.[^S154][^S151] The February 2026 Korean announcement then claimed mass production and shipment.[^S152] That sequence matters, but it still needs follow-through in customer systems.
+Until mid-2026 the missing item was evidence of shipments into customer systems. That evidence now exists in aggregate. HBM4 is the majority of HBM revenue, Counterpoint attributes the share gain to shipments to NVIDIA and other large customers, and the 2027 book is closed.[^S277][^S346] What remains undisclosed is the split by customer. TrendForce ties the 2027 outlook to NVIDIA's Rubin Ultra, AMD's MI500 series and Google ASICs.[^S295]
 
-For NVIDIA-class customers, the key issue is qualification depth. HBM qualification includes electrical characterization, thermal cycling, package stress, signal integrity, repair behavior, known-good-die yield, and long-duration workload validation. For ASIC hyperscalers, the issue becomes more bespoke: custom base-die functions, power profiles, nonstandard capacity targets, and supply timing relative to accelerator tape-outs. Samsung's custom-HBM sample plan for 2027 should be read in that context.[^S152]
-
-Commercial proof also requires pricing discipline. If Samsung wins share only by discounting HBM4, the revenue ramp may not translate into SK-hynix-like profit quality. If Samsung wins because customers value base-die integration, supply assurance, and thermal architecture, margins can improve. The distinction will show up in DS operating margin, HBM revenue mix, and whether HBM revenue growth outpaces bit growth.
+The Rubin Ultra memory configuration had not been published by the evidence cut-off. TrendForce says GPU and ASIC makers are considering less HBM per device because supply is scarce, and expects 8-high stacks to carry a 10–20% price premium per gigabit over 12-high in 2027.[^S297] A move to shorter stacks would lower spending per accelerator and raise the number of base dies and packaging steps Samsung needs per bit.
 
 ## Technology Roadmap
 
-Samsung's near-term roadmap is HBM4 first, HBM4E samples in the second half of 2026, and custom-HBM samples from 2027.[^S152] The mid-term roadmap is HBM5 with more aggressive thermal extraction and a 2nm base die, according to 2026 Computex reporting.[^S155] The long-term question is whether HBM becomes more like a co-packaged subsystem than a standardized memory component.
+| Period | HBM and DRAM | NAND | Logic and packaging |
+|---|---|---|---|
+| 2026 | HBM4 on 1c DRAM; HBM4E samples[^S346] | V9 volume; V10 production-ready[^S346] | 4 nm base die |
+| 2027 | HBM4E mass production; 1d DRAM reported target[^S486] | 256 TB QLC drive; Xi'an V9 conversion[^S346][^S469] | Taylor starts[^S270] |
+| 2028 | HBM5 reported target; P5 output[^S480][^S468] | V10 ramp, date not disclosed | Onyang line in June[^S465] |
+| Later | 4F² and 3D DRAM options[^S299] | Layer counts above V10 not disclosed | 2 nm base die; additional Taylor fabs[^S062][^S466] |
 
-If HBM remains mostly standardized, SK hynix's packaging execution and Micron's fast HBM ramp can keep Samsung under pressure. If HBM becomes more custom, Samsung can exploit its logic, memory, foundry, and advanced-packaging adjacency. Custom HBM is not merely a new SKU; it potentially changes the pricing basis from commodity memory bits to customer-specific system performance. That is the market Samsung wants.
-
-There is also a NAND/SSD roadmap attached to inference. Samsung's Q4 2025 comments about Key Value SSD demand suggest that memory vendors see AI inference as more than HBM attach.[^S151] If long-context inference, retrieval-augmented generation, and vector databases continue growing, SSD architecture may become part of the AI memory stack. Samsung has the SSD controller and NAND base to participate, though this will be a lower-margin and more competitive market than HBM.
+If HBM stays standardized, packaging yield and price decide share. If it becomes customer-specific, base-die design capability gains value, and Samsung competes with TSMC and with NVIDIA's own controller design as well as with memory vendors.
 
 ## Why Samsung Still Matters If It Trails HBM Share
 
-Even if Samsung does not lead HBM share in every customer generation, it remains strategically unavoidable. First, customers want multi-sourcing. No hyperscaler or GPU vendor wants all HBM risk concentrated in one supplier if the market is structurally short. Second, Samsung has the largest memory manufacturing base and can swing capacity when economics justify it. Third, Samsung's foundry and base-die story gives customers a credible alternative if custom HBM becomes central. Fourth, Samsung's NAND, SSD, DRAM, GDDR, LPDDR, and CXL-adjacent product set lets it sell the full AI memory hierarchy, not only one stack.
-
-The flip side is that Samsung's breadth can dilute urgency. A focused HBM competitor can optimize every process, packaging, test, and customer-engagement decision around one profit pool. Samsung must manage HBM alongside foundry turnarounds, mobile SoCs, image sensors, consumer devices, displays, and large international fab projects. The investment case improves when Samsung proves that its internal breadth accelerates HBM execution instead of slowing decision-making.
+Samsung trailed in HBM revenue in every quarter of 2026 reported so far and still led total DRAM revenue in each of them.[^S474] Customers need multiple sources while supply is short, and Samsung has the largest DRAM wafer base to draw on. It is also the only supplier selling at scale across HBM, server DRAM, GDDR, LPDDR and SSDs while making its own base dies. If the 2027 forecasts prove wrong and SK hynix keeps the HBM lead, Samsung would still set the marginal supply and price of conventional DRAM.
 
 ## Semicap Read-Through
 
-Samsung's memory profile is rich for semicap because it touches almost every equipment category. HBM4 requires 1c DRAM patterning, TSV, wafer thinning, stacking, underfill, thermal management, metrology, and high-throughput test. The 4nm base die and future 2nm base-die plan pull in foundry equipment, EUV, advanced process control, and design-technology co-optimization. Pyeongtaek Line 5 and Taylor create large tool-order implications, while Key Value SSD and NAND products sustain etch/deposition intensity.
-
-This is why Samsung matters beyond HBM market share. If Samsung succeeds, it reinforces the thesis that memory vendors with internal foundry and advanced packaging can command a larger share of the AI accelerator bill of materials. If Samsung fails, it supports the opposite thesis: HBM is primarily about memory-stack execution and customer qualification, not vertical integration.
+Samsung touches almost every equipment category. HBM4 and HBM4E need 1c patterning, TSV, wafer thinning, stacking, underfill, metrology and test. V10 adds wafer bonding to the NAND tool list. Onyang alone carries KRW 40 trillion of planned equipment spending in stages.[^S465] Samsung has reportedly ordered lithography tools for P5 ahead of the cleanroom, and equipment lead times have doubled according to the same report.[^S486]
 
 ## Investment Debate
 
-The bull case is that Samsung's scale, cleanroom capacity, 1c DRAM, 4nm base die, advanced packaging, and HBM4 shipment claim converge just as AI accelerators need more bandwidth and custom base-die features. The company can triple HBM revenue in 2026, expand into HBM4E and custom HBM, and use foundry integration to recover premium share.[^S152]
+The bull case: DRAM and HBM leadership together in 2027, sold-out HBM at agreed prices, rising contract coverage, a profitable base-die business, and a large capital return decision due in January.
 
-The bear case is that Samsung is still catching up. HBM4 shipment announcements must be validated by customer ramps, not press releases. Foundry integration is valuable only if yields, thermal behavior, and customer confidence are competitive. Samsung's foundry business still faces TSMC pressure, Taylor must ramp, and the company must avoid spreading capital too thinly across memory, logic, display, and consumer businesses.
+The bear case: DS margins above 70% have no precedent and depend on price. TrendForce sees DRAM contract prices falling in 2028 and possibly from 4Q27, NAND prices are already turning, and P4, P5, Onyang and Taylor add fixed cost into that period.[^S294][^S293] Profit-linked bonuses soften the downside slightly but take a fixed share of the upside.
 
-For this database, Samsung is the integrated-memory counterweight to SK hynix. SK hynix defines focused HBM execution. Samsung defines the possibility that future HBM becomes a memory-plus-foundry-plus-packaging co-design market. Which model wins will shape not only DRAM share but also advanced-packaging demand, HBM base-die economics, and AI accelerator supply chains through the late 2020s.
+For this database, Samsung is the integrated counterweight to SK hynix. The 2026 record shows that scale and patience can recover a lost generation; 2027 will show whether that translates into durable pricing.
 
 ## Sources
 
@@ -154,6 +194,36 @@ For this database, Samsung is the integrated-memory counterweight to SK hynix. S
 [^S152]: Samsung Electronics begins mass production and shipment of HBM4, Samsung Newsroom Korea, published 2026-02-12, https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%84%B8%EA%B3%84-%EC%B5%9C%EC%B4%88-%EC%97%85%EA%B3%84-%EC%B5%9C%EA%B3%A0-%EC%84%B1%EB%8A%A5%EC%9D%98-hbm4-%EC%96%91%EC%82%B0-%EC%B6%9C%ED%95%98
 [^S153]: Samsung HBM4 product page, Samsung Semiconductor Global, Accessed 2026-07-06, no stable page publish date listed, https://semiconductor.samsung.com/dram/hbm/hbm4/
 [^S154]: Samsung Electronics Announces Third Quarter 2025 Results, Samsung Global Newsroom, published 2025-10-30, https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2025-results
-[^S155]: Samsung shows first HBM5 mockup with Heat Path Block cooling, Tom's Hardware, published 2026-06-03, https://www.tomshardware.com/tech-industry/semiconductors/samsung-shows-first-hbm5-mockup-at-computex-with-heat-path-block-cooling
+[^S062]: Samsung shows first HBM5 mockup with Heat Path Block cooling, Tom's Hardware, published 2026-06-03, https://www.tomshardware.com/tech-industry/semiconductors/samsung-shows-first-hbm5-mockup-at-computex-with-heat-path-block-cooling
 [^S156]: South Korea unveils $520 billion Samsung/SK hynix memory investment plan, Tom's Hardware, published 2026-06-29, https://www.tomshardware.com/tech-industry/semiconductors/south-korea-unveils-usd520-billion-investment-plan-with-samsung-and-sk-hynix-to-expand-memory-chip-dominance-plan-includes-four-new-fabs-and-hbm-facilities-amid-strong-government-support
-[^S157]: Samsung inches closer to opening Taylor Texas chip factory, MySA, published 2026-04-30, https://www.mysanantonio.com/business/article/samsung-chip-factory-taylor-texas-22232085.php
+[^S070]: Samsung inches closer to opening $17B Taylor, Texas chip factory, MySA, published 2026-04-30, https://www.mysanantonio.com/business/article/samsung-chip-factory-taylor-texas-22232085.php
+[^S265]: U.S. grants Samsung and SK hynix 2026 licenses for chipmaking tool shipments to China, Tom's Hardware, published 2025-12-30, https://www.tomshardware.com/tech-industry/us-grants-samsung-and-sk-hynix-2026-licenses-for-chipmaking-tool-shipments-to-china
+[^S269]: SK hynix Announces 3Q26 Financial Results, SK hynix via PR Newswire, published 2026-10-27, https://www.prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html
+[^S270]: Samsung Electronics Announces Third Quarter 2026 Results, Samsung Global Newsroom, published 2026-10-29, https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S274]: Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, TrendForce, published 2026-12-01, https://www.trendforce.com/presscenter/news/20261201-13333.html
+[^S275]: SK hynix gains DRAM share as industry revenue jumps 24.5% to $192.6 billion (reproduces TrendForce ranking table), MLQ.ai, published 2026-12-01, https://mlq.ai/news/sk-hynix-gains-dram-share-as-industry-revenue-jumps-245-to-1926-billion/
+[^S276]: Global Top Five NAND Flash Suppliers' Combined Revenue Rose by 25.2% QoQ in 3Q26, TrendForce, published 2026-12-02, https://www.trendforce.com/presscenter/news/20261202-13336.html
+[^S277]: Gap between SK, Samsung in HBM market share narrows to single digits (Counterpoint data), The Korea Times, published 2026-12-13, https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits
+[^S282]: SK hynix Completes Development and Begins Mass Production of HBM4E, SK hynix Newsroom, published 2026-12-27, https://news.skhynix.com/en/mass-production-hbm4e/
+[^S291]: US Senate Passes Tighter Chip Equipment Export Controls on China, The Elec, published 2026-12-22, https://www.thelec.net/news/articleView.html?idxno=16622
+[^S293]: TrendForce: NAND contract prices start falling in Q1 2027, DRAM declines risked from Q4 2027, MobiFacts, published 2026-11-27, https://mobifacts.com/trendforce-memory-price-outlook/
+[^S294]: Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, TrendForce, published 2026-11-27, https://www.trendforce.com/presscenter/news/20261127-13327.html
+[^S295]: Samsung Poised to Reclaim HBM Revenue Leadership in 2027, TrendForce, published 2026-12-24, https://www.trendforce.com/presscenter/news/20261224-13372.html
+[^S297]: HBM4 Memory Price Forecast: TrendForce Sees $3 to $5.50 Per Gigabit Next Year, Tech Times, published 2026-11-18, https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm
+[^S298]: Nvidia unveils NVHBM to design HBM controller in-house, Digital Today, published 2026-08-27, https://www.digitaltoday.co.kr/en/view/97038/nvidia-unveils-nvhbm-to-design-hbm-controller-in-house
+[^S299]: Micron's Technology Webinar Routes DRAM Scaling to 3D, Futurum Group, published 2026-10-26, https://futurumgroup.com/insights/micron-accelerates-3d-dram-from-a-fifth-consecutive-node-of-process-leadership/
+[^S346]: Samsung Electronics Q3 2026 Earnings Call Transcript, ROIC AI, published 2026-10-29, https://www.roic.ai/quote/KRX-005930/transcripts/2026-year/3-quarter
+[^S465]: AI bust? Korea presses on with chip republic despite Huang setback, Aju Press, published 2026-11-13, https://www.ajupress.com/view/20261113111917578
+[^S466]: Samsung Electronics raises Texas chip investment to 180 trillion won, The Kyunghyang Shinmun, published 2026-12-17, https://www.khan.co.kr/en/article/202612171728027/
+[^S467]: Samsung's slow start in the HBM race may pay off, Aju Press, published 2026-12-22, https://www.ajupress.com/view/20261222162622116
+[^S468]: Samsung Pulls HBM4E Launch Forward by Three Months, Eyes 43% Share in 2027, Seoul Economic Daily, published 2026-12-14, https://en.sedaily.com/business/2026/12/14/samsung-pulls-hbm4e-launch-forward-by-three-months-to
+[^S469]: Samsung Reportedly to Complete Xi'an Fab Upgrade for V9 NAND by Late 2027 amid Rising AI SSD Demand, TrendForce News, published 2026-11-24, https://www.trendforce.com/news/2026/11/24/news-samsung-reportedly-to-complete-xian-fab-upgrade-for-v9-nand-by-late-2027-amid-rising-ai-ssd-demand/
+[^S470]: Samsung, SK chip investment timelines leave room for adjustment, The Korea Times, published 2026-06-30, https://www.koreatimes.co.kr/business/companies/20260630/samsung-sk-chip-investment-timelines-leave-room-for-adjustment
+[^S314]: U.S. Judge Rejects Samsung, SK hynix, Micron's DRAM Price-Fixing Dismissal Bid, Citing Plausible Collusion, TrendForce News, published 2026-11-16, https://www.trendforce.com/news/2026/11/16/news-u-s-judge-rejects-samsung-sk-hynix-microns-dram-price-fixing-dismissal-bid-citing-plausible-collusion/
+[^S474]: Global DRAM and HBM Market Share: Quarterly, Counterpoint Research, published 2026-12-10, https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share
+[^S480]: Samsung Set to Overtake SK hynix in HBM After DRAM Reversal (Counterpoint data), Seoul Economic Daily, published 2026-12-26, https://en.sedaily.com/business/2026/12/26/samsung-set-to-overtake-sk-hynix-in-hbm-after-dram-reversal
+[^S482]: Micron Reportedly to Add 60K HBM Wafers/M, Reaching 100K by Year-End, TrendForce News, published 2026-09-04, https://www.trendforce.com/news/2026/09/04/news-micron-reportedly-to-add-60k-hbm-wafersm-reaching-100k-by-year-end-to-narrow-gap-with-samsung-sk-hynix/
+[^S486]: Samsung, SK hynix Reportedly Race for ASML EUV Amid 2027–2028 Shortages, TrendForce News, published 2026-11-10, https://www.trendforce.com/news/2026/11/10/news-samsung-sk-hynix-reportedly-race-for-asml-euv-amid-2027-2028-shortages-orders-worth-up-to-krw-20t-each/
+[^S487]: Samsung chip workers vote to accept $340,000 average bonus, ending months-long strike threat, Tom's Hardware, published 2026-05-27, https://www.tomshardware.com/tech-industry/samsung-chip-workers-vote-to-accept-340000-average-bonus-ending-months-long-strike-threat
+[^S489]: Samsung's DRAM investment to nearly triple as production gains lag, The Korea Herald, published 2026-12-02, https://www.koreaherald.com/article/10956800

@@ -1,6 +1,6 @@
 # Memory Technology Database Progress Log
 
-**Running database total: 120,439 words**
+**Running database total: 172,124 words**
 
 | Date | File | Subsection / Work Completed | File Words | Running Total | Status |
 |---|---|---|---:|---:|---|
@@ -44,8 +44,24 @@
 | 2026-07-07 | 10-macro-drivers/02-supply-demand-cycle.md | Supply-demand cycle covering split AI/consumer pricing, HBM reservations, strategic agreements, supply lag, NAND elasticity, substitution, and oversupply scenarios. | 2,545 | 113,153 | Reviewed |
 | 2026-07-07 | 10-macro-drivers/03-geopolitics-export-controls.md | Geopolitics and export controls covering HBM limits, South Korean China fabs, CXMT/YMTC substitution, China materials retaliation, allied chokepoints, and vendor implications. | 2,537 | 120,439 | Reviewed |
 
+## Edition Of 2026-12-29
+
+| Folder | Work completed |
+|---|---|
+| `01-overview/` | Added `00-latest-developments.md`. Rebuilt market size around the WSTS autumn forecast, 3Q26 share tables and contract versus spot prices; refreshed fundamentals. |
+| `02-history/` | Extended DRAM, NAND and packaging timelines to late 2026; corrected the LPDDR6 sub-channel description, Micron's HBM4 node and the CBA expansion. |
+| `03-hbm-deep-dive/` | Added HBM4E and published SPHBM4; corrected the HBM2 row and several patent descriptions; rebuilt vendor roadmaps, licensing ledger and the accelerator memory table. New chapter 06 on HBM4E, custom HBM and the base die. |
+| `04-hbf-emerging-tech/` | Rewrote HBF around the published OCP specification and the first tape-out. New chapter 04 on AI storage and key-value cache. |
+| `05-other-emerging-memory/` | Separated CXL expansion, pooling and sharing; corrected PCM's commercial status; added SRAM-first and stacked-DRAM inference chips. New chapter 05 on DDR, LPDDR, GDDR and modules. |
+| `06-competitive-landscape/` | Rebuilt vendor profiles on the latest quarter, the share tracker on 3Q26 with quarterly history, and the China file on listings and HBM status. New chapter 07 on fab capacity and capex. |
+| `07-semicap-ecosystem/` | Updated equipment, packaging, test, materials and EDA vendors with latest results, SEMI's December forecast and export-control exposure. |
+| `08-manufacturing-process/` | Reviewed process flows for technical accuracy; added 1c-class nodes, wafer bonding, cryogenic etch and HBM stacking options. |
+| `09-research-frontier/` | Added 2026 conference results and hybrid-bonding timing. New chapter 04 on 4F² and 3D DRAM. |
+| `10-macro-drivers/` | Rebuilt demand, cycle and policy files on December 2026 evidence. New chapter 04 on pricing and contracts. |
+| `11-reference/` | New section: bilingual glossary, standards tracker, deals, litigation and catalyst calendar. |
+| `11 Chinese translation/` | Replaced the condensed Chinese pages with a full translation of every chapter and added a print PDF. |
+| `tools/` | Added checks for citations, links, diagrams and translation parity, a bibliography generator, and the PDF build. |
+
 ## Resume State
 
-QA/review pass completed 2026-07-07. All planned files are marked `Reviewed`; checks covered word counts, local footnote definitions, master source IDs, Mermaid coverage, and vendor visuals.
-
-Known work remaining after review pass: optional future maintenance only, mainly source-refresh updates as 2026 memory and semicap data changes.
+Full refresh completed 2026-12-29. Per-file word counts are in `INDEX.md`; the table above this section is the July 2026 build log and is kept as history. The next refresh should start from the dates in `11-reference/03-deals-litigation-catalysts.md`.

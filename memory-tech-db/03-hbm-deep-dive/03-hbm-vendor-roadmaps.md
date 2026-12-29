@@ -1,192 +1,295 @@
 # HBM Vendor Roadmaps: SK hynix, Samsung, And Micron
 
-HBM supply is now a three-layer roadmap problem: front-end DRAM wafer capacity, stack/package capacity, and customer-specific qualification. A vendor can announce HBM4 bandwidth without enough TSV stacking capacity; it can build a new fab without enough advanced packaging; and it can pass a generic standard while still waiting for a named accelerator qualification. That is why the relevant comparison is not "who has the fastest HBM data sheet?" but "which supplier can convert wafer starts, stack assembly, base-die integration, test, and customer allocation into qualified terabytes per second at volume?"
+> **Last refreshed:** 2026-12-29 · **Evidence cut-off:** 2026-12-29
 
-The 2026 landscape is unusually compressed. SK hynix is the HBM share leader, with public reporting putting its 2025 HBM market share at 61% versus 17% for Samsung and 21% for Micron; another March 2026 report put SK hynix at roughly 57% HBM share and 32% overall DRAM share, illustrating that share estimates vary by timing, metric, and source.[^S066][^S067] Samsung is trying to repair HBM3E share loss with an aggressive HBM4/HBM4E and custom-HBM push, leaning on in-house DRAM, foundry, and packaging integration.[^S038][^S062] Micron is attacking from a smaller HBM base but with unusually broad geographic expansion across Idaho, New York, Taiwan, Japan, and Singapore.[^S059][^S072][^S073][^S074]
+## Key Takeaways
+
+- SK hynix still leads HBM, but its lead has shrunk quickly. Counterpoint puts 3Q26 revenue share at SK hynix 44%, Samsung 35% and Micron 21%, against 56% and 23% for the two Korean suppliers a year earlier.[^S277] TrendForce forecasts that Samsung takes the revenue lead in 2027 with 40%, ahead of SK hynix at 32% and Micron at 23%.[^S295]
+- All three suppliers have sold out 2027 HBM. Samsung says so at agreed target prices, Micron has fixed price and volume, and SK hynix has finished 2027 negotiations and describes DRAM and HBM volume as effectively sold out through 2029.[^S346][^S271][^S345]
+- The 2027 supply increase comes from sites that already exist: SK hynix's M15X and the P&T6 conversion, Samsung's P4 and line conversions, and Micron's Tongluo fab and Singapore packaging plant.[^S345][^S355][^S348][^S271]
+- New greenfield fabs matter mainly from 2028. Yongin's first cleanroom is scheduled for February 2027, Samsung P5 for the first half of 2028, Micron ID2 for late 2028 and Hiroshima for late 2028.[^S361][^S348][^S271][^S368]
+- Base dies have joined wafers and packaging as a constraint. Samsung's memory division reportedly needs about 30,000 4nm-equivalent base-die wafers per month in 2027, double the 2026 level.[^S365]
+- U.S. HBM production is a 2029–2031 story. SK hynix plans mass production in Indiana in the second half of 2029, and Micron chose Marcy, New York for a $25 billion packaging site starting around 2031.[^S350][^S271]
+
+HBM supply is a three-layer problem: front-end DRAM wafers, stacking and package capacity, and customer-specific qualification. A vendor can announce bandwidth without enough stacking capacity, build a fab without enough packaging, or meet a standard while waiting for a named accelerator to qualify it. The relevant comparison is which supplier can convert wafer starts, base dies, stack assembly, test and customer allocation into qualified volume.
+
+Public share estimates vary by method and period and should be read with their dates. For 2025, one report gave SK hynix 61%, Micron 21% and Samsung 17%, another put SK hynix at about 57%, and IDC data in SK hynix's registration statement gave it 63.2%.[^S023][^S067][^S273] The 2026 pattern is clearer than any single figure: Samsung recovered with HBM4, Micron held about a fifth of the market, and SK hynix ceded share even though TrendForce expects its HBM revenue to keep growing in 2027.[^S277][^S295]
 
 ```mermaid
 gantt
-    title Cross-Vendor HBM Capacity And Platform Timeline
+    title HBM Capacity And Platform Timeline As Of December 2026
     dateFormat  YYYY-MM
     axisFormat  %Y
     section SK hynix
-    M15X Cheongju DRAM wafer output begins/reported ramp        :milestone, sk1, 2026-02, 0d
-    P&T7 Cheongju HBM packaging construction                   :sk2, 2026-04, 2027-12
-    Yongin first fab operation window                           :milestone, sk3, 2027-05, 0d
-    Yongin first fab volume impact window                       :sk4, 2028-01, 2029-12
-    Yongin four-fab buildout target                             :sk5, 2027-05, 2033-12
-    M17 Cheongju 3D NAND / HBM packaging expansion earliest     :milestone, sk6, 2029-01, 0d
+    M15X ramp to full capacity                 :done, sk1, 2026-02, 2026-12
+    HBM4E 8-high mass production announced     :milestone, sk2, 2026-12, 0d
+    P&T6 packaging conversion ramp             :sk3, 2026-06, 2027-06
+    Yongin Y1 first cleanroom                  :milestone, sk4, 2027-02, 0d
+    P&T7 packaging and test construction       :sk5, 2026-04, 2028-02
+    Indiana packaging construction             :sk6, 2026-08, 2028-10
+    Yongin Y2 construction to first cleanroom  :sk7, 2027-07, 2029-06
+    Indiana HBM mass production                :milestone, sk8, 2029-07, 0d
     section Samsung
-    Taylor TX first fab tooling / 2026 operating target         :ss1, 2026-04, 2026-12
-    HBM4 commercial shipment claims                             :milestone, ss2, 2026-02, 0d
-    HBM4E sampling / custom-HBM roadmap                         :ss3, 2026-05, 2027-12
-    Pyeongtaek P5 expected online                               :milestone, ss4, 2028-01, 0d
-    HBM5 thermal architecture / 2nm base-die roadmap            :ss5, 2026-06, 2028-12
+    HBM4 mass production starts                :milestone, ss1, 2026-02, 0d
+    HBM4E samples to qualification             :ss2, 2026-05, 2027-03
+    HBM4E ramp, first half to second half      :ss3, 2027-03, 2027-12
+    Taylor Fab 1 operations                    :milestone, ss4, 2027-06, 0d
+    P5 first cleanroom expected                :milestone, ss5, 2028-03, 0d
+    Large-scale hybrid bonding window          :ss6, 2029-01, 2030-12
     section Micron
-    Idaho ID1 initial wafer-output window                       :milestone, mu1, 2027-06, 0d
-    Idaho ID2 acceleration / HBM advanced packaging             :mu2, 2026-01, 2029-12
-    Tongluo Taiwan acquisition / tool deployment                :mu3, 2026-01, 2027-12
-    Singapore HBM assembly material contribution                :milestone, mu4, 2027-01, 0d
-    Singapore Fab 10B NAND output                               :milestone, mu5, 2028-07, 0d
-    New York Fab 1 construction / operation window              :mu6, 2026-12, 2030-12
-    Hiroshima HBM facility initial-output expectation           :milestone, mu7, 2028-01, 0d
+    Singapore HBM packaging first output       :milestone, mu1, 2027-01, 0d
+    Idaho ID1 first wafers                     :milestone, mu2, 2027-06, 0d
+    Tongluo product shipments                  :milestone, mu3, 2027-06, 0d
+    Marcy pilot in leased cleanroom            :mu4, 2028-01, 2030-12
+    Idaho ID2 cleanroom ready                  :milestone, mu5, 2028-11, 0d
+    Hiroshima first output                     :milestone, mu6, 2028-11, 0d
+    Clay NY first wafers                       :milestone, mu7, 2030-06, 0d
+    Marcy HBM packaging production             :milestone, mu8, 2031-06, 0d
 ```
+
+Bars and milestones use the midpoint where a company has given only a half-year or a season. They are guidance as of late December 2026.
 
 ## Strategic Map
 
-The most useful starting point is to separate three constraints that are often blended in headlines. First, DRAM wafer capacity controls how many advanced DRAM dies can be produced. HBM uses DRAM core dies, so wafer allocation to HBM can tighten commodity DDR, LPDDR, GDDR, and server DRAM supply. Second, back-end stack capacity controls how many known-good dies can be thinned, TSV-connected, stacked, underfilled or molded, tested, and shipped as HBM cubes. Third, platform qualification controls which HBM cubes can ship to NVIDIA, AMD, Broadcom, Google, Amazon, Microsoft, Meta, or other AI customers.
+Three constraints are often blended in headlines. DRAM wafer capacity controls how many advanced dies can be made, so allocation to HBM tightens DDR, LPDDR and GDDR supply. Back-end capacity controls how many dies can be thinned, connected by TSV, stacked, molded or underfilled, tested and shipped. Platform qualification controls which cubes can go to NVIDIA, AMD, Broadcom, Google, Amazon, Microsoft or Meta.
 
-This is why capacity headlines can be misleading. A new greenfield fab may not affect HBM until late 2028 or 2030. A packaging plant may add HBM output without adding net wafer starts. A customer qualification win can redirect existing wafers toward HBM and away from commodity DRAM. In March 2026, SK Group chairman Chey Tae-won was reported as saying industry-wide wafer supply lagged demand by more than 20% and that shortages could persist for four to five years, while also warning that excessive focus on HBM could worsen shortages in conventional DRAM.[^S067] That statement is not just macro commentary. It is the basic roadmap constraint for every vendor below.
+This is why capacity headlines mislead. A greenfield fab may not affect HBM for two years. A packaging plant can add HBM output without adding wafer starts. A qualification win can redirect existing wafers. In March 2026 SK Group chairman Chey Tae-won said industry wafer supply lagged demand by more than 20% and that shortages could persist for four to five years, while warning that excessive focus on HBM could worsen conventional DRAM shortages.[^S067] By October SK hynix was guiding to demand exceeding supply through 2030.[^S269]
 
-The second framing point is that HBM4/HBM4E intensifies base-die and package co-design. SK hynix's HBM4 disclosure emphasized 2,048-bit I/O, 10 GT/s, 1b-nm DRAM, and Advanced MR-MUF packaging.[^S003] Samsung's HBM4 reporting emphasized sixth-generation 10nm-class DRAM, a 4nm logic base die, roughly 11.7 Gb/s operation, up to 3.3 TB/s per stack, and HBM4E/custom-HBM follow-ons.[^S038] Micron's HBM4 reporting emphasized 1-gamma DRAM, an in-house CMOS base die, packaging innovation, more than 2.8 TB/s, and HBM4E customer-specific logic-die customization.[^S002][^S059] The competitive axis is no longer just DRAM array performance; it is who can own enough of the base die, thermal stack, packaging process, and customer co-design loop.
+HBM's claim on wafers is growing. TrendForce puts HBM at about 23% of DRAM wafer input in 2026 and about 30% in 2027, when it supplies roughly 13% of bits.[^S297] Micron expects the wafers needed per HBM bit to rise from about three times standard DRAM at HBM3E to near four times at HBM4E and more than five times at HBM5.[^S271] Each generation therefore needs more capacity just to hold bit output steady.
 
-## Capacity Stack: What Actually Has To Scale
+The three suppliers also entered HBM4E with different technical choices. SK hynix pairs 1c DRAM with a 12nm base die and Advanced MR-MUF; Samsung pairs 1c DRAM with its own 4nm base die and TC-NCF; Micron moves to 1-gamma DRAM and an outside foundry for the base die.[^S282][^S344][^S347][^S271] The comparison of those choices, the move to 8-high and custom HBM are covered in [06-hbm4e-custom-hbm-base-die.md](06-hbm4e-custom-hbm-base-die.md).
 
-HBM expansion is often discussed as if every announced dollar produces the same kind of capacity. It does not. The capacity stack has at least five layers. The first is advanced DRAM wafer starts. HBM4/HBM4E requires leading DRAM nodes with acceptable speed, leakage, density, and repair characteristics. A new fab such as Yongin or Clay can improve wafer supply only after cleanroom completion, equipment move-in, process qualification, yield ramp, and customer product validation. That is why the first Yongin fab can be operational in 2027 but more meaningfully affect supply in 2028-2029, and why Micron's Clay Fab 1 can begin construction in late 2026 but contribute materially only closer to 2029-2030.[^S064][^S072]
+### What Changed In The Second Half Of 2026
 
-The second layer is TSV and die preparation. HBM dies must be thinned, vias must be formed and filled, keep-out zones must be managed, and dies must remain mechanically stable through stacking. Yield losses at this layer are multiplicative because one bad die or connection can ruin a stack. This is why a vendor's packaging process language matters. SK hynix's Advanced MR-MUF, Samsung's low-voltage TSV and thermal changes, and Micron's packaging innovation claims are not decorative technology slogans; they point to yield, height, heat, and reliability controls that determine shipped HBM output.[^S003][^S038][^S059]
+| Topic | Position in mid-2026 | Position in late December 2026 |
+|---|---|---|
+| HBM leadership | SK hynix far ahead; Samsung described as recovering from HBM3E delays.[^S023] | Nine-point gap in 3Q26 revenue share; TrendForce forecasts Samsung first in 2027.[^S277][^S295] |
+| Leading HBM4E product | 12-high 48 GB samples from both Korean suppliers.[^S344][^S282] | First mass-production announcement is 8-high 32 GB; 12-high continues.[^S282] |
+| Yongin first fab | Operation expected in May 2027.[^S064] | First cleanroom February 2027; second fab approved.[^S361] |
+| Samsung Taylor | First phase targeted for the end of 2026.[^S070] | Operations to commence in 2027; tools and line-setup wafers going in.[^S270][^S346] |
+| Micron U.S. HBM packaging | Associated with Idaho.[^S072] | Marcy, New York, about 2031, after a leased cleanroom from 2028.[^S271] |
+| Micron Tongluo | Meaningful output in 2H27.[^S073] | Product shipments in mid-2027.[^S271][^S272] |
+| Base dies | Vendor-internal design choice. | Foundry allocation with a reported shortage at Samsung and a reported TSMC 3nm request from NVIDIA.[^S365] |
+| Hybrid bonding | Samsung had committed to it for HBM4 in 2025; both Korean suppliers kept it in development.[^S336] | Ruled out for HBM4E by SK hynix; Samsung volume seen around 2029–2030.[^S336][^S364] |
 
-The third layer is back-end HBM stack and package capacity. SK hynix's P&T7 and Micron's Singapore HBM assembly plant belong here.[^S065][^S074] These projects do not necessarily add DRAM wafer starts, but they can be the limiting step when wafers exist and finished cubes do not. The distinction matters for cycle analysis: adding wafer capacity without packaging capacity can strand dies; adding packaging without wafer starts can improve mix and yield but still leave the supplier wafer-constrained. The best roadmap is balanced.
+The common thread is that DRAM output dates held or moved earlier, while hybrid bonding and U.S. sites moved later.
 
-The fourth layer is high-speed test and known-good-die logistics. HBM stacks have to be tested at die, stack, package, and often customer board levels. Test time increases with interface width, stack height, error-management features, and thermal screening. Public sources tend to under-discuss test because it is less photogenic than fabs, but it can become the practical bottleneck. A 12-high or 16-high HBM4 stack with a custom base die is not a commodity part that can be screened with a generic low-speed memory flow.
+## Capacity Stack: What Has To Scale
 
-The fifth layer is customer allocation. HBM is frequently reserved years ahead by accelerator vendors and hyperscalers. April 2026 reporting said Samsung and SK hynix warned shortages could continue through at least 2027 and that some customers had already secured supply allocations through 2027.[^S077] Micron's HBM being sold out through 2026 and only able to satisfy about 50% to 66% of demand is the same phenomenon from the supplier side.[^S071] In a shortage, the decisive question is not the average market price; it is which customers have priority wafers, priority stacks, and priority engineering support.
+HBM expansion has six layers, and a dollar of capex does not buy the same thing in each.
+
+1. **Advanced DRAM wafers.** HBM4 and HBM4E need leading nodes with good speed, leakage and repair characteristics. A new fab adds supply only after cleanroom completion, tool move-in, process qualification, yield ramp and customer validation. HBM dies are also larger than standard DRAM dies, and Samsung expects HBM4E and HBM5 to add die area and metal layers again.[^S346]
+2. **TSV and die preparation.** Dies are thinned, vias formed and filled, and keep-out zones managed. SK hynix's 16-high HBM4 thins core dies to about 50 µm.[^S336] Yield loss here is multiplicative, because one bad die or connection can ruin a stack.
+3. **Base dies.** Until HBM4 this was a minor input. With logic-process base dies it is a foundry allocation, and shorter stacks raise the number needed for the same DRAM output.[^S345][^S365]
+4. **Stacking and packaging.** P&T6, P&T7, Indiana, Micron Singapore and Marcy belong here. They do not add wafer starts, but can be the limiting step when wafers exist and finished cubes do not.
+5. **High-speed test and known-good-die logistics.** Stacks are tested at die, stack, package and often customer-board level. Test time rises with interface width, height, error management and thermal screening, and custom base dies add functions that a generic memory flow cannot screen.
+6. **Customer allocation.** HBM is reserved years ahead. SK hynix has long-term agreements with 14 customers covering more than half of its 2027 and 2028 capacity.[^S269] Micron reports 29 take-or-pay agreements with about $172 billion of remaining obligations at minimum prices, across all memory products.[^S300]
 
 ## Vendor Comparison By Bottleneck
 
-| Bottleneck | SK hynix position | Samsung position | Micron position |
+| Bottleneck | SK hynix | Samsung | Micron |
 |---|---|---|---|
-| DRAM wafer starts | M15X near-term, Yongin long-term, M17/Cheongju later.[^S064][^S068] | Pyeongtaek expansion, P5 expected online in 2028.[^S067] | Idaho earlier, Clay later, Tongluo tactical, Hiroshima/Japan optionality.[^S072][^S073][^S075] |
-| HBM packaging / test | P&T7 Cheongju, P&T3 existing, MR-MUF process lead.[^S064][^S065] | In-house packaging plus low-voltage TSV/thermal claims; HBM4E/HPB roadmap.[^S038][^S062] | Idaho advanced packaging plan and Singapore HBM assembly contribution in 2027.[^S072][^S074] |
-| Base die / logic | HBM4 base-die details less public, but customer lead is strong.[^S003][^S066] | 4nm HBM4 base die, 2nm HBM5 base-die roadmap, foundry-memory integration.[^S038][^S062] | In-house CMOS base die; HBM4E customer-specific logic-die customization.[^S002][^S059] |
-| Market share / customer pull | 57-61% HBM share range in 2026 reporting; NVIDIA-linked lead.[^S066][^S067] | Recovering from HBM3E lag; HBM4/HBM4E qualification and custom roadmap.[^S038][^S066] | Smaller share but strong HBM4 claims and sold-out 2026 output.[^S059][^S071] |
-| Timing risk | P&T7 late-2027, Yongin ramp 2028-2029, M17 earliest 2029.[^S064][^S065] | P5 2028, custom-HBM 2027, HBM5 not before 2028.[^S038][^S062][^S067] | Idaho/Tongluo/Singapore before Clay; New York later; Hiroshima 2028.[^S072][^S073][^S074][^S067] |
+| HBM revenue share, 3Q26 (Counterpoint) | 44%.[^S277] | 35%.[^S277] | 21%.[^S277] |
+| 2027 share forecast (TrendForce) | 32%, from 45% in 2026.[^S295] | 40%, from 34%.[^S295] | 23%, from 21%.[^S295] |
+| Near-term DRAM wafers | M15X at full capacity by year-end 2026.[^S269] | P4 third cleanroom opened October 2026; line conversions.[^S348] | Tongluo shipments from mid-2027; ID1 first wafers mid-2027.[^S271][^S272] |
+| Next DRAM wafers | Yongin Y1 from February 2027; Y2 from June 2029.[^S361] | P5 first cleanroom expected 1H28.[^S348] | ID2 cleanroom late 2028; Hiroshima output late 2028; Clay 2030.[^S271][^S368] |
+| Packaging and test | P&T6 ramp in 1H27; P&T7 late 2027 to early 2028; Indiana 2H29.[^S355][^S350] | In-house; hybrid-bonding line of about 50 tools planned at Pyeongtaek.[^S364] | Singapore early 2027; Marcy about 2031.[^S368][^S271] |
+| Base die | 12nm for standard HBM4E; 3nm reportedly for custom.[^S282][^S353] | Own 4nm; reported shortage; 2nm for HBM5.[^S344][^S365][^S062] | In-house for HBM4; outside foundry from HBM4E.[^S353] |
+| 2027 commitments | Negotiations finalized.[^S345] | Sold out.[^S346] | Sold out, price and volume fixed.[^S271] |
+| Main exposure | Lower HBM4 pricing under its NVIDIA arrangement.[^S295] | Turning HBM4E and custom samples into volume while base dies are short. | Many simultaneous sites; later U.S. packaging. |
 
-This table also shows why a single "HBM share" number can mislead. SK hynix has the strongest incumbent position and the most obvious HBM supply credibility. Samsung has the most vertically integrated base-die and foundry story. Micron has the most geopolitically diversified expansion map. Each advantage maps to a different bottleneck. The share leader can lose if it lacks enough packaging slots; the integrated supplier can underperform if HBM stack yield lags; the diversified supplier can struggle if construction and tool deployment slip across too many sites.
+Each advantage maps to a different bottleneck. SK hynix has the deepest production record and the most explicit near-term capacity. Samsung has the most available wafer base and an in-house foundry. Micron has the broadest geography and a fixed 2027 book.
 
-## SK hynix: Share Leader Turning Cheongju And Yongin Into HBM Infrastructure
+The same information arranged by year shows why supply stays tight through 2027 and why 2028 is the year to stress-test:
 
-SK hynix enters the 2026-2028 HBM capacity race with the clearest market-share lead. Public reporting in June 2026 said SK hynix held 61% of the global HBM market in 2025, compared with Samsung at 17% and Micron at 21%; the same report attributed SK hynix's valuation surge to HBM demand, NVIDIA exposure, and Samsung's HBM3E yield/qualification problems.[^S066] A separate March 2026 report put SK hynix's HBM share at roughly 57%, showing the direction is more important than a single point estimate: SK hynix is the incumbent HBM share leader.[^S067]
+| Year | Front-end additions relevant to HBM | Back-end additions relevant to HBM |
+|---|---|---|
+| 2026 | M15X to full capacity; Samsung P4 third cleanroom and 1c conversion.[^S269][^S348] | Existing lines; P&T6 conversion under way.[^S355] |
+| 2027 | Yongin Y1 first cleanroom; ID1 first wafers; Tongluo shipments.[^S361][^S271] | Micron Singapore early in the year; P&T6 full operation in 1H27; first P&T7 section late in the year.[^S368][^S355] |
+| 2028 | P5 first cleanroom; Yongin Y1 volume; Hiroshima first output late in the year.[^S348][^S064][^S368] | P&T7 wafer-level packaging; Indiana cleanroom; Micron leased cleanroom in New York.[^S355][^S350][^S271] |
+| 2029–2031 | Yongin Y2; ID2 output; Clay first wafers in 2030.[^S361][^S271] | Indiana mass production; Marcy around 2031; hybrid-bonding volume at Samsung.[^S350][^S271][^S364] |
 
-The incumbent advantage came from continuing to invest through the 2023 memory downturn. The June 2026 market-share report argued that SK hynix maintained HBM investment despite a 2023 operating loss, while Samsung's HBM3E delays cost it major NVIDIA momentum.[^S066] That is the strategic lesson of HBM: the supplier with packaging learning, customer validation, and field history can monetize faster when demand inflects. HBM is not fungible commodity DRAM; it is a qualified subsystem with a long ramp.
+## SK hynix: Leader Defending Share
 
-### Icheon, Cheongju, And The M15X / P&T Axis
+SK hynix built its lead by continuing to invest through the 2023 downturn, while Samsung's HBM3E delays cost it NVIDIA momentum.[^S023] The lead now rests on scale and reliability more than exclusivity. The company began full-scale HBM4 shipments in 3Q26 and expected HBM4 to pass HBM3E in volume and revenue in 4Q26.[^S269] It says HBM4 yield exceeded its plan and that customer requests are more than double what it can supply.[^S345]
 
-SK hynix's corporate base is Icheon, but the HBM capacity story is heavily Cheongju-linked. Public reporting on the July 2026 investment plan said Cheongju historically housed SK hynix's primary 3D NAND fabs, including M11, M12, and M15, and is evolving into a site that also supports HBM stacks because 3D NAND and HBM share elements of advanced packaging capability.[^S064] The same report described M15X as producing actual DRAM dies and P&T3 as performing packaging operations, an important distinction because HBM requires both the front-end die and the back-end stack.[^S064]
+Two factors explain why share is falling anyway. Samsung, which had struggled to qualify HBM3E at NVIDIA, shipped HBM4 in volume, and Micron joined in the second half.[^S277] TrendForce also attributes slightly lower HBM4 pricing at SK hynix to its long-standing arrangements with NVIDIA, which limits revenue growth in 2027 even as volume expands.[^S295] January 2026 reporting put its allocation of NVIDIA's Vera Rubin HBM orders at around 70%.[^S336] A multi-year supply and co-development agreement with NVIDIA is part of the letters of intent the two groups signed in July 2026. The headline value of more than $500 billion also covers AI data centers and should not be read as HBM backlog.[^S366]
 
-The near-term Cheongju milestone is M15X. January 2026 reporting said SK hynix would begin wafer production at M15X in Cheongju in February 2026 while also accelerating a 2027 fab plan by three months.[^S068] The same report framed M15X as part of the response to "tremendous" AI-customer demand and connected the capex plan to HBM ramp needs.[^S068] M15X is not equivalent to an entire new HBM supply chain by itself, but it matters because front-end DRAM dies are the feedstock for higher-stack HBM products.
+### Cheongju: M15X, P&T6 And P&T7
 
-The back-end counterpart is P&T7. January 2026 reporting said SK hynix would invest 19 trillion won, or about $12.9 billion, in a new advanced chip packaging facility in Cheongju, with construction beginning in April 2026 and completion expected in late 2027.[^S065] March 2026 reporting similarly described a $13 billion HBM packaging and testing facility at Cheongju, with construction scheduled to begin the next month and completion targeted for the end of 2027.[^S067] Those two reports are consistent on the role and completion window; the dollar value differs slightly because of exchange rate and rounding.
+M15X is the main source of incremental HBM DRAM in 2026 and 2027. Wafer production was scheduled to begin in February 2026, and the company planned to reach full capacity by year-end.[^S068][^S269] It cited that ramp, together with 1c conversion, for a guided mid-20% sequential rise in DRAM bit shipments in 4Q26.[^S345]
 
-P&T7 is strategically more direct for HBM than a generic wafer fab. HBM output is constrained by stack assembly, TSV handling, known-good-die sorting, underfill/mold flow, thermal verification, and high-speed test. If SK hynix can scale P&T7 on time, it can convert DRAM wafer output from M15X and future fabs into more validated HBM stacks. If P&T7 slips, wafer starts alone will not solve the bottleneck.
+The back end is catching up in two steps. P&T6, converted from the former M8 plant, is reported to reach full-scale operation in the first half of 2027 and could add more than 20,000 wafers per month of HBM processing at full capacity.[^S355] P&T7 is the larger project, a KRW 19 trillion packaging and test plant started in April 2026 with completion targeted for the end of 2027.[^S065] The Bell reports that its wafer-test section is due in October 2027 and its wafer-level packaging lines in February 2028.[^S355] If P&T7 slips, wafers from M15X and Yongin cannot be converted into cubes at the planned rate.
 
-### Yongin: Four-Fab DRAM Megasite
+M17 should no longer be counted as HBM capacity. The July 2026 plan described a KRW 100 trillion Cheongju program that mixed NAND and HBM packaging.[^S064] The board's August approval defines M17 as a NAND fab, with KRW 19.1 trillion committed, construction from February 2027 and a first cleanroom in December 2028.[^S361]
 
-Yongin is SK hynix's long-duration DRAM capacity option. July 2026 reporting said SK hynix planned approximately KRW 600 trillion, or $389.3 billion, for the Yongin Semiconductor Cluster, described as its largest investment commitment and future largest DRAM production site.[^S064] The same report said the first Yongin fab was expected to commence operations in May 2027, with the remaining fabs added sequentially; because a DRAM fab takes roughly one to one-and-a-half years to fully ramp, the first fab's market impact would be more likely in 2028-2029.[^S064] Under the newly announced plan, the four-fab buildout target moved to 2033 rather than the original 2045 timeline.[^S064]
+### Yongin
 
-Earlier January 2026 reporting framed the first Yongin facility as part of a 600 trillion won "Semiconductor Cluster" and said only the first fab would be operational in 2027.[^S068] The two reports differ in currency conversion and detail, but they agree on the broad plan: Yongin is the major front-end DRAM capacity vector, not an immediate 2026 HBM relief valve. For HBM investors, the question is not only when the first fab opens. It is how much of its advanced DRAM output is allocated to HBM4/HBM4E/HBM5 versus server DDR, LPDDR, and other DRAM lines.
+Yongin is the long-duration DRAM site, with a KRW 600 trillion program and a four-fab buildout pulled forward to 2033 from 2045.[^S064] The first fab, Y1, targets its first cleanroom in February 2027; the July plan had put the start of operations in May 2027.[^S361][^S064] A DRAM fab typically takes a year to eighteen months to ramp, so market impact falls in 2028 and 2029.[^S064]
 
-### M17, P&T7, And The Longer Cheongju Expansion
+The second fab, Y2, was approved in August 2026 at KRW 35.2 trillion for HBM and next-generation DRAM. Construction starts in July 2027 and the first cleanroom opens in June 2029.[^S361] SK hynix says it is accelerating shells but will open cleanrooms in phases and match equipment to demand.[^S345] That gives it an option: buildings are committed, while most tool spending can still be delayed if the cycle turns.
 
-SK hynix's July 2026 plan also added a much larger Cheongju expansion layer. The report said SK hynix would invest an additional KRW 100 trillion, or $64 billion, in Cheongju to expand 3D NAND and HBM packaging, including construction of an M17 fab starting next year, with the earliest online timeframe in 2029.[^S064] It described the Cheongju investment as including 3D NAND fabrication, manufacturing equipment installation, and advanced packaging expansion for HBM back-end processing.[^S064]
+### Indiana
 
-This makes Cheongju a hybrid memory campus: NAND front-end, HBM packaging, and DRAM die output via M15X. That hybrid character is important because packaging know-how is transferable across stacked memory classes. It also creates allocation tension: if NAND/HBF-like products later need similar back-end resources, HBM will compete with other high-value stacked-memory products within the same corporate footprint.
+SK hynix broke ground on its West Lafayette packaging plant on August 27, 2026. The cleanroom is due in October 2028 and HBM mass production in the second half of 2029, using DRAM wafers shipped from Korea.[^S350] The investment is about $3.87 billion, supported by up to $458 million in CHIPS grants and $570 million in loans.[^S350][^S273] It provides a U.S. finishing step for American customers and does not change wafer supply.
 
-## Samsung: Requalification Campaign Around Pyeongtaek, HBM4E, And Foundry-Memory Integration
+### HBM4E And Beyond
 
-Samsung's HBM roadmap is a rebound story. It remains one of the world's largest memory suppliers, but public 2026 HBM share estimates put it well behind SK hynix in HBM, with the gap attributed partly to HBM3E yield and customer-qualification delays.[^S066] Samsung's strategic response is to move faster at the HBM4/HBM4E node, use advanced base-die process technology, and exploit its unusual ability to combine DRAM, foundry, and advanced packaging inside one group.
+The December 27 announcement of 8-high HBM4E mass production gave SK hynix the first production claim of the generation.[^S282] Observers read the output as customer samples, and the company had earlier guided to full-scale HBM4E production in 2027.[^S347] It is keeping MR-MUF for HBM4E and says hybrid bonding will not be ready for that generation.[^S336]
+
+## Samsung: Recovery Turning Into Expansion
+
+A year ago Samsung's HBM business was a requalification story. It is now the growth leader. HBM4 sales more than tripled quarter on quarter in 3Q26 and reached 60% of its HBM sales, and management said HBM share had caught up with its overall DRAM share ahead of plan.[^S346] Its DRAM share in the quarter was 37.8%.[^S274]
 
 ### HBM4 And HBM4E Product Roadmap
 
-Samsung's February 2026 HBM4 reporting was aggressive. It said Samsung had begun mass production and first commercial shipments of HBM4, built on sixth-generation 10nm-class DRAM and a 4nm logic base die.[^S038] The reported product reached 11.7 Gb/s, with headroom to 13 Gb/s in some configurations, and up to 3.3 TB/s per stack.[^S038] Reported capacities ranged from 24 GB to 36 GB in 12-layer stacks, with 16-layer versions later enabling up to 48 GB.[^S038] Samsung also claimed about 40% better power efficiency than HBM3E through low-voltage TSV, power-distribution, and thermal changes.[^S038]
+Samsung began HBM4 mass production and commercial shipment on February 12, 2026, with 1c DRAM, a 4nm base die, 11.7 Gb/s operation and up to 3.3 TB/s per stack.[^S152] Starting on its newest DRAM and logic nodes was a risk that paid off. The company says stable yields came without a redesign.[^S152] In June NVIDIA said all three suppliers had passed HBM4 certification for Vera Rubin.[^S023]
 
-The HBM4E/custom-HBM follow-on matters more than the "first shipment" headline. The same February 2026 report said Samsung expected HBM4E sampling later in 2026 and custom HBM samples in 2027.[^S038] June 2026 reporting around Samsung's HBM5 mockup said Samsung had already implemented and verified its Heat Path Block thermal structure on HBM4E, whose first 12-layer samples had begun shipping in May 2026 at 14 Gb/s, scaling to 16 Gb/s and 3.6 TB/s per stack.[^S062] This positions HBM4E as Samsung's attempt to leap from qualification laggard to high-performance custom-memory supplier.
+HBM4E followed quickly. Samsung shipped 12-high 48 GB samples in May 2026 at 14 Gb/s, scalable to 16 Gb/s, and plans 8-high 32 GB and 16-high 64 GB versions.[^S344] Company guidance is mass production in 1H27 and volume in 2H27; Seoul Economic Daily reports a March start.[^S346][^S348] Hankyung reported that NVIDIA qualification of the 12-high part finished in late September, which Samsung would not confirm.[^S348] The commercial question is whether customers still want the 12-high version in volume when several are evaluating 8-high.
 
-The risk is that product claims must still convert into platform allocation. January 2026 reporting said Samsung and NVIDIA were expected to integrate Samsung HBM4 into Vera Rubin hardware, but that was framed as a report about cooperation and synchronized timelines rather than a public audited production database.[^S069] By June 2026, a separate report said NVIDIA CEO Jensen Huang had confirmed Samsung, SK hynix, and Micron all passed HBM4 certification for Vera Rubin, and that Samsung had shipped the first 12-layer HBM4E samples on May 29.[^S066] Those claims point to Samsung being back in the HBM4 qualification conversation, but not necessarily to equal share.
+Industry estimates cited in the Korean press have Samsung's HBM wafer input rising from about 180,000 per month in 2026 to about 250,000 in 2027, with HBM4-family parts going from about 40% to 80% of its HBM shipments.[^S365] Another estimate puts HBM DRAM capacity near 200,000 wafers per month in 4Q26, rising to 300,000 in 2028.[^S348] The two differ in definition and neither is a company figure.
 
-### Pyeongtaek P4/P5 And DRAM Capacity
+### Pyeongtaek P4 And P5
 
-Samsung's Pyeongtaek campus is the core memory capacity lever. March 2026 reporting said Samsung was expanding DRAM capacity at Pyeongtaek, with its P5 facility expected online by 2028.[^S067] This is slower than near-term HBM4 product claims because P5 is a fab-capacity milestone, not a finished HBM-stack shipment. It matters for HBM5 and later HBM4E because Samsung needs both leading-edge DRAM wafer starts and HBM back-end capacity to recover share.
+P4 supplies the near-term increase. Samsung opened the third cleanroom there in October 2026 to add DRAM capacity for HBM.[^S348] P5 is the next step: its first cleanroom is under construction, with operation expected in the first half of 2028.[^S348] That is consistent with March 2026 reporting that placed P5 online by 2028.[^S067] Samsung also reportedly plans to dedicate part of P5 to base-die manufacturing, which was not in the original plan.[^S365]
 
-The user-provided task list referenced Pyeongtaek P4/P5 and a cleanroom pull-in to Q3 2026. I did not find a reliable public source in this pass that directly confirmed "cleanroom pulled to Q3 2026" with enough specificity to cite. The sourced statement currently safe to include is narrower: Samsung is expanding DRAM at Pyeongtaek and P5 is expected online by 2028, according to March 18, 2026 reporting.[^S067] If later official or Korean trade-press sourcing confirms the Q3 2026 cleanroom detail, this file should be refreshed rather than relying on an uncited internal assumption.
+Hybrid bonding is being installed ahead of need. Samsung is preparing a line of about 50 die-to-wafer bonders at Pyeongtaek with Besi as preferred supplier, though the order was not final in July and large-scale production is expected in 2029 or 2030.[^S364]
 
-### Taylor, Texas: Foundry Relevance To HBM Base Dies
+### Foundry, Taylor And The Base-Die Constraint
 
-Samsung's Taylor, Texas fab is not an HBM DRAM fab, but it matters to Samsung's HBM strategy because HBM4/HBM5 base dies are logic products and Samsung is positioning advanced logic/foundry process integration as an HBM differentiator. April 30, 2026 local reporting said Samsung held a private tooling-installation ceremony on April 24, 2026 for its $17 billion Taylor facility, with Samsung reiterating a target for the first phase to be operational by the end of 2026 and a second fabrication facility expected to begin production in 2027.[^S070]
+Samsung's structural argument is that one company can make DRAM dies, base dies and packages. HBM4 supported it: 4nm base-die sales were one driver of foundry revenue growth in 3Q26.[^S346] The same success has created a shortage. Memory-division demand is projected to double to about 30,000 4nm-equivalent wafers per month in 2027, and Samsung is considering capacity at Giheung, P5 and Taylor's second fab.[^S365]
 
-The Taylor link should be handled carefully. It does not mean Taylor will build HBM base dies or HBM stacks unless Samsung says so directly. The roadmap relevance is organizational: Samsung can offer memory customers a story in which DRAM core dies, base dies, thermal design, advanced nodes, and customer ASIC relationships are internally coordinated. Samsung's HBM5 mockup reporting reinforces that point because Samsung confirmed HBM5's base die would use its in-house 2nm process, down from 4nm for HBM4/HBM4E.[^S062] Whether that becomes a share advantage depends on yield, customer trust, and package capacity.
+Taylor should not be counted as near-term HBM capacity. The first fab has begun cleanroom operation, tool installation and wafer input for line setup, and is due to start operating in 2027.[^S346][^S270] That is later than the end-2026 target reiterated in April.[^S070] The second fab is tentatively linked to HBM5 base dies, which places it near the end of the decade.[^S365]
 
-## Micron: Geographic Optionality And A Fast HBM4 Push
+Custom HBM tests how far integration extends. Samsung plans custom samples in 2027 and is reported to be developing one for Meta on a 2nm base die.[^S152][^S365] For NVIDIA's NVHBM, however, it has reportedly been asked to use TSMC's 3nm process, with its own 2nm as a fallback.[^S365]
 
-Micron's HBM roadmap is geographically the broadest. It has Boise/Idaho, Clay/New York, Hiroshima/Japan, Tongluo/Taiwan, Singapore, and existing global manufacturing sites in the capacity story. That footprint is strategically useful because HBM customers want supply-chain resilience, but it also creates execution complexity: multiple countries, permitting regimes, equipment queues, labor markets, and infrastructure constraints.
+## Micron: Full 2027 Book, Broad Construction Program
 
-### HBM4 Product Position
+Micron's HBM share has held near 21% in 2026 while the market expanded.[^S277] It expects industry HBM revenue to triple in 2027 to nearly $200 billion and is sold out for the year.[^S271] TrendForce places its price quotes at the higher end of the market range.[^S295]
 
-Micron's product claims are unusually strong for a vendor that historically had less HBM share than SK hynix. October 2025 reporting said Micron's HBM4 samples achieved more than 2.8 TB/s per stack and pin speeds above 11 Gb/s, above the cited JEDEC HBM4 baseline of 2 TB/s and 8 Gb/s.[^S002] March 2026 reporting said Micron entered high-volume production of 36 GB 12-high HBM4 for NVIDIA Vera Rubin, with more than 2.8 TB/s bandwidth, a 2.3x bandwidth improvement, and more than 20% better power efficiency versus Micron HBM3E at the same 36 GB 12-high configuration.[^S059] It also said Micron had shipped 48 GB 16-high HBM4 samples.[^S059]
+### Product Position
 
-Micron's commercial problem is scale. June 2026 reporting said Micron's HBM production was sold out through 2026 and that it could satisfy only about 50% to 66% of customer demand, while also noting that the three major suppliers controlled the HBM market.[^S071] That is a high-quality problem, but it means product leadership must be turned into wafer and stack capacity.
+Micron's volume HBM4 is a 36 GB 12-high part at more than 2.8 TB/s, built on 1-beta DRAM and designed for Vera Rubin, with 48 GB 16-high samples also shipped.[^S159][^S158] HBM4 should pass HBM3E in Micron's bits in early 2027.[^S271] HBM4E is sampling to multiple customers with 1-gamma, 32 Gb dies and an outside foundry base die, at up to 16 Gb/s.[^S271]
 
-### Boise ID1/ID2 And Idaho Packaging
+Custom work is the notable change since mid-2026. Micron is developing NVHBM with NVIDIA and has signed a first custom HBM5 program with another large customer.[^S271] These programs take several years of joint engineering, and they give a third-ranked supplier an entry point that depends less on past share.
 
-Idaho is Micron's domestic capacity and packaging acceleration story. November 2025 reporting said Micron was accelerating Idaho projects, including ID2, and reallocating roughly $1.2 billion of CHIPS Act funding from New York to Idaho, reducing Clay's share from $4.6 billion to $3.4 billion.[^S072] The report said the two Idaho facilities, one existing and one newly planned, would be completed ahead of the Clay fabs and that prioritization of ID2 should positively affect Micron's U.S. HBM output because Micron intended to build advanced packaging for HBM and other stacked memories in Idaho.[^S072]
+### Asia: Tongluo, Singapore And Hiroshima
 
-March 2026 reporting from MarketWatch said Micron CEO Sanjay Mehrotra expected initial wafer output at the first Idaho-based fab in mid-2027, had started preparing for a second Idaho fab, and was planning around sites in New York and Japan.[^S075] The timing is important: Idaho is the earliest major U.S. wafer-capacity addition in Micron's public roadmap and is directly tied to HBM packaging ambitions. It is still not instant supply for 2026, but it is closer than the full New York buildout.
+Asia delivers first. Micron closed the $1.8 billion Tongluo purchase in March 2026 and expects meaningful product shipments in mid-2027, earlier than the second-half 2027 date given at signing.[^S272][^S073] The site came with a 300,000-square-foot cleanroom and no production tools.[^S076]
 
-### Clay, New York Megafab
+The Singapore HBM packaging plant is the direct near-term HBM lever, with initial output in early 2027 and cleanroom preparation ahead of plan in September.[^S368] The separate Singapore NAND fab starts output in the second half of 2028 and should not be counted toward HBM.[^S368]
 
-Micron's Clay, New York campus is the long-duration U.S. DRAM capacity option. November 2025 reporting on Micron's Environmental Impact Statement said construction for Fab 1 would begin in late 2026, after site preparation beginning in late 2025, with construction lasting into the second half of 2028 or early 2029.[^S072] The report noted that Micron believed it could partly equip Fab 1 in three quarters and begin operations in Q1 2029, while the more conservative expectation was DRAM production around 2030 because full equipment installation usually takes 12 to 24 months.[^S072] The same source pinned Fab 2 construction to the second half of 2028, Fab 3 to the second half of 2033, and Fab 4 to the first half of 2039, with the full Clay campus built and ramped by 2045.[^S072]
+Hiroshima has moved from plan to construction. Micron broke ground on the DRAM expansion in the summer of 2026 and expects initial output in late 2028.[^S368] Earlier reporting valued the project at $9.6 billion.[^S067] It serves HBM4E and HBM5 rather than 2027 demand.
 
-Clay is therefore strategic but not a 2026-2027 HBM relief valve. It supports Micron's goal of producing a large share of DRAM in the United States and gives hyperscalers a domestic-memory narrative. For HBM, however, the near-term bottleneck is more likely Idaho, Taiwan, Singapore assembly, Hiroshima, and packaging/test capacity.
+### United States: Idaho And New York
 
-### Hiroshima, Taiwan, And Singapore
+Idaho is the first U.S. wafer increment. Tools began moving into ID1 in the quarter to December 3, 2026, with first wafers in mid-2027.[^S271] ID2 deserves closer reading: in September Micron guided to wafer output in late 2028, and in December it guided to cleanroom readiness in late 2028.[^S368][^S271] Cleanroom readiness normally precedes output by several quarters, so the later wording implies ID2 supply in 2029.
 
-Micron's Japan roadmap is relevant because March 2026 reporting said Micron was planning a $9.6 billion HBM facility in Hiroshima, but initial output was not expected until 2028.[^S067] The same March 2026 report placed Samsung P5 and Micron Hiroshima in the same "not before 2028" HBM-expansion bucket.[^S067] That means Hiroshima is part of Micron's HBM4E/HBM5 capacity path rather than an immediate 2026 fix.
+The New York plan now has two sites. Clay, the wafer fab, targets first wafers in 2030.[^S271] Marcy is the new advanced-packaging site: a $25 billion investment that will support HBM, vHBM and edge inference memory from about 2031, with development in a leased Wolfspeed cleanroom from 2028.[^S271] This settles the location of the U.S. packaging commitment, which 2025 reporting had associated with Idaho.[^S072]
 
-Taiwan gives Micron a faster, more tactical DRAM-capacity option. January 2026 reporting said Micron would buy PSMC's P5 fab in Tongluo, Taiwan for $1.8 billion to boost DRAM output, with closing expected in the second half of 2026 and meaningful DRAM wafer output in the second half of 2027.[^S073] A March 2026 report said Micron had completed the acquisition of the Tongluo P5 site from Powerchip and was working to expand global DRAM manufacturing.[^S075] Another January 2026 report said the deal included a 300,000-square-foot 300 mm wafer cleanroom but no existing production equipment, so Micron would need a multi-phase tool deployment plan.[^S076] The sources differ on "signed/expected close" versus "completed" because they are separated by about two months; the file records both as timeline progression rather than conflict.
+The geographic spread helps customers that want supply resilience and U.S. content. It also means more than half a dozen simultaneous projects while equipment lead times lengthen, which Micron itself flags.[^S271] Capital spending was guided to about $24 billion for the first half of fiscal 2027.[^S272]
 
-Singapore is a two-part story: NAND wafer capacity and HBM assembly. January 2026 reporting said Micron began construction of Fab 10B in Singapore, a roughly $24 billion project over more than a decade, with 700,000 square feet of cleanroom and initial 3D NAND wafer output in the second half of 2028.[^S074] The same report said Micron was also constructing an HBM assembly plant in Singapore and that this HBM packaging operation remained on track to contribute materially to Micron's HBM output in calendar 2027.[^S074] This distinction is critical: Fab 10B itself is NAND, while the HBM assembly plant is the direct HBM capacity lever.
+## Contracts And Capital Discipline
+
+The financing of this build-out differs from past DRAM cycles because customers carry part of the risk. SK hynix's agreements typically run five years, move price inside an agreed band and include safeguards such as deposits.[^S269][^S345] Micron's agreements are take-or-pay with $41 billion of customer financial commitments.[^S300] Samsung's HBM volume for 2027 is sold at agreed prices.[^S346]
+
+Those terms change how capacity announcements should be read. SK hynix expects 2027 capital spending to rise significantly to equip Yongin and extend 1c DRAM, while committing about KRW 100 trillion to shareholder returns for 2026.[^S345][^S269] A supplier that can do both is funding expansion from contracted cash flow. The test comes in 2028 and beyond, when volumes outside the agreements meet new wafer capacity. SK hynix intends to keep agreement coverage near half of capacity, which leaves the other half exposed to market prices.[^S345]
+
+HBM margins also need context. HBM earned less than conventional DRAM in 2026: one brokerage estimate puts it at 8.4% of SK hynix's operating profit and another at 7% of Samsung's.[^S360] The same estimates have SK hynix's HBM profit more than tripling in 2027 to 16.4% of the total.[^S360] Supplier share gains in 2027 therefore carry more earnings weight than they did in 2026.
+
+## 2027 Outlook
+
+Demand and price assumptions for 2027 are unusually consistent with each other. TrendForce expects HBM bit shipments to grow 50–60% and blended price to rise 121%.[^S349][^S297] Multiplied together they imply revenue growth of about 3.3 to 3.5 times, close to Micron's expectation that the market triples.[^S271] Because volumes and prices are largely contracted, the uncertainty in 2027 lies in execution and mix more than in demand.
+
+| Supplier | What must go right in 2027 | What would change the forecast |
+|---|---|---|
+| SK hynix | P&T6 ramps in 1H27; HBM4 yield holds; HBM4E converts to volume in 2H27. | Better pricing on non-NVIDIA volume would lift revenue share; a delay in Rubin Ultra would hurt most here. |
+| Samsung | HBM4E mass production by mid-year; base-die supply doubles; HBM3E continues for Google. | A base-die shortfall caps cubes even if DRAM is available. |
+| Micron | Singapore output early in the year; HBM4 crossover; HBM4E volume late in the year. | Faster Singapore ramp raises supply; any foundry delay on base dies slows HBM4E. |
+
+Stack height is the main mix variable. If more customers settle on 8-high, each supplier ships more cubes for the same DRAM output and needs more base dies, bonding passes and test time. SK hynix says it has planned for that load.[^S345] Samsung is the most exposed on base dies, because its shortage was forecast before any broad move to 8-high.[^S365] Micron's reliance on an outside foundry from HBM4E means its exposure is to a supplier's allocation.[^S353] TrendForce expects 8-high to sell at a 10–20% per-gigabit premium over 12-high in 2027, which offsets part of the added cost.[^S297]
+
+Risks sit outside the HBM contracts. TrendForce cut its 2027 AI server shipment forecast to 28–29% growth.[^S296] It also expects conventional DRAM contract prices to flatten in 2H27 and fall from 1Q28, with a bear case from 4Q27.[^S294] That matters for HBM because 2028 terms will be negotiated during 2027. Customer mix is changing too: Omdia estimates NVIDIA's share of HBM demand falling from 71% in 2025 to 57% in 2026 and 43% in 2027, as Google, AMD and other buyers grow.[^S362] Broader demand reduces dependence on one platform and multiplies the number of qualifications each supplier must pass.
 
 ## Comparative Read-Through
 
-The vendor roadmaps show three different strategies. SK hynix is defending leadership by pairing share, customer momentum, M15X wafer output, P&T7 packaging, and the Yongin DRAM megasite. Samsung is trying to use HBM4/HBM4E performance claims, custom-HBM sampling, Pyeongtaek capacity, and foundry-memory integration to repair its HBM share position. Micron is using HBM4 performance, U.S. reshoring, Taiwan acquisition, Singapore assembly, and Japan expansion to turn a smaller share base into a broader supply platform.
+Timing remains the investable point. Announced capacity between now and the end of 2027 is mostly conversion, tool fill and packaging. Large new wafer volume arrives in 2028 and 2029, when TrendForce's base case has conventional prices falling.[^S294] SK hynix and Samsung have both said they will finish cleanrooms early and fit tools to demand.[^S345][^S346] That approach lowers the risk of overbuilding, and it also means supply can respond faster in the next cycle than it did in this one.
 
-The timing mismatch is the investable point. HBM demand is immediate, but most meaningful new wafer capacity arrives in 2027-2030 and many greenfield projects matter only after 2028. SK hynix P&T7's late-2027 completion helps packaging, but Yongin's first fab affects the market mostly in 2028-2029.[^S064][^S065] Samsung P5 is expected online in 2028.[^S067] Micron's Tongluo site may deliver meaningful DRAM wafer output in late 2027, Singapore HBM assembly can contribute in 2027, Hiroshima is expected around 2028, and New York DRAM is mostly a 2029-2030+ story.[^S073][^S074][^S067][^S072]
+HBM capex continues to tighten conventional DRAM. April 2026 reporting already described suppliers moving capacity and engineering toward AI memory at the expense of other products.[^S077] Higher trade ratios extend the effect, and Micron expects HBM growth to hold back DRAM bit supply in both 2027 and 2028.[^S271]
 
-This is why memory shortages can persist even during record capex. A 2026 fab announcement does not produce 2026 HBM stacks. Equipment lead times, labor availability, cleanroom readiness, tool qualification, DRAM yield, TSV stack yield, package test, thermal data, and customer validation all sit between capex and revenue. The path from "announced fab" to "qualified HBM stack in an NVIDIA/AMD/Google system" is a multi-year chain.
-
-Another read-through is that HBM capex can worsen the non-HBM memory cycle in the short run. The same DRAM engineering talent, wafer allocations, and capital budgets that go into HBM4 can be unavailable for conventional DRAM. April 2026 reporting described HBM demand spilling into broader DRAM shortages as suppliers shifted manufacturing capacity, engineering resources, and investment toward high-margin AI memory products.[^S077] That helps explain why PC, smartphone, and server buyers can face rising DDR prices even while memory makers are announcing record capex. The new money is not necessarily directed at the products whose prices consumers see first.
-
-There is also an underappreciated infrastructure bottleneck. March 2026 reporting on Micron's Singapore expansion said the $24 billion project could require 400 to 500 power transformers, more than double the typical 100 to 150 for a standard wafer fab, and that semiconductor projects were competing with AI data centers and grid expansion for the same heavy-electrical equipment.[^S078] The report focused on Singapore, but the lesson applies across the vendor roadmaps. Electricity, water, substations, transformers, skilled trades, and tool-installation teams can all become schedule constraints. Memory capex is not only lithography and etch; it is a regional infrastructure project.
+Infrastructure is the slower constraint. Micron's Singapore NAND project alone could need 400 to 500 power transformers against 100 to 150 for a typical fab.[^S078] Power, water, skilled trades and tool-installation crews can delay fabs whose equipment is already ordered.
 
 ## Watch Items
 
-For SK hynix, watch P&T7 construction execution, M15X yield, Yongin first-fab ramp, HBM4/HBM4E customer allocation, and whether the company can maintain HBM share as Samsung and Micron pass HBM4 qualification. The share-leader risk is not only technical; it is customer concentration. A very large NVIDIA exposure is excellent in shortage conditions but can create negotiating pressure if second sources become more credible.
+**SK hynix**
+- First Yongin cleanroom in February 2027 and the pace of tool move-in after it.
+- P&T6 output in 1H27 and the P&T7 completion sequence.
+- Commercial HBM4E shipments and the 8-high versus 12-high mix.
+- Pricing on non-NVIDIA HBM4, which determines whether revenue share falls as far as TrendForce expects.
 
-For Samsung, watch whether HBM4E samples translate into volume allocations, whether Pyeongtaek capacity appears on schedule, whether the custom-HBM 2027 plan gains named customers, and whether Taylor/foundry integration becomes a practical base-die advantage rather than a marketing narrative. Samsung's unique strength is vertical integration; its weakness is that HBM customers judge delivered qualified capacity, not theoretical internal capability.
+**Samsung**
+- HBM4E mass production against the reported March 2027 date and the official 1H27 window.
+- Base-die capacity additions at Giheung and P5.
+- A named custom-HBM customer and the foundry used for it.
+- P5 cleanroom readiness in 1H28 and whether the hybrid-bonder order is finalized.
 
-For Micron, watch Idaho ID1/ID2 timing, the Idaho HBM packaging plan, Tongluo tool deployment, Singapore HBM assembly in 2027, Hiroshima timing, and the New York EIS timeline. Micron has a strong HBM4 product story, but the roadmap test is whether it can lift share without overextending geographically. Its most important near-term capacity levers are probably Idaho, Tongluo, and Singapore assembly; New York is strategically important but later.
+**Micron**
+- First output from the Singapore HBM plant in early 2027.
+- ID1 first wafers in mid-2027 and any further change in ID2 wording.
+- NVHBM milestones and the identity of the custom HBM5 customer.
+- Tongluo qualification for customer shipments.
 
-The bottom line is that HBM is becoming a capital-allocation filter across the memory oligopoly. The winner is not simply the vendor with the highest bandwidth claim. The winner is the vendor that can synchronize leading-edge DRAM nodes, base-die logic, TSV stacking, thermal design, advanced packaging, high-speed test, and customer qualification at the exact cadence of AI accelerator platforms.
+**Policy**
+- Export-control legislation passed by Congress in December 2026 includes thermocompression bonders, TSV tools and hybrid bonders in its equipment scope. It had not been confirmed as law at the evidence cut-off.[^S289][^S290] The HBM lines described here are in Korea, Taiwan, Japan, Singapore and the United States, so the direct effect falls on Chinese HBM entrants and on tool vendors.
+- The 2026 annual U.S. licenses covering tool shipments to Samsung's and SK hynix's China fabs were granted for one year; disruption there would tighten conventional DRAM and NAND and compete for the same engineering resources.[^S265]
 
 ## Sources
 
-[^S002]: Micron takes the HBM lead with fastest ever HBM4 memory with a 2.8TB/s bandwidth, TechRadar, published 2025-10-02, https://www.techradar.com/pro/micron-takes-the-hbm-lead-with-fastest-ever-hbm4-memory-with-a-2-8tb-s-bandwidth-putting-it-ahead-of-samsung-and-sk-hynix
-[^S003]: SK hynix completes development of next-gen HBM4, Tom's Hardware, published 2025-09-12, https://www.tomshardware.com/pc-components/dram/sk-hynix-completes-development-of-hbm4-2-048-bit-interface-and-10-gt-s-speeds-promised
-[^S038]: Samsung says it took the leap with HBM4, TechRadar, published 2026-02-13, https://www.techradar.com/pro/samsung-says-it-took-the-leap-with-hbm4-as-it-starts-shipping-faster-ai-memory-built-on-advanced-process-nodes
-[^S059]: Micron enters high-volume production of HBM4 for Nvidia Vera Rubin, Tom's Hardware, published 2026-03-16, https://www.tomshardware.com/pc-components/dram/micron-enters-high-volume-production-of-hbm4-for-nvidia-vera-rubin
 [^S062]: Samsung shows first HBM5 mockup with Heat Path Block cooling, Tom's Hardware, published 2026-06-03, https://www.tomshardware.com/tech-industry/semiconductors/samsung-shows-first-hbm5-mockup-at-computex-with-heat-path-block-cooling
 [^S064]: SK hynix to invest $712.5 billion in South Korean operations, Tom's Hardware, published 2026-07-02, https://www.tomshardware.com/pc-components/dram/sk-hynix-to-invest-usd712-5-billion-in-south-korean-operations-cheongju-nand-expansion-yongin-semiconductor-cluster-for-dram-detailed
 [^S065]: SK hynix announces nearly $13 billion AI packaging facility, PC Gamer, published 2026-01-13, https://www.pcgamer.com/hardware/memory/in-a-bid-to-meet-the-memory-supply-crisis-head-on-sk-hynix-announces-it-will-invest-nearly-usd13-billion-into-fresh-ai-packaging-facility/
-[^S066]: SK hynix passes Samsung as South Korea's most valuable company, Tom's Hardware, published 2026-06-23, https://www.tomshardware.com/tech-industry/sk-hynix-passes-samsung-as-south-koreas-most-valuable-company-on-hbm-demand
+[^S023]: SK hynix passes Samsung as South Korea's most valuable company, Tom's Hardware, published 2026-06-23, https://www.tomshardware.com/tech-industry/sk-hynix-passes-samsung-as-south-koreas-most-valuable-company-on-hbm-demand
 [^S067]: SK Group chairman says memory chip shortage will last until 2030, Tom's Hardware, published 2026-03-18, https://www.tomshardware.com/pc-components/dram/sk-group-chairman-says-memory-chip-shortage-will-last-until-2030
 [^S068]: SK hynix accelerates 2027 fab plans and starts M15X wafer production, PC Gamer, published 2026-01/02, exact day not captured in accessed search result, https://www.pcgamer.com/hardware/memory/to-meet-tremendous-and-humongous-demand-from-ai-customers-sk-hynix-accelerates-2027-fab-plans-by-three-months-with-an-even-fresher-fab-beginning-wafer-production-next-month/
-[^S069]: Samsung and Nvidia expected to integrate HBM4 into Vera Rubin hardware, TechRadar, published 2026-01-28, https://www.techradar.com/pro/security/now-thats-a-team-up-samsung-and-nvidia-expected-to-join-forces-to-feature-revolutionary-nbm4-memory-modules-in-upcoming-vera-rubin-hardware
 [^S070]: Samsung inches closer to opening $17B Taylor, Texas chip factory, MySA, published 2026-04-30, https://www.mysanantonio.com/business/article/samsung-chip-factory-taylor-texas-22232085.php
-[^S071]: The extraordinary rise of chipmaker Micron, The Times, published 2026-06-28, https://www.thetimes.com/business/technology/article/micron-semiconductor-ai-stock-volatile-7ftpl8v2j
 [^S072]: Micron says New York fabs remain on revised timeline and accelerates Idaho, Tom's Hardware, published 2025-11-11, https://www.tomshardware.com/pc-components/dram/microns-new-york-chipmaking-fabs-by-five-years-but-accelerates-second-fab-in-idaho-and-reallocates-chips-act-funding
 [^S073]: Micron to buy Taiwanese chip fab for $1.8 billion, Investor's Business Daily, published 2026-01-20, https://www.investors.com/news/technology/micron-to-buy-taiwanese-chip-fab-1-8-billion-ai-demand-dram/
-[^S074]: Micron starts building new 3D NAND fab in Singapore, Tom's Hardware, published 2026-01-28, https://www.tomshardware.com/pc-components/ssds/micron-starts-building-new-3d-nand-fab-in-singapore-fab-10b-promises-to-more-than-double-the-companys-local-flash-production-capacity
-[^S075]: Micron addresses unprecedented supply-demand gap, MarketWatch, published 2026-03-18, https://www.marketwatch.com/livecoverage/micron-earnings-stock-results-guidance-outlook-ai/card/how-micron-is-addressing-an-unprecedented-gap-between-supply-and-demand-26hFYtadkXv7sMx4XVO0
 [^S076]: Micron signs deal to acquire PSMC Tongluo foundry, PC Gamer, published 2026-01-19, https://www.pcgamer.com/hardware/memory/micron-signs-a-deal-to-acquire-a-chip-foundry-in-taiwan-for-usd1-8-billion-though-it-wont-make-a-dent-in-the-memory-supply-crisis-until-2027-at-the-earliest/
 [^S077]: Samsung and SK hynix warn AI-driven memory shortages could last until 2027 and beyond, Tom's Hardware, published 2026-04-30, https://www.tomshardware.com/tech-industry/artificial-intelligence/samsung-and-sk-hynix-warn-ai-driven-memory-shortages-could-last-until-2027-and-beyond-as-hbm-demand-explodes-customers-already-reserving-supply-years-ahead-while-the-wider-dram-market-begins-to-tighten
 [^S078]: Micron's $24 billion Singapore fab could need 500 transformers, Tom's Hardware, published 2026-03-25, https://www.tomshardware.com/pc-components/dram/microns-24-billion-singapore-fab-could-need-500-transformers
+[^S152]: Samsung Electronics begins mass production and shipment of HBM4, Samsung Newsroom Korea, published 2026-02-12, https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%84%B8%EA%B3%84-%EC%B5%9C%EC%B4%88-%EC%97%85%EA%B3%84-%EC%B5%9C%EA%B3%A0-%EC%84%B1%EB%8A%A5%EC%9D%98-hbm4-%EC%96%91%EC%82%B0-%EC%B6%9C%ED%95%98
+[^S158]: Micron Technology, Inc. Reports Record Results for the Third Quarter of Fiscal 2026, Micron Investor Relations, published 2026-06-24, https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-third-quarter
+[^S159]: Micron in High-Volume Production of HBM4 Designed for NVIDIA Vera Rubin, PCIe Gen6 SSD and SOCAMM2, Micron Investor Relations, published 2026-03-16, https://investors.micron.com/news-releases/news-release-details/micron-high-volume-production-hbm4-designed-nvidia-vera-rubin
+[^S265]: U.S. grants Samsung and SK hynix 2026 licenses for chipmaking tool shipments to China, Tom's Hardware, published 2025-12-30, https://www.tomshardware.com/tech-industry/us-grants-samsung-and-sk-hynix-2026-licenses-for-chipmaking-tool-shipments-to-china
+[^S269]: SK hynix Announces 3Q26 Financial Results, SK hynix via PR Newswire, published 2026-10-27, https://www.prnewswire.com/news-releases/sk-hynix-announces-3q26-financial-results-302921407.html
+[^S270]: Samsung Electronics Announces Third Quarter 2026 Results, Samsung Global Newsroom, published 2026-10-29, https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results
+[^S271]: Micron FQ1 2027 Financial Results presentation, Micron Technology, published 2026-12-17, https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf
+[^S272]: Micron Technology Form 10-Q for the quarter ended December 3, 2026, U.S. SEC, dated 2026-12-17, https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000044/mu-20261203.htm
+[^S273]: SK hynix draft registration statement (Form DRS/A), U.S. SEC, submitted 2026-06-11, https://www.sec.gov/Archives/edgar/data/0002120882/000119312526266801/filename1.htm
+[^S274]: Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, TrendForce, published 2026-12-01, https://www.trendforce.com/presscenter/news/20261201-13333.html
+[^S277]: Gap between SK, Samsung in HBM market share narrows to single digits (Counterpoint data), The Korea Times, published 2026-12-13, https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits
+[^S282]: SK hynix Completes Development and Begins Mass Production of HBM4E, SK hynix Newsroom, published 2026-12-27, https://news.skhynix.com/en/mass-production-hbm4e/
+[^S289]: The Export Controls Modernization Act Passes Congress, Baker McKenzie, published 2026-12-24, https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more/
+[^S290]: Trump says he won't sign chip export control bill but will let it become law, ABC News, published 2026-12-28, https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507
+[^S294]: Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, TrendForce, published 2026-11-27, https://www.trendforce.com/presscenter/news/20261127-13327.html
+[^S295]: Samsung Poised to Reclaim HBM Revenue Leadership in 2027, TrendForce, published 2026-12-24, https://www.trendforce.com/presscenter/news/20261224-13372.html
+[^S296]: 2027 AI Server Shipment Growth Forecast Cut to 28–29%, TrendForce, published 2026-12-23, https://www.trendforce.com/presscenter/news/20261223-13370.html
+[^S297]: HBM4 Memory Price Forecast: TrendForce Sees $3 to $5.50 Per Gigabit Next Year, Tech Times, published 2026-11-18, https://www.techtimes.com/articles/331031/20261118/hbm4-memory-price-forecast-trendforce-sees-3-550-per-gigabit-next-year-205-now.htm
+[^S300]: Micron Q1 FY 2027 Earnings: $172B Backlog, Futurum Group, published 2026-12-18, https://futurumgroup.com/insights/micron-q1-fy-2027-contracted-backlog-reaches-172-billion/
+[^S344]: Samsung Electronics Begins Shipment of Industry-First HBM4E Samples, Samsung Global Newsroom, published 2026-05-29, https://news.samsung.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples
+[^S345]: SK hynix Q3 2026 Earnings Call Transcript, The Motley Fool, published 2026-10-28, https://www.fool.com/earnings/call-transcripts/2026/10/28/sk-hynix-skhy-q3-2026-earnings-call-transcript/
+[^S346]: Samsung Electronics Q3 2026 Earnings Call Transcript, ROIC AI, published 2026-10-29, https://www.roic.ai/quote/KRX-005930/transcripts/2026-year/3-quarter
+[^S347]: SK hynix Hits HBM4E Mass Production Milestone, Betting on 8-High over 12-High as NVIDIA Demand Reportedly Shifts, TrendForce News, published 2026-12-28, https://www.trendforce.com/news/2026/12/28/news-sk-hynix-hits-hbm4e-mass-production-milestone-betting-on-8-high-over-12-high-as-nvidia-demand-reportedly-shifts/
+[^S348]: Samsung reportedly fast-tracks 48GB HBM4E to March 2027, Tom's Hardware, published 2026-12-15, https://www.tomshardware.com/pc-components/dram/samsung-reportedly-fast-tracks-48gb-hbm4e-to-march-2027-second-straight-head-start-over-sk-hynix-despite-nvidias-reported-rubin-ultra-cuts
+[^S349]: DRAM Supply to Remain Tight in 2027, Prompting NVIDIA to Lower HBM Configurations for Rubin Ultra, TrendForce via DRAMeXchange, published 2026-08-04, https://www.dramexchange.com/WeeklyResearch/Post/2/12789.html
+[^S350]: 'Made in USA' HBM: SK hynix to Start Output in 2029, Seoul Economic Daily, published 2026-08-28, https://en.sedaily.com/international/2026/08/28/made-in-usa-hbm-sk-hynix-to-start-output-in-2029
+[^S353]: NVIDIA's NVHBM Reshapes Base Die Strategies: How Micron, Samsung Are Bringing TSMC Into the Fold, TrendForce News, published 2026-10-09, https://www.trendforce.com/news/2026/10/09/news-nvidias-nvhbm-reshapes-memory-makers-base-die-strategies-as-micron-samsung-turn-to-external-foundries/
+[^S355]: SK hynix Reportedly Plans New HBM4 Equipment Orders, with P&T6 in Focus Despite NVIDIA Uncertainty, TrendForce News, published 2026-11-16, https://www.trendforce.com/news/2026/11/16/news-sk-hynix-reportedly-plans-new-hbm4-equipment-orders-with-pt6-in-focus-despite-nvidia-uncertainty/
+[^S360]: HBM Profit Share at Samsung, SK hynix Reportedly to Fall Below 10% in 2026: Will 2027 Mark a Turning Point?, TrendForce News, published 2026-12-22, https://www.trendforce.com/news/2026/12/22/news-hbm-profit-share-at-samsung-and-sk-hynix-reportedly-to-fall-below-10-in-2026-will-2027-mark-a-turning-point
+[^S361]: SK hynix to Invest 54.3 Trillion Won in New Semiconductor Fabs, The Elec, published 2026-08-10, https://www.thelec.net/news/articleView.html?idxno=12918
+[^S362]: Nvidia's Grip on AI Memory Is Set to Slip From 71% to 43% (Omdia data), 24/7 Wall St. via Yahoo Finance, published 2026-12-28, https://finance.yahoo.com/technology/ai/articles/nvidia-grip-ai-memory-set-130304358.html
+[^S364]: Samsung Reportedly Builds Hybrid Bonding Mass Production Line; Full-Scale Deployment Seen in 2029–2030, TrendForce News, published 2026-07-22, https://www.trendforce.com/news/2026/07/22/news-samsung-reportedly-builds-hybrid-bonding-mass-production-line-full-scale-deployment-seen-in-2029-2030/
+[^S365]: Samsung Grapples with HBM Base Die Crunch as Internal Demand Seen Doubling to 30K per Month in 2027, TrendForce News, published 2026-11-25, https://www.trendforce.com/news/2026/11/25/breaking-samsung-grapples-with-hbm-base-die-crunch-as-internal-wafer-demand-seen-doubling-to-30k-per-month-in-2027/
+[^S366]: Nvidia and SK Group enter $500 billion AI partnership, Tom's Hardware, published 2026-07-25, https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-sk-group-enter-usd500-billion-ai-partnership-plan-to-supercharge-ai-infrastructure-with-next-gen-memory-and-massive-ai-factories
+[^S368]: Micron FQ4 2026 Financial Results presentation, Micron Technology, published 2026-09-30, https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-26-Earnings-Deck.pdf
+[^S336]: Hot Chips 2026: SK hynix pushes hybrid bonding to HBM5 as AI memory hits 775-micron ceiling, Tom's Hardware, published 2026-08-24, https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling
