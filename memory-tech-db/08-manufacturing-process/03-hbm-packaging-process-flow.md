@@ -6,7 +6,7 @@
 
 - Micro-bump stacking has survived another generation. SK hynix began mass production of an 8-high, 32GB HBM4E on 27 December 2026 with Advanced MR-MUF, a 1c DRAM die and a 12 nm base die.[^S282] At Hot Chips it ruled out hybrid bonding for HBM4E and left HBM5 as the earliest slot.[^S336]
 - Demand has moved toward shorter stacks. SK hynix says customers now want more cubes with fewer layers, and an 8-high stack wastes fewer good die at a given bonding yield.[^S282] The arithmetic below shows why.
-- Stack height is limited by the logic wafer beside the memory. The ceiling rose from 720 µm to 775 µm at HBM4, and JEDEC is reported to be discussing 900–1,000 µm for 20-high HBM5.[^S336][^S576] Any increase extends the life of micro-bumps.
+- Stack height is limited by the logic wafer beside the memory. The ceiling rose from 720 µm to 775 µm at HBM4, and reports on the limit under discussion for 20-high stacks range from 825–900 µm to 900–1,000 µm.[^S336][^S576] Any increase extends the life of micro-bumps.
 - The base die has become a logic product: Samsung uses a 4 nm process at HBM4, SK hynix 12 nm at HBM4E, and Micron a foundry logic process at HBM4E.[^S271][^S282][^S573] NVIDIA's NVHBM moves the memory controller into that die.[^S298]
 - Yield has improved faster than expected. Press reports put Samsung's HBM4 yield near 80% in August, up from below 60% in February, and SK hynix's in the same range.[^S567] Neither company has published a definition or a figure.
 - Package choices are widening beyond silicon-interposer CoWoS. JEDEC published SPHBM4 for organic substrates in July, and Intel says it has validated HBM from all three memory makers on EMIB-T.[^S283][^S598]
@@ -113,9 +113,11 @@ Three joining methods matter for HBM.
 
 | Method | How it works | Strengths | Limits | Position at end-2026 |
 |---|---|---|---|---|
-| TC-NCF | Non-conductive film is laminated on the die; each die is bonded with heat and pressure | High productivity, low thermal resistance, according to SK hynix's comparison | Sensitive to die warpage | Samsung's production route; press reports credit process fixes for its HBM4 yield gain.[^S567][^S572] |
-| MR-MUF | Dies are placed, joined in one mass reflow, then gaps are filled with liquid mold compound | Handles thin-die warpage better | Higher thermal resistance and a narrow gap-fill window | SK hynix's route through HBM4E.[^S282][^S336][^S572] |
+| TC-NCF | Non-conductive film is laminated on the die; each die is bonded with heat and pressure | Less sensitive to warpage of thin die | Lower productivity, because each die is bonded separately; higher thermal resistance | Samsung's production route; press reports credit process fixes for its HBM4 yield gain.[^S567][^S572] |
+| MR-MUF | Dies are placed, joined in one mass reflow, then gaps are filled with liquid mold compound | High productivity, low thermal resistance | Sensitive to die warpage; narrow gaps are hard to fill | SK hynix's route through HBM4E.[^S282][^S336][^S572] |
 | Hybrid copper bonding | Oxide surfaces bond at room temperature; copper pads join during anneal above 200 °C | No bump gap, pitch below 18 µm, lower thermal resistance | Particle and flatness control, throughput, repeated through 16–20 layers | Samples and qualification; not in volume HBM.[^S336][^S572] |
+
+The TC-NCF and MR-MUF rows follow SK hynix's own Hot Chips slide, so they are one supplier's view of a rival process.[^S572][^S965] The company has argued since at least 2024 that MR-MUF is more efficient and removes heat better than laying film between the layers, and its Advanced version adds warpage control, the weak point of the original process.[^S963] Samsung agrees on warpage, where it expects film to help as die get thinner, but contests the heat argument: it says a thinner film, with a 7 µm gap between die in 12-high HBM3E, and larger bumps placed where heat has to escape improve thermal behavior.[^S964] ServeTheHome's text on the talk gives the comparison the other way round, but the slide printed on the same page matches this table.[^S572]
 
 ```mermaid
 flowchart LR
@@ -276,3 +278,6 @@ A supplier can have the best DRAM die and still lose share if it cannot stack, c
 [^S589]: Applied Materials Introduces New Systems to Accelerate DRAM and Advanced Packaging for AI Chips, Applied Materials via Yahoo Finance, published 2026-06-25, https://finance.yahoo.com/technology/ai/articles/applied-materials-introduces-systems-accelerate-130000832.html
 [^S335]: The current state of Hybrid Bonding in 2026, Tom's Hardware, published 2026-09-02, https://www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
 [^S598]: Intel VP Lee Seok-hee says HBM validation completed with all three memory makers, challenges TSMC, MoneyToday, published 2026-12-04, https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357
+[^S963]: SK hynix Begins Volume Production of the World's First 12-Layer HBM3E, SK hynix Newsroom, published 2024-09-26, https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/
+[^S964]: Samsung Develops Industry-First 36GB HBM3E 12H DRAM, Samsung Newsroom, published 2024-02-27, https://news.samsung.com/global/samsung-develops-industry-first-36gb-hbm3e-12h-dram
+[^S965]: SK Hynix Unpacks Advanced Packaging Technologies, Including Intel EMIB, For Its Next-Gen HBM Memory, Wccftech, published 2026-08-23, https://wccftech.com/sk-hynix-advanced-packaging-technologies-intel-emib-next-gen-hbm-memory/

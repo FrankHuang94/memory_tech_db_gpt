@@ -7,7 +7,7 @@
 
 - 微凸块堆叠又延续了一代。SK 海力士于 2026 年 12 月 27 日开始量产 8 层堆叠、32GB 的 HBM4E，采用先进批量回流模制底部填充（Advanced MR-MUF）、1c DRAM 裸片和 12 nm 基底裸片。[^S282]公司在 Hot Chips 上排除了在 HBM4E 采用混合键合的可能，最早也要等到 HBM5。[^S336]
 - 需求转向层数较少的堆叠。SK 海力士称，客户现在希望要更多数量、更少层数的 HBM 堆叠；在键合良率相同时，8 层堆叠浪费的良品裸片更少。[^S282]下文的计算说明了原因。
-- 堆叠高度受旁边逻辑晶圆的厚度限制。高度上限在 HBM4 从 720 µm 提高到 775 µm，据报道 JEDEC 正在讨论把 20 层 HBM5 的上限定为 900–1,000 µm。[^S336][^S576]上限只要提高，微凸块技术就能沿用更久。
+- 堆叠高度受旁边逻辑晶圆的厚度限制。高度上限在 HBM4 从 720 µm 提高到 775 µm，目前正在讨论 20 层堆叠的上限，报道的数值从 825–900 µm 到 900–1,000 µm 不等。[^S336][^S576]上限只要提高，微凸块技术就能沿用更久。
 - 基底裸片已成为逻辑产品：三星 HBM4 采用 4 nm 工艺，SK 海力士 HBM4E 采用 12 nm，美光 HBM4E 采用代工厂逻辑工艺。[^S271][^S282][^S573]英伟达（NVIDIA）的 NVHBM 则把内存控制器移入这颗裸片。[^S298]
 - 良率提升快于预期。媒体报道称，三星 HBM4 良率 8 月接近 80%，高于 2 月的不足 60%，SK 海力士也处于同一区间。[^S567]两家公司都没有公布良率定义或数值。
 - 封装选择不再限于采用硅中介层的 CoWoS。JEDEC 于 7 月发布面向有机基板的 SPHBM4；英特尔称，已在 EMIB-T 上验证三家存储厂商的 HBM。[^S283][^S598]
@@ -114,9 +114,11 @@ HBM 主要涉及三种接合方法。
 
 | 方法 | 工作方式 | 优点 | 局限 | 2026 年底的地位 |
 |---|---|---|---|---|
-| 热压非导电膜（TC-NCF） | 在裸片上贴合非导电膜，逐颗加热加压键合 | 据 SK 海力士的比较，生产效率高、热阻低 | 对裸片翘曲敏感 | 三星的量产路线；媒体报道把其 HBM4 良率提升归因于工艺改进。[^S567][^S572] |
-| MR-MUF | 先摆放裸片，一次批量回流完成接合，再用液态模塑料填充间隙 | 更能应对薄裸片翘曲 | 热阻较高，间隙填充窗口窄 | SK 海力士直到 HBM4E 都采用的路线。[^S282][^S336][^S572] |
+| 热压非导电膜（TC-NCF） | 在裸片上贴合非导电膜，逐颗加热加压键合 | 对薄裸片翘曲较不敏感 | 逐颗键合，生产效率较低；热阻较高 | 三星的量产路线；媒体报道把其 HBM4 良率提升归因于工艺改进。[^S567][^S572] |
+| MR-MUF | 先摆放裸片，一次批量回流完成接合，再用液态模塑料填充间隙 | 生产效率高，热阻低 | 对裸片翘曲敏感；窄间隙难以填充 | SK 海力士直到 HBM4E 都采用的路线。[^S282][^S336][^S572] |
 | 铜混合键合 | 氧化物表面在室温下键合，铜焊盘在 200 °C 以上退火时接合 | 没有凸块间隙，节距低于 18 µm，热阻更低 | 颗粒与平整度控制、产出速度，且要重复 16–20 层 | 处于样品与认证阶段，尚未用于量产 HBM。[^S336][^S572] |
+
+表中 TC-NCF 与 MR-MUF 两行依据 SK 海力士在 Hot Chips 上的幻灯片，反映的是一家厂商对竞争工艺的看法。[^S572][^S965]该公司至少从 2024 年起就主张，与在各层之间铺设薄膜相比，MR-MUF 效率更高、散热更好；其 Advanced 版本又加入翘曲控制，弥补了原工艺的弱点。[^S963]在翘曲问题上，三星的看法一致，预计裸片越薄，薄膜的作用越明显；但在散热问题上，三星并不认同：它称通过减薄薄膜（12 层 HBM3E 的裸片间隙为 7 µm），并在需要散热的位置布置较大的凸块，散热性能得到改善。[^S964]ServeTheHome 报道这场演讲时，文字把两种工艺的优劣写反了，但同一页面刊出的幻灯片与本表一致。[^S572]
 
 ```mermaid
 flowchart LR
@@ -277,3 +279,6 @@ HBM 关系到产品能否按期上市，所以客户认证很严格。加速器�
 [^S589]: Applied Materials Introduces New Systems to Accelerate DRAM and Advanced Packaging for AI Chips, Applied Materials via Yahoo Finance, published 2026-06-25, https://finance.yahoo.com/technology/ai/articles/applied-materials-introduces-systems-accelerate-130000832.html
 [^S335]: The current state of Hybrid Bonding in 2026, Tom's Hardware, published 2026-09-02, https://www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
 [^S598]: Intel VP Lee Seok-hee says HBM validation completed with all three memory makers, challenges TSMC, MoneyToday, published 2026-12-04, https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357
+[^S963]: SK hynix Begins Volume Production of the World's First 12-Layer HBM3E, SK hynix Newsroom, published 2024-09-26, https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/
+[^S964]: Samsung Develops Industry-First 36GB HBM3E 12H DRAM, Samsung Newsroom, published 2024-02-27, https://news.samsung.com/global/samsung-develops-industry-first-36gb-hbm3e-12h-dram
+[^S965]: SK Hynix Unpacks Advanced Packaging Technologies, Including Intel EMIB, For Its Next-Gen HBM Memory, Wccftech, published 2026-08-23, https://wccftech.com/sk-hynix-advanced-packaging-technologies-intel-emib-next-gen-hbm-memory/
