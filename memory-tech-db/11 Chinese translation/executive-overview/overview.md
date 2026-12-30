@@ -369,9 +369,9 @@ HBM 不能高过旁边的 GPU。层数越多，每片就越薄、缝隙就越窄
 
 **算一算。** 同样的 F，4F² 的单元数是 6F² 的 1.5 倍，但电容间距要从约 2.6F 缩到 2F。反过来，单元面积相同时，4F² 的图形可以画大约 22%，这对没有 EUV 的厂商最有价值。
 
-**依据。** 已公开：三种结构的部件关系、三星的 16 层研究成果。简化：剖面比例；各厂商细节不同。假设：3D 单元 500 × 40 纳米，平面单元 1,000 平方纳米，由此算出约 20 层。
+**依据。** 已公开：三种结构的部件关系、三星的 16 层研究成果。简化：剖面比例；各厂商细节不同。SK 海力士的科普文把现有结构简化为平面栅，本图按实际的埋入式字线画。假设：3D 单元 500 × 40 纳米，平面单元 1,000 平方纳米，由此算出约 20 层。
 
-*来源：[SK 海力士 4F² 与 3D DRAM 路线图](https://news.skhynix.com/en/sk-hynix-presents-future-dram-technology-roadmap-at-ieee-vlsi-2025/)、[3D DRAM 的进展](https://semiengineering.com/baby-steps-towards-3d-dram/)（semiengineering.com）、[DRAM 微缩：4F² 与 3D DRAM](../09-research-frontier/04-dram-scaling-4f2-3d-dram.md)*
+*来源：[SK 海力士 4F² 与 3D DRAM 路线图](https://news.skhynix.com/en/sk-hynix-presents-future-dram-technology-roadmap-at-ieee-vlsi-2025/)、[3D DRAM 的进展](https://semiengineering.com/baby-steps-towards-3d-dram/)（semiengineering.com）、[DRAM 制造流程](../08-manufacturing-process/01-dram-process-flow.md)、[DRAM 微缩：4F² 与 3D DRAM](../09-research-frontier/04-dram-scaling-4f2-3d-dram.md)*
 
 ## 功耗与散热正在成为硬约束
 
