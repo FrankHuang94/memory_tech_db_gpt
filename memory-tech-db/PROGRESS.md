@@ -1,6 +1,6 @@
 # Memory Technology Database Progress Log
 
-**Running database total: 172,411 words**
+**Running database total: 172,650 words**
 
 | Date | File | Subsection / Work Completed | File Words | Running Total | Status |
 |---|---|---|---:|---:|---|
@@ -55,7 +55,7 @@
 | `05-other-emerging-memory/` | Separated CXL expansion, pooling and sharing; corrected PCM's commercial status; added SRAM-first and stacked-DRAM inference chips. New chapter 05 on DDR, LPDDR, GDDR and modules. |
 | `06-competitive-landscape/` | Rebuilt vendor profiles on the latest quarter, the share tracker on 3Q26 with quarterly history, and the China file on listings and HBM status. New chapter 07 on fab capacity and capex. |
 | `07-semicap-ecosystem/` | Updated equipment, packaging, test, materials and EDA vendors with latest results, SEMI's December forecast and export-control exposure. |
-| `08-manufacturing-process/` | Reviewed process flows for technical accuracy; added 1c-class nodes, wafer bonding, cryogenic etch and HBM stacking options. Corrected the TC-NCF and MR-MUF comparison in the HBM packaging chapter against SK hynix's own slide. |
+| `08-manufacturing-process/` | Reviewed process flows for technical accuracy; added 1c-class nodes, wafer bonding, cryogenic etch and HBM stacking options. Corrected the TC-NCF and MR-MUF comparison in the HBM packaging chapter against SK hynix's own slide. On 2026-12-30, corrected two figures: hybrid bonding's 35% thermal gain is against TC-NCF, and about 25% against MR-MUF (five chapters); 16-high core dies are below 50 µm, not about 50 µm (four chapters). |
 | `09-research-frontier/` | Added 2026 conference results and hybrid-bonding timing. New chapter 04 on 4F² and 3D DRAM. |
 | `10-macro-drivers/` | Rebuilt demand, cycle and policy files on December 2026 evidence. New chapter 04 on pricing and contracts. |
 | `11-reference/` | New section: bilingual glossary, standards tracker, deals, litigation and catalyst calendar. |

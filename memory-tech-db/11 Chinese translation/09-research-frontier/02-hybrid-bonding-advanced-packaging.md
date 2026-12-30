@@ -80,7 +80,7 @@ flowchart LR
 
 有三个因素推迟了切换时点。第一，HBM4 的高度上限从 720 µm 提高到 775 µm，据报道 JEDEC 正考虑为 20 层 HBM5 设定 900–1,000 µm 的上限。[^S576]第二，客户转而采用数量更多、层数更少的堆叠，SK 海力士因此以 8 层规格推出 HBM4E。[^S282]第三，存储器严重短缺，供应商更愿意沿用良率已知的工艺。[^S575]
 
-堆叠高度并不是唯一的触发因素。Besi 管理层认为，混合键合能改善能耗、延迟、带宽和散热，因此未来两年会在多种堆叠高度上得到采用，并称三大存储厂商都在继续开发。[^S575]SK 海力士自己的数据支持散热方面的理由：在 20 层堆叠下，热阻比 MR-MUF 低约 35%，键合间距小于 18 µm，而目前为 30 µm。[^S336]一方希望卖出更多键合机，另一方已有大量 MR-MUF 产能，对同样的事实自然各有侧重。
+堆叠高度并不是唯一的触发因素。Besi 管理层认为，混合键合能改善能耗、延迟、带宽和散热，因此未来两年会在多种堆叠高度上得到采用，并称三大存储厂商都在继续开发。[^S575]SK 海力士自己的数据支持散热方面的理由：在 20 层堆叠下，热阻比 TC-NCF 低约 35%，比 MR-MUF 低约 25%；键合间距小于 18 µm，而目前为 30 µm。[^S336][^S572]一方希望卖出更多键合机，另一方已有大量 MR-MUF 产能，对同样的事实自然各有侧重。
 
 ## 晶圆对晶圆与裸片对晶圆
 
@@ -231,3 +231,4 @@ Besi 预计第四季度营收基本持平，波动在 5% 以内，原因是部�
 [^S335]: The current state of Hybrid Bonding in 2026, Tom's Hardware, published 2026-09-02, https://www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
 [^S598]: Intel VP Lee Seok-hee says HBM validation completed with all three memory makers, challenges TSMC, MoneyToday, published 2026-12-04, https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357
 [^S599]: ASMPT Announces 2026 Interim Results, ASMPT, published 2026-07-29, https://www.asmpt.com/en/investor-relations/news-events/asmpt-announces-2026-interim-results/
+[^S572]: SK hynix HBM Packaging at Hot Chips 2026, ServeTheHome, published 2026-08-23, https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/

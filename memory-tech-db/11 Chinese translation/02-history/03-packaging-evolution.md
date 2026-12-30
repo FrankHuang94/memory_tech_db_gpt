@@ -85,7 +85,7 @@ flowchart TB
 
 采用 TSV 会带来制造上的代价。晶圆需要减薄，通孔必须刻蚀并绝缘，铜或钨填充必须避免空洞和应力缺陷，禁布区影响电路版图，热特性也会改变。2025 年一篇关于考虑 TSV 的 3D IC 规划的 arXiv 论文认为，密集的 TSV 通孔群会在减薄硅片中形成横向热阻塞，使热点恶化，尽管 TSV 常被视为垂直导热通道。[^S052]这类效应使封装成为协同设计问题。
 
-HBM 进一步加大了 TSV 的难度，因为堆叠高度、裸片减薄、散热材料、微凸块间距和已知良品裸片（KGD）筛选必须相互配合。2025 年关于 SK 海力士 HBM4 的报道提到，该产品采用 2,048 位接口、10 GT/s 速率、12 层堆叠、1b nm DRAM 和先进 MR-MUF 封装。[^S003]16 层、48GB 版本于 2026 年 8 月处于客户认证阶段，其核心裸片减薄至约 50 微米，裸片间隙比 12 层产品减半；SK 海力士指出，翘曲和间隙填充是主要制造难题。[^S336]
+HBM 进一步加大了 TSV 的难度，因为堆叠高度、裸片减薄、散热材料、微凸块间距和已知良品裸片（KGD）筛选必须相互配合。2025 年关于 SK 海力士 HBM4 的报道提到，该产品采用 2,048 位接口、10 GT/s 速率、12 层堆叠、1b nm DRAM 和先进 MR-MUF 封装。[^S003]16 层、48GB 版本于 2026 年 8 月处于客户认证阶段，其核心裸片减薄至 50 微米以下，裸片间隙比 12 层产品减半；SK 海力士指出，翘曲和间隙填充是主要制造难题。[^S336]
 
 HBM4E 显示行业在堆叠高度上有所后退。SK 海力士 2026 年 12 月投入量产的是 8 层堆叠、32GB 产品，通过使用 32Gb 裸片弥补部分容量。其单引脚速率超过 16 Gbps，采用先进 MR-MUF 组装。[^S282]层数减少意味着堆叠良率更高，同一条产线能产出更多堆叠；当客户受制于能够获得的堆叠数量时，这一点十分重要。
 
@@ -138,7 +138,7 @@ flowchart TB
 
 混合键合把瓶颈从凸块冶金转移到表面处理、洁净度、平整度、对准、铜焊盘露出、晶圆/裸片搬运和键合良率。只有缺陷率和对准误差预算能够支持量产，细间距才有价值。它也改变了设计：更短的垂直互连可以改善带宽和能耗，但堆叠有源裸片会使散热和测试接入更加困难。
 
-HBM 是推迟采用的例子。业界曾普遍预期 16 层 HBM4 会采用混合键合，因为去掉凸块可以在 720 微米的限制内腾出高度。JEDEC 把 HBM4 的高度上限定为 775 微米，消除了这一需要。[^S335][^S336]在 2026 年 8 月的 Hot Chips 会议上，SK 海力士表示该技术赶不上 HBM4E，因此最早要到 HBM5 才会采用；Counterpoint 则预计 HBM 在 2029–2030 年前后全面采用混合键合。[^S336]三星曾在 2025 年公开承诺在 HBM4 中采用混合键合，后来高度限制放宽，这一必要性随之消失。[^S336]技术上的理由依然成立：SK 海力士估计，在 20 层堆叠下，与 MR-MUF 相比，混合键合允许核心裸片最多厚 24%，热阻降低约 35%。而商业上的门槛会随高度限制变化，2026 年业界讨论过把 20 层堆叠的高度放宽到 825–900 微米。[^S336]
+HBM 是推迟采用的例子。业界曾普遍预期 16 层 HBM4 会采用混合键合，因为去掉凸块可以在 720 微米的限制内腾出高度。JEDEC 把 HBM4 的高度上限定为 775 微米，消除了这一需要。[^S335][^S336]在 2026 年 8 月的 Hot Chips 会议上，SK 海力士表示该技术赶不上 HBM4E，因此最早要到 HBM5 才会采用；Counterpoint 则预计 HBM 在 2029–2030 年前后全面采用混合键合。[^S336]三星曾在 2025 年公开承诺在 HBM4 中采用混合键合，后来高度限制放宽，这一必要性随之消失。[^S336]技术上的理由依然成立：SK 海力士估计，在 20 层堆叠下，与 MR-MUF 相比，混合键合允许核心裸片最多厚 24%，热阻降低约 25%；与 TC-NCF 相比，热阻降低约 35%。[^S572]而商业上的门槛会随高度限制变化，2026 年业界讨论过把 20 层堆叠的高度放宽到 825–900 微米。[^S336]
 
 就设备预测而言，这把键合机市场分成两部分。NAND 和逻辑芯片的需求已经存在；在基准情景中，HBM 混合键合机要到 2028 年之后才会放量，在此之前 HBM 仍由热压键合和批量回流设备承担。
 
@@ -215,3 +215,4 @@ SK 海力士、三星、美光、台积电、英特尔、安靠、日月光和�
 [^S334]: Samsung's 430-Layer NAND Could Reach AI Devices First, TechRepublic, published 2026-12-02, https://www.techrepublic.com/article/news-samsung-v10-nand-on-device-ai-apac-south-korea/
 [^S335]: The current state of Hybrid Bonding in 2026, Tom's Hardware, published 2026-09-02, https://www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
 [^S336]: Hot Chips 2026: SK hynix pushes hybrid bonding to HBM5 as AI memory hits 775-micron ceiling, Tom's Hardware, published 2026-08-24, https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling
+[^S572]: SK hynix HBM Packaging at Hot Chips 2026, ServeTheHome, published 2026-08-23, https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/

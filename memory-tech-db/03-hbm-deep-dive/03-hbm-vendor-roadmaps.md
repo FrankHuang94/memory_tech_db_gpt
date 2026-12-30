@@ -79,7 +79,7 @@ The common thread is that DRAM output dates held or moved earlier, while hybrid 
 HBM expansion has six layers, and a dollar of capex does not buy the same thing in each.
 
 1. **Advanced DRAM wafers.** HBM4 and HBM4E need leading nodes with good speed, leakage and repair characteristics. A new fab adds supply only after cleanroom completion, tool move-in, process qualification, yield ramp and customer validation. HBM dies are also larger than standard DRAM dies, and Samsung expects HBM4E and HBM5 to add die area and metal layers again.[^S346]
-2. **TSV and die preparation.** Dies are thinned, vias formed and filled, and keep-out zones managed. SK hynix's 16-high HBM4 thins core dies to about 50 µm.[^S336] Yield loss here is multiplicative, because one bad die or connection can ruin a stack.
+2. **TSV and die preparation.** Dies are thinned, vias formed and filled, and keep-out zones managed. SK hynix's 16-high HBM4 thins core dies to below 50 µm.[^S336] Yield loss here is multiplicative, because one bad die or connection can ruin a stack.
 3. **Base dies.** Until HBM4 this was a minor input. With logic-process base dies it is a foundry allocation, and shorter stacks raise the number needed for the same DRAM output.[^S345][^S365]
 4. **Stacking and packaging.** P&T6, P&T7, Indiana, Micron Singapore and Marcy belong here. They do not add wafer starts, but can be the limiting step when wafers exist and finished cubes do not.
 5. **High-speed test and known-good-die logistics.** Stacks are tested at die, stack, package and often customer-board level. Test time rises with interface width, height, error management and thermal screening, and custom base dies add functions that a generic memory flow cannot screen.

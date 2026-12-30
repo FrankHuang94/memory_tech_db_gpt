@@ -144,7 +144,7 @@ SK 海力士 12 月的公告纠正了一个常见假设。直到 2026 年 10 月
 
 SK 海力士和三星延续批量回流和热压键合的时间，超出了设备投资者的预期。2026 年 8 月的 Hot Chips 大会上，一位 SK 海力士封装高管表示，混合键合赶不上 HBM4E，最早要等到 HBM5。JEDEC 已为 HBM4 把封装高度上限从 720 µm 提高到 775 µm，目前讨论的是 20 层堆叠采用 825–900 µm。[^S336]775 µm 与标准逻辑晶圆的厚度一致；如果堆叠更高，在两者一起磨平以贴合冷板时，堆叠就会高出处理器。因此，放宽高度既是内存决策，也是系统散热决策。[^S336]
 
-到 20 层时，采用混合键合的理由重新成立：SK 海力士的演示材料显示，其热阻比 MR-MUF 低约 35%。[^S336]三星正在平泽筹备一条约 50 台裸片对晶圆混合键合机的产线；一份报道称其预计 2030 年前后大规模生产，另一份称为 2029 年。[^S364]转向 8 层再次削弱了近期采用的理由，因为较矮的堆叠厚度余量最大。工艺细节见[混合键合与先进封装](../09-research-frontier/02-hybrid-bonding-advanced-packaging.md)。
+到 20 层时，采用混合键合的理由重新成立：SK 海力士的演示材料显示，其热阻比 TC-NCF 低约 35%，比 MR-MUF 低约 25%。[^S572]三星正在平泽筹备一条约 50 台裸片对晶圆混合键合机的产线；一份报道称其预计 2030 年前后大规模生产，另一份称为 2029 年。[^S364]转向 8 层再次削弱了近期采用的理由，因为较矮的堆叠厚度余量最大。工艺细节见[混合键合与先进封装](../09-research-frontier/02-hybrid-bonding-advanced-packaging.md)。
 
 ## HBM5 与堆叠在处理器上的内存
 
@@ -220,3 +220,4 @@ HBM5 标准尚未发布。三星公布的目标是性能达到 HBM4E 的两倍�
 [^S367]: SK Hynix eyes 2027 prototype for DRAM stacked on AI chips, DIGITIMES, published 2026-12-29, https://www.digitimes.com/news/a20261229VL206/sk-hynix-dram-2027-chips-hbm.html
 [^S368]: Micron FQ4 2026 Financial Results presentation, Micron Technology, published 2026-09-30, https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-26-Earnings-Deck.pdf
 [^S336]: Hot Chips 2026: SK hynix pushes hybrid bonding to HBM5 as AI memory hits 775-micron ceiling, Tom's Hardware, published 2026-08-24, https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling
+[^S572]: SK hynix HBM Packaging at Hot Chips 2026, ServeTheHome, published 2026-08-23, https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/

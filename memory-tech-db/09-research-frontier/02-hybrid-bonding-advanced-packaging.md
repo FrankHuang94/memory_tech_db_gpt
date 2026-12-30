@@ -79,7 +79,7 @@ flowchart LR
 
 Three developments pushed the crossover out. The HBM4 height limit rose from 720 µm to 775 µm, and JEDEC is reported to be weighing 900–1,000 µm for 20-high HBM5.[^S576] Customers shifted toward more cubes with fewer layers, which led SK hynix to launch HBM4E at 8-high.[^S282] Severe memory shortages kept suppliers on processes with known yield.[^S575]
 
-Stack height is not the only trigger. Besi's management argues that hybrid bonding will be adopted across a range of heights over the next two years because it improves energy, latency, bandwidth and heat, and says all three memory makers continue development.[^S575] SK hynix's own data support the thermal argument: about 35% lower thermal resistance than MR-MUF at 20-high, with bond pitch below 18 µm against 30 µm today.[^S336] A supplier with an interest in bonder sales and a memory maker with an installed MR-MUF base will naturally weight these facts differently.
+Stack height is not the only trigger. Besi's management argues that hybrid bonding will be adopted across a range of heights over the next two years because it improves energy, latency, bandwidth and heat, and says all three memory makers continue development.[^S575] SK hynix's own data support the thermal argument: at 20-high, thermal resistance about 35% lower than TC-NCF and about 25% lower than MR-MUF, with bond pitch below 18 µm against 30 µm today.[^S336][^S572] A supplier with an interest in bonder sales and a memory maker with an installed MR-MUF base will naturally weight these facts differently.
 
 ## Wafer-To-Wafer Versus Die-To-Wafer
 
@@ -230,3 +230,4 @@ Hybrid bonding is a process ecosystem and no single tool or supplier captures it
 [^S335]: The current state of Hybrid Bonding in 2026, Tom's Hardware, published 2026-09-02, https://www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
 [^S598]: Intel VP Lee Seok-hee says HBM validation completed with all three memory makers, challenges TSMC, MoneyToday, published 2026-12-04, https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357
 [^S599]: ASMPT Announces 2026 Interim Results, ASMPT, published 2026-07-29, https://www.asmpt.com/en/investor-relations/news-events/asmpt-announces-2026-interim-results/
+[^S572]: SK hynix HBM Packaging at Hot Chips 2026, ServeTheHome, published 2026-08-23, https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/

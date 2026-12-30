@@ -103,7 +103,7 @@ flowchart TB
     Reveal --> RDL["Backside redistribution / pad formation"]
 ```
 
-TSV processing creates mechanical and electrical failure modes. Copper and silicon expand at different rates, so a via creates local stress, device shifts and keep-out zones. Thinning makes wafers fragile and prone to warpage: SK hynix thins 16-high HBM4 core die to about 50 µm.[^S336] Applied Materials introduced a deposition system in June 2026 that places stress-balancing films around TSVs to keep such thin die flat.[^S589] A 2025 design paper found that TSV placement also affects heat paths and layout planning.[^S052]
+TSV processing creates mechanical and electrical failure modes. Copper and silicon expand at different rates, so a via creates local stress, device shifts and keep-out zones. Thinning makes wafers fragile and prone to warpage: SK hynix thins 16-high HBM4 core die to below 50 µm.[^S336] Applied Materials introduced a deposition system in June 2026 that places stress-balancing films around TSVs to keep such thin die flat.[^S589] A 2025 design paper found that TSV placement also affects heat paths and layout planning.[^S052]
 
 This module connects front-end and packaging toolsets: etch, deposition, copper plating, CMP, temporary bonding and debonding, cleans, inspection and carrier handling from suppliers such as Applied Materials, Lam, Tokyo Electron, KLA and Entegris.[^S199][^S201][^S202][^S203][^S216]
 
@@ -146,13 +146,15 @@ Fluxless thermocompression is the bridge between micro-bumps and hybrid bonding.
 
 The date has slipped twice, from HBM4 to HBM4E and now, for SK hynix, to HBM5. The reasons are practical. The 775 µm height limit removed the need to eliminate bumps at 16-high. Customers are not asking for taller stacks, and an industry executive told ZDNet Korea that discussions of 16-high remain limited.[^S576] Severe memory shortages also favor proven processes, a point Besi's management made in October.[^S575]
 
-The technical case remains. SK hynix's figures show that at 20-high, hybrid bonding would allow core die up to 24% thicker and cut thermal resistance by about 35% against MR-MUF.[^S336] It has validated a 12-high hybrid-bonded stack and ordered its first production-intent tool set, a system of about KRW 20 billion from Applied Materials and Besi.[^S577] Samsung claims a thermal-resistance reduction of more than 20% against thermocompression bonding.[^S335] The industry's current expectation is 16-high HBM4E at the earliest or 20-high HBM5, and Counterpoint expects full-scale use around 2029–2030.[^S336][^S578]
+The technical case remains. SK hynix's figures show that at 20-high, hybrid bonding would allow core die up to 24% thicker than MR-MUF, and cut thermal resistance by about 35% against TC-NCF and about 25% against MR-MUF.[^S572] The two comparisons are easy to confuse. The labels on the company's chart, 19% at 8-high and 25% at 12-high, match its plotted values for hybrid bonding against TC-NCF (0.89 against 1.10, and 1.18 against 1.58), so the 35% label at 20-high belongs to TC-NCF as well.[^S572] Tom's Hardware reported it as a comparison with MR-MUF.[^S336] The 16-high and 20-high points are projections. SK hynix has validated a 12-high hybrid-bonded stack and ordered its first production-intent tool set, a system of about KRW 20 billion from Applied Materials and Besi.[^S577] Samsung claims a thermal-resistance reduction of more than 20% against thermocompression bonding.[^S335] The industry's current expectation is 16-high HBM4E at the earliest or 20-high HBM5, and Counterpoint expects full-scale use around 2029–2030.[^S336][^S578]
 
 China is taking a different route. Huawei will present a 64-channel custom HBM at ISSCC 2027 built with five-layer wafer-on-wafer hybrid bonding and on-stack memory controllers.[^S561] The program does not name the DRAM supplier. CXMT's HBM3E samples are reported to yield only 20–30%.[^S287]
 
 ## Stack Height, Gap Fill And Thermal Path
 
 The cube shares a cold plate with the accelerator, so it cannot stand taller than the logic die, which is about 775 µm thick at full wafer thickness.[^S336] Every added layer therefore has to come from thinner die and narrower gaps. SK hynix halved the gap between die when moving from 12-high to 16-high HBM4, and calls gap fill together with warpage control on sub-50 µm die its main manufacturing challenge.[^S336] A 16-high, 48GB HBM4 was in customer qualification in August, while 12-high was in production.[^S336]
+
+The limit also bounds die thickness. Press coverage put the 16-high core die at around 50 µm, but sixteen of those would stand 800 µm tall before counting the base die or any gap.[^S336] At 775 µm the average cannot exceed 48 µm. SK hynix's slide gives the change from a 720 µm 12-high stack to a 775 µm 16-high one as 0.9 times the die thickness and half the gap.[^S572] With an assumed 60 µm base die, those ratios imply about 39 µm per die and a 6 µm gap. That is this database's estimate; the company has not published either figure.
 
 ```mermaid
 flowchart LR
