@@ -161,23 +161,29 @@ def nand():
 
 def hbm():
     s = Svg(900, 330)
-    s.rect(30, 262, 640, 30, "#dfe5ec", r=2); s.text(350, 283, "有机封装基板", 14, "middle")
-    s.rect(50, 226, 600, 28, "#f3dfc4", r=2); s.text(350, 246, "中介层：在 HBM 与处理器之间布线", 14, "middle")
+    s.rect(30, 270, 640, 28, "#dfe5ec", r=2); s.text(350, 290, "有机封装基板", 14, "middle")
+    s.rect(50, 226, 600, 36, "#f3dfc4", r=2); s.text(350, 254, "中介层：在 HBM 与处理器之间布线", 14, "middle")
     for k in range(26):
-        s.rect(60 + k * 22.7, 255, 9, 6, SUB, r=3)
-    s.rect(250, 120, 200, 98, NAVY, r=3); s.text(350, 164, "GPU / 加速器", 17, "middle", "#ffffff", 600); s.text(350, 188, "计算裸片", 14, "middle", "#dbe6f3")
+        s.rect(60 + k * 22.7, 263, 9, 6, SUB, r=3)
+    s.rect(250, 61, 200, 157, NAVY, r=3); s.text(350, 134, "GPU / 加速器", 17, "middle", "#ffffff", 600); s.text(350, 158, "计算裸片", 14, "middle", "#dbe6f3")
+    s.text(350, 46, "两者顶面齐平，共用冷板", 14, "middle", SUB)
     for x in (70, 476):
         s.rect(x, 194, 150, 24, ORANGE, r=2); s.text(x + 75, 211, "基底裸片（逻辑）", 13, "middle", INK, 600)
         for i in range(8):
             s.rect(x, 194 - (i + 1) * 17, 150, 14, "#bcd7f7", r=2)
         for k in range(7):
             s.line(x + 15 + k * 20, 60, x + 15 + k * 20, 194, BLUE, 2.2)
-    s.text(145, 46, "8 层 DRAM 裸片", 14, "middle"); s.text(551, 46, "竖线为硅通孔", 14, "middle")
-    s.line(222, 206, 248, 206, SUB, 2, arrow=True); s.line(476, 206, 452, 206, SUB, 2, arrow=True)
+    s.text(140, 46, "8 层 DRAM 裸片", 14, "middle"); s.text(562, 46, "竖线为硅通孔", 14, "middle")
+    for a, b in ((74, 216), (254, 446), (480, 622)):         # microbumps between the dies and the interposer
+        for k in range(int((b - a) / 9) + 1):
+            s.rect(a + k * 9, 218, 4, 8, SUB)
+    for x0, x1 in ((206, 268), (490, 432)):                   # signals drop into the interposer and come back up
+        s.add(f'<path d="M{x0} 208V235H{x1}V212" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M{x0} 208V235H{x1}V212" fill="none" stroke="#c81e2b" stroke-width="2.6"/>'
+              f'<path d="M{x1 - 5} 212L{x1} 202L{x1 + 5} 212Z" fill="#c81e2b" stroke="#fff" stroke-width="1"/>')
     s.rect(700, 40, 190, 252, TINT, r=4)
     s.text(714, 66, "带宽怎么算", 15, weight=600)
     s.lines(714, 94, ["接口宽度 × 单引脚速率", "÷ 8", "", "HBM4 标准：", "2,048 位 × 8 Gb/s ÷ 8", "≈ 2 TB/s", "", "HBM4E（16 Gb/s）：", "≈ 4 TB/s"], 14, 1.5)
-    s.text(30, 318, "层数决定容量，不改变带宽；接口宽度和引脚速率决定带宽。", 14, color=SUB)
+    s.text(30, 321, "层数决定容量，不改变带宽；接口宽度和引脚速率决定带宽。红线是信号的走法。", 14, color=SUB)
     s.save("hbm")
 
 

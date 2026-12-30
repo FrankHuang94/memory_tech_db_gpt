@@ -4,7 +4,7 @@
 Usage: python3 tools/build_overview_pdf.py [output.pdf]
 Needs: markdown-it-py, PyMuPDF, Playwright with Chromium, Noto Serif/Sans CJK SC fonts.
 Source: "11 Chinese translation/executive-overview/overview.md" and figures/*.svg
-(redraw the figures with tools/overview_figures.py).
+(redraw the figures with tools/overview_figures.py and tools/overview_explainers.py).
 """
 import html
 import re
@@ -39,6 +39,9 @@ figure{margin:1mm 0 4mm;break-inside:avoid}figure svg{display:block;width:100%%;
 p:has(>strong:only-child):has(+table){font:inherit;color:inherit;margin:0 0 .5em}
 strong{font-family:"Noto Sans CJK SC",sans-serif;font-weight:600}
 .ten ol{padding-left:1.9em}.ten li{margin-bottom:.62em}
+.vis p{font-size:9.6pt;line-height:1.56;margin:0 0 .42em}.vis>h2{margin:0 0 3mm;padding-bottom:2.2mm}.vis>h2+p{font-size:10.4pt}
+.vis figure{margin:1mm 0 2.2mm}.vis figure svg{width:100%%}.vis table{margin:1mm 0 2.4mm;font-size:8.6pt;line-height:1.36}.vis th,.vis td{padding:.72mm 1.6mm}
+.vis .more{font-size:7.8pt!important;line-height:1.45!important}.vis .more a{color:#1757ac}
 .dense table{font-size:9pt;line-height:1.42}.dense th,.dense td{padding:1.1mm 1.7mm}
 .toc h2{margin:0 0 4mm}.toc .t1{margin:4.2mm 0 .8mm}.toc .t2{font-size:10pt;line-height:1.75;padding-left:0}
 .note h2{margin:0 0 6mm}.note h3{margin:1.2em 0 .4em}.note p{font-size:10.2pt}
@@ -47,13 +50,14 @@ strong{font-family:"Noto Sans CJK SC",sans-serif;font-weight:600}
 """ % TITLE
 
 COVER = f"""<section class="cover"><div><p class="ck">简体中文 · 精华版</p><h1>存储器产业<br>高管速览</h1>
-<p class="cs">用五十页看懂 DRAM、HBM、NAND 与 AI 存储：<br>技术原理、竞争格局、价格周期与 2027 年判断框架</p></div>
+<p class="cs">用六十页看懂 DRAM、HBM、NAND 与 AI 存储：<br>技术原理、竞争格局、价格周期与 2027 年判断框架</p></div>
 <div class="cb"><p>{EDITION}</p><p>数据截至 2026 年 12 月 28 日</p><p>浓缩自《存储器技术与半导体设备数据库》中文版</p></div></section>"""
 
 NOTE = """<section class="note"><h2>怎样使用本册</h2>
-<p>本册把约 370 页的完整数据库压缩成五十一个主题，每页讲一件事。标题就是结论，正文解释原因，页末的“记住”是最该带走的一句。不需要工程背景，新术语在首次出现处解释，书末另有术语表。</p>
-<h3>三种读法</h3>
+<p>本册把约 370 页的完整数据库压缩成五十一个主题和六幅图解，每页讲一件事。标题就是结论，正文解释原因，页末的“记住”是最该带走的一句。不需要工程背景，新术语在首次出现处解释，书末另有术语表。</p>
+<h3>四种读法</h3>
 <ul><li><strong>一小时：</strong>先读“十句话”，再翻完全册，只看标题、图和“记住”，最后读“三种情景”。</li>
+<li><strong>看图：</strong>六幅“图解”专讲文字难以说清的机制：读取、堆叠、封装、高度、单元与上下文。同一部件在六幅图里编号相同。</li>
 <li><strong>半天：</strong>从头读到尾，再做书末的自测。</li>
 <li><strong>查阅：</strong>从目录找到主题，按页脚的“深入阅读”转到完整版对应章节。</li></ul>
 <h3>数字怎么读</h3>
@@ -72,6 +76,8 @@ md = MarkdownIt("commonmark", {"html": True}).enable("table")
 def section_no(m):
     """Turn a link to a full-edition chapter into its section number."""
     label, target = m.group(1), m.group(2)
+    if target.startswith("http"):
+        return m.group(0)                             # outside pages stay clickable
     path = (SRC / target).resolve()
     n = re.match(r"(\d\d)-", path.parent.name)
     if not n:
@@ -89,7 +95,7 @@ def topic(title, src, part):
     # Keep short row labels such as company names on one line.
     body = re.sub(r"<tr>\s*<td>([^<]{1,13})</td>", r'<tr><td class="nw">\1</td>', body)
     body = re.sub(r"<td>([^<]{1,8})</td>", r'<td class="nw">\1</td>', body)
-    cls = "topic" + (" ten" if title.startswith("十句话") else "") + (" dense" if title.startswith(("关键术语", "二十个", "2027 年日历")) else "")
+    cls = "topic" + (" ten" if title.startswith("十句话") else "") + (" vis" if title.startswith("图解") else "") + (" dense" if title.startswith(("关键术语", "二十个", "2027 年日历")) else "")
     return f'<section class="{cls}" style="page:part{part}"><h2>{html.escape(title)}</h2>{body}</section>'
 
 

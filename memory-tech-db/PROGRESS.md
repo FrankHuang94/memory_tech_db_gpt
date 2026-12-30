@@ -1,6 +1,6 @@
 # Memory Technology Database Progress Log
 
-**Running database total: 172,389 words**
+**Running database total: 172,411 words**
 
 | Date | File | Subsection / Work Completed | File Words | Running Total | Status |
 |---|---|---|---:|---:|---|
@@ -60,7 +60,7 @@
 | `10-macro-drivers/` | Rebuilt demand, cycle and policy files on December 2026 evidence. New chapter 04 on pricing and contracts. |
 | `11-reference/` | New section: bilingual glossary, standards tracker, deals, litigation and catalyst calendar. |
 | `11 Chinese translation/` | Replaced the condensed Chinese pages with a full translation of every chapter and added a print PDF. |
-| `11 Chinese translation/executive-overview/` | Added a 55-page Chinese executive overview PDF, one topic per page, with 17 original figures. |
+| `11 Chinese translation/executive-overview/` | Added a Chinese executive overview PDF, one topic per page, with 17 original figures. Then added six step-by-step picture pages (61 pages in all) and corrected the packaging table, the 4F² description, the stacking steps and the HBM package figure, which the scale drawings showed to be wrong or incomplete. |
 | `tools/` | Added checks for citations, links, diagrams and translation parity, a bibliography generator, and the PDF build. |
 
 ## Resume State
